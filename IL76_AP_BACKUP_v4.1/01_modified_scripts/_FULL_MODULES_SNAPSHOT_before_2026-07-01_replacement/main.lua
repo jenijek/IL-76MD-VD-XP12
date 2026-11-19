@@ -1,0 +1,305 @@
+-- Main start script
+size = {2048, 2048}
+panel2d = false
+panelWidth3d = 2048 
+panelHeight3d = 2048
+sasl.options.setAircraftPanelRendering(true)
+sasl.options.setInteractivity(true)
+sasl.options.set3DRendering(true)
+sasl.options.setRenderingMode2D(SASL_RENDER_2D_DEFAULT) -- было MULTIPASS. По офиц.манулу SASL3 (3.3.3.1): MULTIPASS требует самостоятельной обработки isLitStage/isNonLitStage (draw() вызывается ДВАЖДЫ - lit/non-lit), наш код этого не делает - панель рисовалась вдвое без пользы. DEFAULT = один проход.
+sasl.options.setPanelRenderingMode(SASL_RENDER_PANEL_DEFAULT)
+
+function wrap_sound_function(var_name, i, sample_name)
+	if get(var_name) == 13 then
+		if switch_sound_flags[i] ~= 13 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 13
+		end
+	end
+	if get(var_name) == 12 then
+		if switch_sound_flags[i] ~= 12 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 12
+		end
+	end
+	if get(var_name) == 11 then
+		if switch_sound_flags[i] ~= 11 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 11
+		end
+	end
+	if get(var_name) == 10 then
+		if switch_sound_flags[i] ~= 10 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 10
+		end
+	end
+	if get(var_name) == 9 then
+		if switch_sound_flags[i] ~= 9 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 9
+		end
+	end
+	if get(var_name) == 8 then
+		if switch_sound_flags[i] ~= 8 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 8
+		end
+	end
+	if get(var_name) == 7 then
+		if switch_sound_flags[i] ~= 7 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 7
+		end
+	end
+	if get(var_name) == 6 then
+		if switch_sound_flags[i] ~= 6 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 6
+		end
+	end
+	if get(var_name) == 5 then
+		if switch_sound_flags[i] ~= 5 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 5
+		end
+	end
+	if get(var_name) == 4 then
+		if switch_sound_flags[i] ~= 4 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 4
+		end
+	end
+	if get(var_name) == 3 then
+		if switch_sound_flags[i] ~= 3 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 3
+		end
+	end
+	if get(var_name) == 2 then
+		if switch_sound_flags[i] ~= 2 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 2
+		end
+	end
+	if get(var_name) == 1 then
+		if switch_sound_flags[i] ~= 1 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 1
+		end
+	end
+	if get(var_name) == 0 then
+		if switch_sound_flags[i] ~= 0 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 0
+		end
+	end
+end
+
+function fittings_sound_function(var_name, i, sample_name)
+	if get(var_name) == -2 then
+		if switch_sound_flags[i] ~= -2 then
+			playSample(sample_name)
+			switch_sound_flags[i] = -2
+		end
+	end
+	if get(var_name) == -1 then
+		if switch_sound_flags[i] ~= -1 then
+			playSample(sample_name)
+			switch_sound_flags[i] = -1
+		end
+	end
+
+	if get(var_name) == 2 then
+		if switch_sound_flags[i] ~= 2 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 2
+		end
+	end
+	if get(var_name) == 1 then
+		if switch_sound_flags[i] ~= 1 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 1
+		end
+	end
+	if get(var_name) == 0 then
+		if switch_sound_flags[i] ~= 0 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 0
+		end
+	end
+end
+
+function systems_sound_function(var_name, i, sample_name)
+	if get(var_name) == 2 then
+		if switch_sound_flags[i] ~= 2 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 2
+		end
+	end
+	if get(var_name) == 1 then
+		if switch_sound_flags[i] ~= 1 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 1
+		end
+	end
+	if get(var_name) == 0 then
+		if switch_sound_flags[i] ~= 0 then
+			playSample(sample_name)
+			switch_sound_flags[i] = 0
+		end
+	end
+end
+
+function cap_sound_function(aa,ii)
+	if get(aa)==2 then
+		if sound_check_cap[ii]==1 then
+			playSample(cap_sound, 0)
+			sound_check_cap[ii]=2
+		end
+	end
+	if get(aa)==1 then
+		if sound_check_cap[ii]==0 then
+			playSample(cap_sound, 0)
+			sound_check_cap[ii]=1
+		end
+	end
+	if get(aa)==0 then
+		if sound_check_cap[ii]==1 or sound_check_cap[ii]==2 then
+			playSample(cap_sound, 0)
+			sound_check_cap[ii]=0
+		end
+	end
+end
+
+function button_sound_function(aaa,iii, sample_name)
+	if get(aaa)==5 then
+		if sound_check_button[iii]~=5 then
+			playSample(sample_name, 0)
+			sound_check_button[iii]=5
+		end
+	end
+	if get(aaa)==4 then
+		if sound_check_button[iii]~=4 then
+			playSample(sample_name, 0)
+			sound_check_button[iii]=4
+		end
+	end
+	if get(aaa)==3 then
+		if sound_check_button[iii]~=3 then
+			playSample(sample_name, 0)
+			sound_check_button[iii]=3
+		end
+	end
+	if get(aaa)==2 then
+		if sound_check_button[iii]~=2 then
+			playSample(sample_name, 0)
+			sound_check_button[iii]=2
+		end
+	end
+	if get(aaa)==1 then
+		if sound_check_button[iii]~=1 then
+			playSample(sample_name, 0)
+			sound_check_button[iii]=1
+		end
+	end
+	if get(aaa)==0  then
+		if sound_check_button[iii]~=0 then
+			playSample(sample_name, 0)
+			sound_check_button[iii]=0
+		end
+	end
+end
+----------------------------------------------------------------
+function dr_f(drefNamef, drefLocalf)
+    defineProperty(drefNamef, globalPropertyf(drefLocalf))
+end
+
+function dr_i(drefNamef, drefLocalf)
+    defineProperty(drefNamef, globalPropertyi(drefLocalf))
+end
+
+function dr_s(drefNames, drefLocalf)
+    defineProperty(drefNames, globalPropertys(drefLocalf))
+end
+
+function Cdref(drefNamec, drefLocalc)
+    defineProperty(drefNamec, createGlobalPropertyf(drefLocalc))
+end
+
+function Cdr_i(drefNameI, drefLocalI)
+    defineProperty(drefNameI, createGlobalPropertyi(drefLocalI))
+end
+
+function CCom(Comref)
+    createCommand(Comref, 'No decription given')
+    return findCommand(Comref)
+end
+
+function regCom(CommandName,FuncName)
+    registerCommandHandler(CommandName, 1, FuncName)
+end
+
+switch_sound_flags = {0, 0, 0, 0, 0, 0, 0}
+sound_check_button = {0, 0}
+
+addSearchPath(moduleDirectory.."/scripts")
+addSearchPath(moduleDirectory.."/scripts/electric")
+addSearchPath(moduleDirectory.."/scripts/fuel_pumps")
+addSearchPath(moduleDirectory.."/scripts/pos")
+addSearchPath(moduleDirectory.."/scripts/radio")
+addSearchPath(moduleDirectory.."/scripts/autopilot")
+addSearchPath(moduleDirectory.."/scripts/sim")
+addSearchPath(moduleDirectory.."/scripts/controls")
+addSearchPath(moduleDirectory.."/scripts/avionics")
+addSearchPath(moduleDirectory.."/scripts/lighting")
+
+addSearchResourcesPath(moduleDirectory.."/sounds")
+addSearchResourcesPath(moduleDirectory.."/fonts")
+addSearchResourcesPath(moduleDirectory.."/images")
+
+dr_f("flight_time", "sim/time/total_flight_time_sec")
+Cdr_i("apa", "il76/ground/apa_aviable")
+
+-- ОБЩИЕ ДАТАРЕФЫ, создаются ЗДЕСЬ (до загрузки всех компонентов), чтобы
+-- избежать круговой зависимости порядка загрузки: эти датарефы читаются
+-- из НЕСКОЛЬКИХ разных компонентов (flight_controls, bustery, sau_1t_logic,
+-- ap_mechanic), и независимо от того, какой из них поставить первым в
+-- списке components, кто-то всё равно читал бы их раньше создания.
+-- См. SASLLog: "il76/autopilot/relay/ap_on not found" и
+-- "il76/hydrosystem/main_press not found" после обновления ядра SASL 3.22.5.
+Cdr_i("ap_on", "il76/autopilot/relay/ap_on") -- 0 = off, 1 = on (читают: flight_controls, bustery, sau_1t_logic, ap_mechanic)
+Cdref("main_press", "il76/hydrosystem/main_press") -- давление в гидробаке РВ (читают: bustery, ap_mechanic)
+
+components = {
+	time {},
+	flight_controls {},
+	flaps_controls {},
+	il76_akb_1 {},
+	il76_akb_2 {},
+	il76_akb_3 {},
+	il76_akb_4 {},
+	il76_200v_pu {},
+	il76_27v_l {},
+	il76_27v_r {},
+	il76_27v_pu {},
+	fuel_pumps {},
+	ppd {},
+	dmeI_pu {position = {382, 809, 50, 15 }},
+	dmeI_ind {position={272,827,120,120} },
+	dmeII_pu {position = {368, 790, 50, 15 }},
+	dmeII_ind {position={323,827,120,120} },
+	kurs_mp_pu_1 {position = {347, 765, 50, 15 }},
+	kurs_mp_pu_2 {position = {347, 740, 50, 15 }},
+	bustery {},
+	sau_1t_logic {},
+	ap_mechanic {},
+	lighting {}
+}
+
+function draw()
+  drawAll(components)
+end
+
+
+

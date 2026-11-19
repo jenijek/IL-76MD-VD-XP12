@@ -1,0 +1,9 @@
+Эти 2 файла — исправленные копии из вашей папки Custom Avionics
+(deprecated-датарефы X-Plane 12 заменены на актуальные).
+
+Скопируйте их в свою папку Custom Avionics, заменив оригиналы:
+- vbe_altimeter.lua
+- lamp_eng_R.lua
+
+Подробности каждой правки — в PROJECT_STATUS.md, раздел
+"Исправлены deprecated-датарефы в Custom Avionics".
