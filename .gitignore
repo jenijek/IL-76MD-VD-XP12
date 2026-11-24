@@ -3,18 +3,22 @@
 Log.txt
 SASLLog.txt
 *.tmp
+*~
+
+# бэкапы / автосейвы редакторов
+*.acf~
 *.bak
 *.BEFORE_*
-*~
+*.pss_autosave
+*.blend1
+
+# крупные бэкап-архивы (хранятся вне git)
+**/engineTDbacap.zip
+**/DOC/PROJECT_SNAPSHOT_*.zip
+*_SNAPSHOT_*.zip
+acf_work/
 
 # OS
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# рабочие копии / снимки (хранятся отдельно, не в репо)
-*_SNAPSHOT_*.zip
-acf_work/
-
-# дубль cockpit.obj в бэкап-папке (оригинал в IL-76_FULL/objects/)
-IL76_AP_BACKUP_v4.1/01_modified_scripts/objects/
