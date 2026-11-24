@@ -17531,7 +17531,7 @@ P _engn/0/_part_x -33.220001221
 P _engn/0/_part_y -1.500000000
 P _engn/0/_part_z 60.419998169
 P _engn/0/_power_max_limit 0.000000000
-P _engn/0/_thrust_max_limit 3.0865E4
+P _engn/0/_thrust_max_limit 2.6455E4
 P _engn/0/_type JET_2SPOOL
 P _engn/1/_RSC_max_pwr_ENGN 1.000000000
 P _engn/1/_RSC_redline_ENGN 1.000000000
@@ -17550,7 +17550,7 @@ P _engn/1/_part_x -19.920000076
 P _engn/1/_part_y -0.600000024
 P _engn/1/_part_z 53.450000763
 P _engn/1/_power_max_limit 0.000000000
-P _engn/1/_thrust_max_limit 3.0865E4
+P _engn/1/_thrust_max_limit 2.6455E4
 P _engn/1/_type JET_2SPOOL
 P _engn/2/_RSC_max_pwr_ENGN 1.000000000
 P _engn/2/_RSC_redline_ENGN 1.000000000
@@ -17569,7 +17569,7 @@ P _engn/2/_part_x 19.920000076
 P _engn/2/_part_y -0.600000024
 P _engn/2/_part_z 53.450000763
 P _engn/2/_power_max_limit 0.000000000
-P _engn/2/_thrust_max_limit 3.0865E4
+P _engn/2/_thrust_max_limit 2.6455E4
 P _engn/2/_type JET_2SPOOL
 P _engn/3/_RSC_max_pwr_ENGN 1.000000000
 P _engn/3/_RSC_redline_ENGN 1.000000000
@@ -17588,7 +17588,7 @@ P _engn/3/_part_x 33.220001221
 P _engn/3/_part_y -1.500000000
 P _engn/3/_part_z 60.419998169
 P _engn/3/_power_max_limit 0.000000000
-P _engn/3/_thrust_max_limit 3.0865E4
+P _engn/3/_thrust_max_limit 2.6455E4
 P _engn/3/_type JET_2SPOOL
 P _engn/count 16
 P _gear/0/_axiE 0.000000000
@@ -45578,7 +45578,7 @@ P acf/_bus_gen_is_on/6 0
 P acf/_bus_gen_is_on/7 0
 P acf/_bus_gen_is_on/count 8
 P acf/_buses_always_tied 0
-P acf/_bypass_ratio 4.600000000
+P acf/_bypass_ratio 2.360000000
 P acf/_callsign VKS
 P acf/_camera_fov_zoom 60.000000000
 P acf/_camera_offset_phi 0.000000000
@@ -47854,7 +47854,7 @@ P acf/_throt_time_jet 8.000000000
 P acf/_throt_time_prop 0.010000000
 P acf/_throttle_drives_EPR 0
 P acf/_throttle_drives_N2 1
-P acf/_thrust_max_limit 3.0865E4
+P acf/_thrust_max_limit 2.6455E4
 P acf/_thrust_rev_dep_time 1.100000024
 P acf/_tip_AOA_des 0.000000000
 P acf/_tip_mach_des_100 0.000000000
