@@ -2479,3 +2479,31 @@ SASL CPU: 59-60% -> 0.06% (в 1000 раз). Ключевые факторы: о�
   style). Цель - унифицировать всё на SASL3
 - ОБРАЗЕЦ: Ан-24РВ от LincolnCFCruz (чистая SASL3 реализация)
 - Задача отложена, делаем после двигателей/облёта ПС-90
+
+### МИГРАЦИЯ SASL3, шаг 1: объединение 2 плагинов в 1 (30.11.2026)
+- Цель (по образцу Ан-24 LincolnCFCruz): единый SASL3-плагин вместо
+  гибрида SASL2(Custom Avionics) + SASL3(modules). Решено: сначала
+  объединить плагины, потом постепенный рефакторинг
+- РАЗВЕДКА:
+  * il76luas = SASL 3.2.7 (грузит modules/), sasl = SASL2 (грузит
+    Custom Avionics/avionics.lua)
+  * общие хелперы (dr_f/Cdref/звук) в обоих файлах ИДЕНТИЧНЫ (разница
+    только CRLF/LF) -> конфликт глобалей безвреден
+  * avionics.lua не имеет update()/draw() - чисто декларативная панель
+  * дублей имён .lua между modules/ и Custom Avionics нет
+  * оба рендерят панель 2048x2048 в одном координатном пространстве
+- СДЕЛАНО (объединение в il76luas, плоский подход как у Ан-24):
+  * modules/main.lua: addSearchPath + addSearchResourcesPath на
+    "../Custom Avionics" (+ подпапки ip44, var75k)
+  * в components table main.lua добавлены 22 прибора Custom Avionics
+    с их позициями (obs1, com_1/2, vbe_altimeter, ip44, ip43, sph51,
+    var75k, vvi, vd_10, achs_1, dme, il76stuff, lit, lamp_eng_R,
+    il76skv, il76ru28, ark1/_set, ark2/_set, il76light)
+  * SASL2-плагин ОТКЛЮЧЁН: plugins/sasl/64/*.xpl -> *.xpl.off
+    (откат мгновенный - переименовать обратно, без git)
+- Синтаксис main.lua OK (liblua5.4)
+- ⚠️ РИСК: приборы писались под SASL2, теперь грузятся il76luas (SASL3).
+  modules/ уже доказал что SASL2-стиль работает на il76luas, но часть
+  приборов может дать ошибки API - лечим итеративно по SASLLog
+- ТЕСТ: панель приборов на месте, клики работают, SASLLog без ERROR.
+  Если сломано - вернуть *.xpl.off -> *.xpl (откат к 2 плагинам)

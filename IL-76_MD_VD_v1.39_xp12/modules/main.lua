@@ -255,9 +255,18 @@ addSearchPath(moduleDirectory.."/scripts/avionics")
 addSearchPath(moduleDirectory.."/scripts/lighting")
 addSearchPath(moduleDirectory.."/scripts/performance")
 
+-- Custom Avionics: объединение SASL2-плагина в единый SASL3 (il76luas).
+-- Приборы лежат в <самолёт>/Custom Avionics (+ подпапки ip44, var75k).
+addSearchPath(moduleDirectory.."/../Custom Avionics")
+addSearchPath(moduleDirectory.."/../Custom Avionics/ip44")
+addSearchPath(moduleDirectory.."/../Custom Avionics/var75k")
+
 addSearchResourcesPath(moduleDirectory.."/sounds")
 addSearchResourcesPath(moduleDirectory.."/fonts")
 addSearchResourcesPath(moduleDirectory.."/images")
+addSearchResourcesPath(moduleDirectory.."/../Custom Avionics")
+addSearchResourcesPath(moduleDirectory.."/../Custom Avionics/ip44")
+addSearchResourcesPath(moduleDirectory.."/../Custom Avionics/var75k")
 
 dr_f("flight_time", "sim/time/total_flight_time_sec")
 Cdr_i("apa", "il76/ground/apa_aviable")
@@ -302,7 +311,31 @@ components = {
 	ap_mechanic {},
 	lighting {},
 	cd_thrust_tables {},
-	fuse_cd_logic {}
+	fuse_cd_logic {},
+
+	-- ===== Custom Avionics (перенесено из SASL2-плагина sasl) =====
+	obs1 {position={63,2220,170,70} },
+	com_1 {position={50,2100,300,200} },
+	com_2 {position={50,2000,300,200} },
+	vbe_altimeter {position={63,1690,424,424} },
+	ip44 {position={850,1630,352,385} },
+	ip43 {position={480,1690,360,525} },
+	sph51 {position={850,2100,422,424} },
+	var75k {position={53,240,256,256} },
+	vvi {position={1125,490,240,240} },
+	vd_10 {position={400,100,240,240} },
+	achs_1 {position={615,2220,512,512} },
+	dme {position={520,1500,86,86} },
+	il76stuff {},
+	lit {},
+	lamp_eng_R {},
+	il76skv {},
+	il76ru28 {},
+	ark1 {position = {60, 2260, 500, 364 }},
+	ark1_set {},
+	ark2 {position = {60, 2290, 500, 364 }},
+	ark2_set {},
+	il76light {}
 }
 
 function draw()
