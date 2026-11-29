@@ -248,17 +248,19 @@ sound_check_button = {0, 0}
 -- чтобы наши SASL2-совместимые компоненты имели приоритет над рамочными.
 addSearchPath(moduleDirectory.."/components")
 
-addSearchPath(moduleDirectory.."/scripts")
-addSearchPath(moduleDirectory.."/scripts/electric")
-addSearchPath(moduleDirectory.."/scripts/fuel_pumps")
-addSearchPath(moduleDirectory.."/scripts/pos")
-addSearchPath(moduleDirectory.."/scripts/radio")
-addSearchPath(moduleDirectory.."/scripts/autopilot")
-addSearchPath(moduleDirectory.."/scripts/sim")
-addSearchPath(moduleDirectory.."/scripts/controls")
-addSearchPath(moduleDirectory.."/scripts/avionics")
-addSearchPath(moduleDirectory.."/scripts/lighting")
-addSearchPath(moduleDirectory.."/scripts/performance")
+-- Системы самолёта (таксономия по образцу Ан-24 от LincolnCFCruz):
+-- modules/systems/<система>/*.lua  —  логика и приборы, сгруппированные по системе.
+addSearchPath(moduleDirectory.."/systems")
+addSearchPath(moduleDirectory.."/systems/aero")
+addSearchPath(moduleDirectory.."/systems/airdata")
+addSearchPath(moduleDirectory.."/systems/autopilot")
+addSearchPath(moduleDirectory.."/systems/cargo")
+addSearchPath(moduleDirectory.."/systems/debug")
+addSearchPath(moduleDirectory.."/systems/electrical")
+addSearchPath(moduleDirectory.."/systems/flight_ctrls")
+addSearchPath(moduleDirectory.."/systems/fuel")
+addSearchPath(moduleDirectory.."/systems/lights")
+addSearchPath(moduleDirectory.."/systems/navigation")
 
 -- Custom Avionics: объединение SASL2-плагина в единый SASL3 (il76luas).
 -- Приборы лежат в <самолёт>/Custom Avionics (+ подпапки ip44, var75k).
