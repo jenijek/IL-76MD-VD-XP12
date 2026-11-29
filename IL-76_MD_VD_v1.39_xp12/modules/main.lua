@@ -243,6 +243,11 @@ end
 switch_sound_flags = {0, 0, 0, 0, 0, 0, 0}
 sound_check_button = {0, 0}
 
+-- Библиотека компонентов (needle, texture, digitstape, clickable, rotary,
+-- switch, lamp и др.) — перенесена из SASL2-плагина. Путь ДО остальных,
+-- чтобы наши SASL2-совместимые компоненты имели приоритет над рамочными.
+addSearchPath(moduleDirectory.."/components")
+
 addSearchPath(moduleDirectory.."/scripts")
 addSearchPath(moduleDirectory.."/scripts/electric")
 addSearchPath(moduleDirectory.."/scripts/fuel_pumps")
@@ -261,6 +266,7 @@ addSearchPath(moduleDirectory.."/../Custom Avionics")
 addSearchPath(moduleDirectory.."/../Custom Avionics/ip44")
 addSearchPath(moduleDirectory.."/../Custom Avionics/var75k")
 
+addSearchResourcesPath(moduleDirectory.."/components")
 addSearchResourcesPath(moduleDirectory.."/sounds")
 addSearchResourcesPath(moduleDirectory.."/fonts")
 addSearchResourcesPath(moduleDirectory.."/images")

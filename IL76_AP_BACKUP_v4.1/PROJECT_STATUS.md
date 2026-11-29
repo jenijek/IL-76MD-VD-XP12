@@ -2507,3 +2507,32 @@ SASL CPU: 59-60% -> 0.06% (в 1000 раз). Ключевые факторы: о�
   приборов может дать ошибки API - лечим итеративно по SASLLog
 - ТЕСТ: панель приборов на месте, клики работают, SASLLog без ERROR.
   Если сломано - вернуть *.xpl.off -> *.xpl (откат к 2 плагинам)
+
+### МИГРАЦИЯ SASL3, шаг 2: библиотека компонентов (30.11.2026)
+- ПРИЧИНА (корень почему приборы ломались под il76luas): SASL2-плагин
+  давал богатую библиотеку компонентов (texture, needle, digitstape,
+  clickable, rotary, switch, lamp, tape...), а SASL3-плагин il76luas даёт
+  только rectangle/interactive. Не хватало самих ТИПОВ компонентов
+- АНАЛИЗ API-различий (важно):
+  * il76luas ПОДДЕРЖИВАЕТ голые drawTexture/drawText/drawRotatedTexture/
+    drawTexturePart/drawFrame/getTextureSize/loadImage — это настоящие
+    глобальные функции (api.lua). sasl.gl.* — лишь псевдонимы к ним
+    (gl.drawText=drawText). => SASL2-компоненты работают напрямую!
+  * приборы modules/ (radio) написаны в SASL3-стиле (sasl.gl.*), Custom
+    Avionics — в SASL2-стиле (голые) — но вызывают ОДНИ функции
+  * единственные отсутствующие: movePanelToTop (только togglePanelButton,
+    приборами НЕ используется) и updateValue (локальная функция rotary,
+    не коллбэк). Реальных пробелов в нужных компонентах НЕТ
+- СДЕЛАНО: 17 компонентов SASL2 перенесены в modules/components/
+  (needle, texture, textureLit, digitstape, clickable, rotary, switch,
+  lamp, tape, rotated_tape, free_texture, freeTexture, button, frame,
+  text, rectangle) + 11 ассетов (needle.tga, digits-tape.png и др.).
+  togglePanelButton пропущен (не используется)
+- modules/main.lua: добавлен путь modules/components (ДО остальных, выше
+  приоритет) в addSearchPath + addSearchResourcesPath
+- Приборы использ/компоненты: clickable 89x, needle 50x, texture 44x,
+  free_texture 12x, digitstape 17x, rectangle 10x, switch 7x, rotary 2x
+- Синтаксис main.lua + все 17 компонентов OK (liblua5.4). Скан всех 38
+  приборов: отсутствующих функций НЕТ
+- ТЕСТ: приборы рисуются и кликаются под единым плагином, SASLLog чист.
+  Возможный остаток: шрифты/звуки Custom Avionics (проверить по логу)
