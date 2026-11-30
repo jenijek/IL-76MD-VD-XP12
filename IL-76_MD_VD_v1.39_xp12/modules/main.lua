@@ -240,6 +240,24 @@ function regCom(CommandName,FuncName)
     registerCommandHandler(CommandName, 1, FuncName)
 end
 
+-- Совместимость SASL2 -> SASL3 (il76luas 3.22.x).
+-- Приборы Custom Avionics зовут SASL2-функцию createProp(name, type, default),
+-- которой в il76luas нет. Создаём публикуемый пользовательский датареф через
+-- createGlobalProperty*. Один и тот же датареф создаётся в нескольких приборах,
+-- поэтому повтор не должен падать: при ошибке возвращаем уже существующий.
+function createProp(drefName, drefType, drefDefault)
+    drefDefault = drefDefault or 0
+    local ctor, finder = createGlobalPropertyf, globalPropertyf
+    if drefType == "int" or drefType == "integer" then
+        ctor, finder = createGlobalPropertyi, globalPropertyi
+    elseif drefType == "string" or drefType == "str" then
+        ctor, finder = createGlobalPropertys, globalPropertys
+    end
+    local ok, handle = pcall(ctor, drefName, drefDefault, false, false, false)
+    if ok and handle ~= nil then return handle end
+    return finder(drefName)
+end
+
 switch_sound_flags = {0, 0, 0, 0, 0, 0, 0}
 sound_check_button = {0, 0}
 
