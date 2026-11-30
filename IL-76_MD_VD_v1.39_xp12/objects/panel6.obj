@@ -11107,7 +11107,7 @@ IDX 8909
 IDX 9256
 IDX 9255
 ATTR_no_cull
-ATTR_manip_toggle hand 1.000000 0.000000 sim/custom/xap/azs/AZS_msrp_on 
+ATTR_manip_toggle hand 1.000000 0.000000 il76/custom/xap/azs/AZS_msrp_on 
 ATTR_manip_wheel 1.000000
 TRIS 0 285
 ATTR_cull

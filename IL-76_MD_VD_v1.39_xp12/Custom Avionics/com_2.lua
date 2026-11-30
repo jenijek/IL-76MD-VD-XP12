@@ -14,7 +14,7 @@ dr_f("needed_speed", "il76/autopilot/needed_speed") -- необходимая с
 --defineProperty("digitsImage", loadImage("white_digit_strip.png", 3, 0, 10, 196)) 
 defineProperty("digitsImage", loadImage("green_digit_strip.png", 6, 0, 20, 392))
 local rotary_sound = loadSample('Custom Sounds/rot_click.wav')
-local ri65_sound = loadSample('Custom Sounds/device RI-65 is without fail.wav')
+local ri65_sound = loadSample('Custom Sounds/device_RI-65_is_without_fail.wav')
 
 
 

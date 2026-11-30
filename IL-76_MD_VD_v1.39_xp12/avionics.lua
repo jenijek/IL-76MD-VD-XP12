@@ -281,18 +281,18 @@ createProp("adb/zv1", "float", 0);
 createProp("adb/zv2", "float", 0);
 createProp("adb/zv3", "float", 0);
 createProp("adb/fthide", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_alt_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_press_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_brt_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_press_knob_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_fl_knob_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_mode_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_flightlevel_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_mode_but_left", "float", 0);
-createProp("sim/custom/elec/bus115_1_volt", "float", 0);
-createProp("sim/custom/switchers/ovhd/vbe_1_on", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_std_left", "float", 0);
-createProp("sim/custom/anim/sensors_caps", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_alt_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_press_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_brt_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_press_knob_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_fl_knob_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_mode_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_flightlevel_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_mode_but_left", "float", 0);
+createProp("il76/custom/elec/bus115_1_volt", "float", 0);
+createProp("il76/custom/switchers/ovhd/vbe_1_on", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_std_left", "float", 0);
+createProp("il76/custom/anim/sensors_caps", "float", 0);
 createProp("scp/api/ismaster", "float", 0);
 createProp("scp/api/hascontrol_1", "float", 0);
 createProp("adb/ipad", "float", 0);
@@ -326,24 +326,24 @@ createProp("km/ops", "float", 0);
 createProp("km/olsops", "float", 0);
 createProp("km/ols_lit", "float", 0);
 createProp("km/obs_lit", "float", 0);
-createProp("sim/custom/xap/misc/lan_light_sw", "float", 0)
-createProp("sim/custom/xap/misc/lan_light_sw2", "float", 0)
-createProp("sim/custom/xap/misc/lan_light_open_sw", "float", 0)
-createProp("sim/custom/xap/misc/lan_light_open_sw1", "float", 0)
-createProp("sim/custom/xap/misc/hide_left_lamp", "float", 0)
-createProp("sim/custom/xap/misc/hide_right_lamp", "float", 0)
-createProp("sim/custom/xap/azs/AZS_lan1_sw", "float", 1)
-createProp("sim/custom/xap/azs/AZS_lan2_sw", "float", 1)
-createProp("sim/custom/xap/azs/AZS_taxi1_sw", "float", 1)
-createProp("sim/custom/xap/azs/AZS_taxi2_sw", "float", 1)
+createProp("il76/custom/xap/misc/lan_light_sw", "float", 0)
+createProp("il76/custom/xap/misc/lan_light_sw2", "float", 0)
+createProp("il76/custom/xap/misc/lan_light_open_sw", "float", 0)
+createProp("il76/custom/xap/misc/lan_light_open_sw1", "float", 0)
+createProp("il76/custom/xap/misc/hide_left_lamp", "float", 0)
+createProp("il76/custom/xap/misc/hide_right_lamp", "float", 0)
+createProp("il76/custom/xap/azs/AZS_lan1_sw", "float", 1)
+createProp("il76/custom/xap/azs/AZS_lan2_sw", "float", 1)
+createProp("il76/custom/xap/azs/AZS_taxi1_sw", "float", 1)
+createProp("il76/custom/xap/azs/AZS_taxi2_sw", "float", 1)
 createProp("sim/aircraft/view/acf_lanlite_the", "float", 0)
-createProp("sim/custom/xap/misc/lan_light_cc", "float", 0)
+createProp("il76/custom/xap/misc/lan_light_cc", "float", 0)
 createProp("62", "float", 0)
 createProp("62k", "float", 0)
 createProp("pnv/ri65", "float", 0)
 
 -- time --
-createProp("sim/custom/xap/time/frame_time", "float", 0.01); -- time between frames
+createProp("il76/custom/xap/time/frame_time", "float", 0.01); -- time between frames
 
 dr_f("flight_time", "sim/time/total_flight_time_sec")
 local elapsed = math.floor(get(flight_time))

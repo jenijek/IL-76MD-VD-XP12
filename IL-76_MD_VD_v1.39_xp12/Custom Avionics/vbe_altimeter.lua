@@ -2,21 +2,21 @@
 size = {424, 424}
 
 defineProperty("gauge_num", 0)
-createProp("sim/custom/gauges/alt/vbe_alt_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_press_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_brt_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_press_knob_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_fl_knob_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_mode_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_alt_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_press_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_brt_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_press_knob_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_fl_knob_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_mode_left", "float", 0);
 
-createProp("sim/custom/gauges/alt/vbe_flightlevel_left", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_mode_but_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_flightlevel_left", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_mode_but_left", "float", 0);
 
-createProp("sim/custom/elec/bus27_volt_left", "float", 0);
-createProp("sim/custom/elec/bus115_1_volt", "float", 0);
-createProp("sim/custom/switchers/ovhd/vbe_1_on", "float", 0);
-createProp("sim/custom/gauges/alt/vbe_std_left", "float", 0);
-createProp("sim/custom/anim/sensors_caps", "float", 0);
+createProp("il76/custom/elec/bus27_volt_left", "float", 0);
+createProp("il76/custom/elec/bus115_1_volt", "float", 0);
+createProp("il76/custom/switchers/ovhd/vbe_1_on", "float", 0);
+createProp("il76/custom/gauges/alt/vbe_std_left", "float", 0);
+createProp("il76/custom/anim/sensors_caps", "float", 0);
 createProp("scp/api/ismaster", "float", 0);
 createProp("scp/api/hascontrol_1", "float", 0);
 -- current altitude
@@ -41,7 +41,7 @@ defineProperty("static_fail", globalPropertyi("sim/operation/failures/rel_static
 -- enviroment
 defineProperty("external_view", globalPropertyi("sim/graphics/view/view_is_external"))
 -- sources
-defineProperty("alt_mtr", globalPropertyf("sim/custom/gauges/alt/vbe_alt_left"))  -- indicated altitude in meters
+defineProperty("alt_mtr", globalPropertyf("il76/custom/gauges/alt/vbe_alt_left"))  -- indicated altitude in meters
 
 
 
@@ -51,27 +51,27 @@ defineProperty("pressure", globalPropertyf("sim/cockpit2/gauges/actuators/barome
 
 
 
-defineProperty("brt_knob", globalPropertyf("sim/custom/gauges/alt/vbe_brt_left"))  -- brightness knob
-defineProperty("press_knob", globalPropertyi("sim/custom/gauges/alt/vbe_press_knob_left"))  -- pressure knob
-defineProperty("fl_knob", globalPropertyi("sim/custom/gauges/alt/vbe_fl_knob_left"))  -- flight level knob
-defineProperty("vbe_mode", globalPropertyi("sim/custom/gauges/alt/vbe_mode_left"))  -- meters/feet mode
+defineProperty("brt_knob", globalPropertyf("il76/custom/gauges/alt/vbe_brt_left"))  -- brightness knob
+defineProperty("press_knob", globalPropertyi("il76/custom/gauges/alt/vbe_press_knob_left"))  -- pressure knob
+defineProperty("fl_knob", globalPropertyi("il76/custom/gauges/alt/vbe_fl_knob_left"))  -- flight level knob
+defineProperty("vbe_mode", globalPropertyi("il76/custom/gauges/alt/vbe_mode_left"))  -- meters/feet mode
 
-defineProperty("vbe_flightlevel", globalPropertyi("sim/custom/gauges/alt/vbe_flightlevel_left"))  -- эшелон
+defineProperty("vbe_flightlevel", globalPropertyi("il76/custom/gauges/alt/vbe_flightlevel_left"))  -- эшелон
 
-defineProperty("mode_button", globalPropertyi("sim/custom/gauges/alt/vbe_mode_but_left"))  -- mode button
+defineProperty("mode_button", globalPropertyi("il76/custom/gauges/alt/vbe_mode_but_left"))  -- mode button
 
 defineProperty("bus27_volt", globalPropertyf("pnv/button/akb1")) -- напряжение сети 27
 defineProperty("bus115_volt", globalPropertyf("pnv/button/avc1")) -- напряжение на сети 115в
 
 defineProperty("vbe_on", globalPropertyi("pnv/button/pso"))  -- power switcher
 
-defineProperty("vbe_std", globalPropertyi("sim/custom/gauges/alt/vbe_std_left"))  -- включение стандартного давления
+defineProperty("vbe_std", globalPropertyi("il76/custom/gauges/alt/vbe_std_left"))  -- включение стандартного давления
 -- time
 defineProperty("frame_time", globalPropertyf("sim/operation/misc/frame_rate_period")) -- flight time
 
 
 -- caps
-defineProperty("sensors_caps", globalPropertyi("sim/custom/anim/sensors_caps"))  -- чехлы и крышки
+defineProperty("sensors_caps", globalPropertyi("il76/custom/anim/sensors_caps"))  -- чехлы и крышки
 
 defineProperty("warning_volume_ratio", globalPropertyf("sim/operation/sound/warning_volume_ratio")) -- 
 

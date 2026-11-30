@@ -8,18 +8,18 @@ defineProperty("active", globalPropertyf("sim/cockpit2/radios/actuators/adf2_rig
 
 
 -- switchers on panel
-defineProperty("ark_mode", globalPropertyi("sim/custom/xap/ark/ark_1_mode"))
-defineProperty("ant_sw", globalPropertyi("sim/custom/xap/ark/ark_1_ant_sw"))
-defineProperty("left_1", globalPropertyf("sim/custom/xap/ark/ark_1_left_1"))  -- left disk for set 0-9 kHz
-defineProperty("left_10", globalPropertyf("sim/custom/xap/ark/ark_1_left_10"))  -- left disk for set 00-90 kHz
-defineProperty("left_100", globalPropertyf("sim/custom/xap/ark/ark_1_left_100"))  -- left disk for set 100-1200 kHz
-defineProperty("right_1", globalPropertyf("sim/custom/xap/ark/ark_1_right_1"))  -- right disk for set 0-9 kHz
-defineProperty("right_10", globalPropertyf("sim/custom/xap/ark/ark_1_right_10"))  -- right disk for set 00-90 kHz
-defineProperty("right_100", globalPropertyf("sim/custom/xap/ark/ark_1_right_100"))  -- right disk for set 100-1200 kHz
-defineProperty("backlit", globalPropertyi("sim/custom/xap/ark/ark_1_backlit"))
+defineProperty("ark_mode", globalPropertyi("il76/custom/xap/ark/ark_1_mode"))
+defineProperty("ant_sw", globalPropertyi("il76/custom/xap/ark/ark_1_ant_sw"))
+defineProperty("left_1", globalPropertyf("il76/custom/xap/ark/ark_1_left_1"))  -- left disk for set 0-9 kHz
+defineProperty("left_10", globalPropertyf("il76/custom/xap/ark/ark_1_left_10"))  -- left disk for set 00-90 kHz
+defineProperty("left_100", globalPropertyf("il76/custom/xap/ark/ark_1_left_100"))  -- left disk for set 100-1200 kHz
+defineProperty("right_1", globalPropertyf("il76/custom/xap/ark/ark_1_right_1"))  -- right disk for set 0-9 kHz
+defineProperty("right_10", globalPropertyf("il76/custom/xap/ark/ark_1_right_10"))  -- right disk for set 00-90 kHz
+defineProperty("right_100", globalPropertyf("il76/custom/xap/ark/ark_1_right_100"))  -- right disk for set 100-1200 kHz
+defineProperty("backlit", globalPropertyi("il76/custom/xap/ark/ark_1_backlit"))
 
-defineProperty("res_signal", globalPropertyf("sim/custom/xap/ark/ark_1_signal"))
--- ИСПРАВЛЕНО (08.07.2026): sim/custom/xap/time/frame_time — этот путь
+defineProperty("res_signal", globalPropertyf("il76/custom/xap/ark/ark_1_signal"))
+-- ИСПРАВЛЕНО (08.07.2026): il76/custom/xap/time/frame_time — этот путь
 -- НИКТО в проекте не создаёт (ни здесь, ни в modules/). Похоже на
 -- нетронутый артефакт копирования из другого проекта/шаблона. Если у
 -- пользователя нет стороннего плагина, создающего именно этот датареф,

@@ -20733,21 +20733,21 @@ IDX10	18740	18741	18742	18743	18744	18745	18746	18747	18748	18749
 	ANIM_begin
 	ANIM_show	2	2	pnv/button/rap_27v_switch
 	ANIM_hide	0	0	pnv/button/rap_27v_switch
-	ATTR_light_level	0.000000 1.000000 sim/custom/xap/misc/salon_brt
+	ATTR_light_level	0.000000 1.000000 il76/custom/xap/misc/salon_brt
 	ATTR_light_level_reset
 	TRIS	7488 8976
 	ANIM_end
 	ANIM_begin
 	ANIM_show	2	2	pnv/button/rap_27v_switch
 	ANIM_hide	0	0	pnv/button/rap_27v_switch
-	ATTR_light_level	0.000000 0.000001 sim/custom/xap/misc/salon_brt
+	ATTR_light_level	0.000000 0.000001 il76/custom/xap/misc/salon_brt
 	ATTR_light_level_reset
 	TRIS	16464 774
 	ANIM_end
 	ANIM_begin
 	ANIM_show	2	2	pnv/button/rap_27v_switch
 	ANIM_hide	0	0	pnv/button/rap_27v_switch
-	ATTR_light_level	0.000000 1.000000 sim/custom/xap/misc/salon_brt
+	ATTR_light_level	0.000000 1.000000 il76/custom/xap/misc/salon_brt
 	ATTR_light_level_reset
 	TRIS	17238 1512
 	ANIM_end

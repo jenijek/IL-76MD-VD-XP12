@@ -158141,7 +158141,7 @@ ANIM_begin
 ANIM_begin
 ANIM_begin
 ANIM_trans -0.866020 1.745360 6.232420 -0.866020 1.745360 6.232420 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_taxi2_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_taxi2_sw
 ANIM_trans 0.866020 -1.745360 -6.232420 0.866020 -1.745360 -6.232420 0.000000 0.000000 none
 ATTR_solid_camera
 ATTR_no_cull
@@ -158151,13 +158151,13 @@ TRIS 10320 432
 ANIM_end
 ANIM_begin
 ANIM_trans -0.866020 1.745360 6.232420 -0.866020 1.745360 6.232420 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_taxi2_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_taxi2_sw
 ANIM_trans 0.866020 -1.745360 -6.232420 0.866020 -1.745360 -6.232420 0.000000 0.000000 none
 ATTR_no_solid_camera
 ATTR_draw_disable
 ATTR_no_cockpit
 ATTR_reset
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_taxi2_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_taxi2_sw 
 ATTR_manip_wheel 0.100000
 TRIS 10752 36
 ANIM_end
@@ -158165,25 +158165,25 @@ ANIM_end
 ANIM_begin
 ANIM_begin
 ANIM_trans -0.845311 1.745360 6.232420 -0.845311 1.745360 6.232420 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_lan2_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_lan2_sw
 ANIM_trans 0.845311 -1.745360 -6.232420 0.845311 -1.745360 -6.232420 0.000000 0.000000 none
 ATTR_solid_camera
 ATTR_draw_enable
 ATTR_cockpit
 ATTR_shiny_rat 0.500000
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_taxi2_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_taxi2_sw 
 ATTR_manip_wheel 0.100000
 TRIS 10788 432
 ANIM_end
 ANIM_begin
 ANIM_trans -0.845311 1.745360 6.232420 -0.845311 1.745360 6.232420 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_lan2_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_lan2_sw
 ANIM_trans 0.845311 -1.745360 -6.232420 0.845311 -1.745360 -6.232420 0.000000 0.000000 none
 ATTR_no_solid_camera
 ATTR_draw_disable
 ATTR_no_cockpit
 ATTR_reset
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_lan2_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_lan2_sw 
 ATTR_manip_wheel 0.200000
 TRIS 11220 36
 ANIM_end
@@ -158191,25 +158191,25 @@ ANIM_end
 ANIM_begin
 ANIM_begin
 ANIM_trans 0.837589 1.748720 6.232960 0.837589 1.748720 6.232960 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_taxi1_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_taxi1_sw
 ANIM_trans -0.837589 -1.748720 -6.232960 -0.837589 -1.748720 -6.232960 0.000000 0.000000 none
 ATTR_solid_camera
 ATTR_draw_enable
 ATTR_cockpit
 ATTR_shiny_rat 0.500000
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_lan2_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_lan2_sw 
 ATTR_manip_wheel 0.200000
 TRIS 11256 432
 ANIM_end
 ANIM_begin
 ANIM_trans 0.837589 1.748720 6.232960 0.837589 1.748720 6.232960 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_taxi1_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_taxi1_sw
 ANIM_trans -0.837589 -1.748720 -6.232960 -0.837589 -1.748720 -6.232960 0.000000 0.000000 none
 ATTR_no_solid_camera
 ATTR_draw_disable
 ATTR_no_cockpit
 ATTR_reset
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_taxi1_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_taxi1_sw 
 ATTR_manip_wheel 0.300000
 TRIS 11688 36
 ANIM_end
@@ -158217,25 +158217,25 @@ ANIM_end
 ANIM_begin
 ANIM_begin
 ANIM_trans 0.859168 1.748720 6.232960 0.859168 1.748720 6.232960 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_lan1_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_lan1_sw
 ANIM_trans -0.859168 -1.748720 -6.232960 -0.859168 -1.748720 -6.232960 0.000000 0.000000 none
 ATTR_solid_camera
 ATTR_draw_enable
 ATTR_cockpit
 ATTR_shiny_rat 0.500000
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_taxi1_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_taxi1_sw 
 ATTR_manip_wheel 0.300000
 TRIS 11724 432
 ANIM_end
 ANIM_begin
 ANIM_trans 0.859168 1.748720 6.232960 0.859168 1.748720 6.232960 0.000000 0.000000 none
-ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/azs/AZS_lan1_sw
+ANIM_rotate -1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/azs/AZS_lan1_sw
 ANIM_trans -0.859168 -1.748720 -6.232960 -0.859168 -1.748720 -6.232960 0.000000 0.000000 none
 ATTR_no_solid_camera
 ATTR_draw_disable
 ATTR_no_cockpit
 ATTR_reset
-ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 sim/custom/xap/azs/AZS_lan1_sw 
+ATTR_manip_drag_axis hand 0.000000 0.000000 0.050000 1.000000 0.000000 il76/custom/xap/azs/AZS_lan1_sw 
 ATTR_manip_wheel 0.400000
 TRIS 12156 36
 ANIM_end
@@ -158321,7 +158321,7 @@ TRIS 13950 432
 ANIM_end
 ANIM_begin
 ANIM_trans -0.218974 1.682980 3.969010 -0.218974 1.682980 3.969010 0.000000 0.000000 none
-ANIM_rotate_begin 1.000000 0.000000 0.000000 sim/custom/xap/misc/lan_light_sw
+ANIM_rotate_begin 1.000000 0.000000 0.000000 il76/custom/xap/misc/lan_light_sw
 ANIM_rotate_key -1.000000 0.000000
 ANIM_rotate_key 0.000000 -40.000000
 ANIM_rotate_key 1.000000 -70.000000
@@ -158331,13 +158331,13 @@ TRIS 14382 432
 ANIM_end
 ANIM_begin
 ANIM_trans -0.289274 1.682980 3.969010 -0.289274 1.682980 3.969010 0.000000 0.000000 none
-ANIM_rotate 1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/misc/lan_light_open_sw1
+ANIM_rotate 1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/misc/lan_light_open_sw1
 ANIM_trans 0.289274 -1.682980 -3.969010 0.289274 -1.682980 -3.969010 0.000000 0.000000 none
 TRIS 14814 432
 ANIM_end
 ANIM_begin
 ANIM_trans -0.191274 1.682980 3.969210 -0.191274 1.682980 3.969210 0.000000 0.000000 none
-ANIM_rotate_begin 1.000000 0.000000 0.000000 sim/custom/xap/misc/lan_light_sw2
+ANIM_rotate_begin 1.000000 0.000000 0.000000 il76/custom/xap/misc/lan_light_sw2
 ANIM_rotate_key -1.000000 0.000000
 ANIM_rotate_key 0.000000 -40.000000
 ANIM_rotate_key 1.000000 -70.000000
@@ -158351,23 +158351,23 @@ ATTR_no_solid_camera
 ATTR_draw_disable
 ATTR_no_cockpit
 ATTR_shiny_rat 0.200000
-ATTR_manip_toggle up_down 1.000000 0.000000 sim/custom/xap/misc/lan_light_open_sw 
+ATTR_manip_toggle up_down 1.000000 0.000000 il76/custom/xap/misc/lan_light_open_sw 
 TRIS 15678 6
-ATTR_manip_toggle up_down 1.000000 0.000000 sim/custom/xap/misc/lan_light_open_sw1 
+ATTR_manip_toggle up_down 1.000000 0.000000 il76/custom/xap/misc/lan_light_open_sw1 
 TRIS 15684 6
-ATTR_manip_toggle down -1.000000 0.000000 sim/custom/xap/misc/lan_light_sw 
+ATTR_manip_toggle down -1.000000 0.000000 il76/custom/xap/misc/lan_light_sw 
 TRIS 15690 6
-ATTR_manip_toggle up 1.000000 0.000000 sim/custom/xap/misc/lan_light_sw 
+ATTR_manip_toggle up 1.000000 0.000000 il76/custom/xap/misc/lan_light_sw 
 TRIS 15696 6
-ATTR_manip_toggle up 1.000000 0.000000 sim/custom/xap/misc/lan_light_sw2 
+ATTR_manip_toggle up 1.000000 0.000000 il76/custom/xap/misc/lan_light_sw2 
 TRIS 15702 6
-ATTR_manip_toggle down -1.000000 0.000000 sim/custom/xap/misc/lan_light_sw2 
+ATTR_manip_toggle down -1.000000 0.000000 il76/custom/xap/misc/lan_light_sw2 
 TRIS 15708 6
 ANIM_end
 ANIM_end
 ANIM_begin
 ANIM_trans -0.254874 1.682980 3.969010 -0.254874 1.682980 3.969010 0.000000 0.000000 none
-ANIM_rotate 1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 sim/custom/xap/misc/lan_light_open_sw
+ANIM_rotate 1.000000 0.000000 0.000000 0.000000 -70.000000 0.000000 1.000000 il76/custom/xap/misc/lan_light_open_sw
 ANIM_trans 0.254874 -1.682980 -3.969010 0.254874 -1.682980 -3.969010 0.000000 0.000000 none
 ATTR_solid_camera
 ATTR_draw_enable
@@ -158697,15 +158697,15 @@ ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_cockpit
 ATTR_shiny_rat 0.200000
-ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 sim/custom/gauges/alt/vbe_fl_knob_left 
+ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 il76/custom/gauges/alt/vbe_fl_knob_left 
 ATTR_manip_wheel 1.000000
 TRIS 50457 78
-ATTR_manip_drag_axis rotate_medium 0.200000 0.000000 0.000000 0.100000 1.000000 sim/custom/gauges/alt/vbe_brt_left 
+ATTR_manip_drag_axis rotate_medium 0.200000 0.000000 0.000000 0.100000 1.000000 il76/custom/gauges/alt/vbe_brt_left 
 ATTR_manip_wheel 0.100000
 TRIS 50535 6
-ATTR_manip_push button 1.000000 0.000000 sim/custom/gauges/alt/vbe_mode_but_left 
+ATTR_manip_push button 1.000000 0.000000 il76/custom/gauges/alt/vbe_mode_but_left 
 TRIS 50541 6
-ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 sim/custom/gauges/alt/vbe_press_knob_left 
+ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 il76/custom/gauges/alt/vbe_press_knob_left 
 ATTR_manip_wheel 1.000000
 TRIS 50547 6
 ANIM_end
@@ -158714,7 +158714,7 @@ ATTR_cockpit
 TRIS 50553 18
 ANIM_end
 ANIM_begin
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int 1000.000000
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int 1000.000000
 ATTR_hard 
 TRIS 50571 36
 ATTR_draw_disable
@@ -159181,14 +159181,14 @@ ANIM_rotate -0.017464 0.241885 0.970148 0.000000 45.000000 0.000000 1.000000 sim
 ANIM_trans -0.798329 -0.831133 -3.476070 -0.798329 -0.831133 -3.476070 0.000000 0.000000 none
 TRIS 81891 7458
 ANIM_end
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int 1000.000000
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int 1000.000000
 ATTR_hard 
 TRIS 89349 48
 ATTR_light_level_reset
 ATTR_no_hard
 ATTR_no_cull
 TRIS 89397 36
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int 1000.000000
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int 1000.000000
 ATTR_hard 
 ATTR_cull
 TRIS 89433 93
@@ -159484,7 +159484,7 @@ ANIM_rotate -1.000000 0.000000 0.000000 0.000000 100.000000 0.000000 1.000000 pn
 ANIM_trans -0.525094 -0.741070 -3.497750 -0.525094 -0.741070 -3.497750 0.000000 0.000000 none
 TRIS 156909 180
 ANIM_end
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int 1000.000000
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_blend
@@ -161614,19 +161614,19 @@ TRIS 211479 30
 ATTR_draw_enable
 ATTR_cull
 ATTR_cockpit
-ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 sim/custom/gauges/alt/vbe_fl_knob_left 
+ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 il76/custom/gauges/alt/vbe_fl_knob_left 
 ATTR_manip_wheel 1.000000
 TRIS 211509 6
-ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 sim/custom/gauges/alt/vbe_press_knob_left 
+ATTR_manip_drag_axis rotate_medium 1.000000 0.000000 0.000000 -50.000000 60.000000 il76/custom/gauges/alt/vbe_press_knob_left 
 ATTR_manip_wheel 1.000000
 TRIS 211515 6
-ATTR_manip_push button 1.000000 0.000000 sim/custom/gauges/alt/vbe_mode_but_left 
+ATTR_manip_push button 1.000000 0.000000 il76/custom/gauges/alt/vbe_mode_but_left 
 TRIS 211521 6
-ATTR_manip_drag_axis rotate_medium 0.200000 0.000000 0.000000 0.100000 1.000000 sim/custom/gauges/alt/vbe_brt_left 
+ATTR_manip_drag_axis rotate_medium 0.200000 0.000000 0.000000 0.100000 1.000000 il76/custom/gauges/alt/vbe_brt_left 
 ATTR_manip_wheel 0.100000
 TRIS 211527 78
 ATTR_draw_disable
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int 1000.000000
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int 1000.000000
 ATTR_manip_command button sim/instruments/EFIS_tcas TCAS (Traffic Collision Avoidance System) informations - RIGHT NOW OTHER TRAFFICS ARE SHOWN ON THE MAP, NOT IN THE VVI AS EXPECTED
 TRIS 211605 6
 ATTR_draw_enable

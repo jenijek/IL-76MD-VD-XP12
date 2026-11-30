@@ -3,21 +3,21 @@ size = {2048, 2048}
 -- define property table
 
 
-defineProperty("lan_light_sw", globalPropertyi("sim/custom/xap/misc/lan_light_sw")) -- landing lights switch крыло
-defineProperty("lan_light_sw2", globalPropertyi("sim/custom/xap/misc/lan_light_sw2")) -- landing lights switch фюзеляж
-defineProperty("lan_light_open_sw", globalPropertyi("sim/custom/xap/misc/lan_light_open_sw")) -- landing lights switch выпуск уборка тумблер крыло
-defineProperty("lan_light_open_sw1", globalPropertyi("sim/custom/xap/misc/lan_light_open_sw1")) -- landing lights switch выпуск уборка тумблер фюзеляж
+defineProperty("lan_light_sw", globalPropertyi("il76/custom/xap/misc/lan_light_sw")) -- landing lights switch крыло
+defineProperty("lan_light_sw2", globalPropertyi("il76/custom/xap/misc/lan_light_sw2")) -- landing lights switch фюзеляж
+defineProperty("lan_light_open_sw", globalPropertyi("il76/custom/xap/misc/lan_light_open_sw")) -- landing lights switch выпуск уборка тумблер крыло
+defineProperty("lan_light_open_sw1", globalPropertyi("il76/custom/xap/misc/lan_light_open_sw1")) -- landing lights switch выпуск уборка тумблер фюзеляж
 
 
-defineProperty("hide_left_lamp", globalPropertyi("sim/custom/xap/misc/hide_left_lamp")) -- hide lamp on 3D object
-defineProperty("hide_right_lamp", globalPropertyi("sim/custom/xap/misc/hide_right_lamp")) -- hide lamp on 3D object
+defineProperty("hide_left_lamp", globalPropertyi("il76/custom/xap/misc/hide_left_lamp")) -- hide lamp on 3D object
+defineProperty("hide_right_lamp", globalPropertyi("il76/custom/xap/misc/hide_right_lamp")) -- hide lamp on 3D object
 
 
 -- AZS
-defineProperty("lan_light1", globalPropertyi("sim/custom/xap/azs/AZS_lan1_sw")) -- AZS left
-defineProperty("lan_light2", globalPropertyi("sim/custom/xap/azs/AZS_lan2_sw")) -- AZS right
-defineProperty("taxi_light1", globalPropertyi("sim/custom/xap/azs/AZS_taxi1_sw")) -- AZS left
-defineProperty("taxi_light2", globalPropertyi("sim/custom/xap/azs/AZS_taxi2_sw")) -- AZS right
+defineProperty("lan_light1", globalPropertyi("il76/custom/xap/azs/AZS_lan1_sw")) -- AZS left
+defineProperty("lan_light2", globalPropertyi("il76/custom/xap/azs/AZS_lan2_sw")) -- AZS right
+defineProperty("taxi_light1", globalPropertyi("il76/custom/xap/azs/AZS_taxi1_sw")) -- AZS left
+defineProperty("taxi_light2", globalPropertyi("il76/custom/xap/azs/AZS_taxi2_sw")) -- AZS right
 
 -- sim variables
 defineProperty("sim_lan_light_angle", globalPropertyf("sim/aircraft/view/acf_lanlite_the")) -- angle of OpenGL light
@@ -37,13 +37,13 @@ defineProperty("N3", globalPropertyf("sim/flightmodel/engine/ENGN_N2_[2]"))
 
 -- power
 
-defineProperty("lan_light_cc", globalPropertyf("sim/custom/xap/misc/lan_light_cc")) -- light current consumption
+defineProperty("lan_light_cc", globalPropertyf("il76/custom/xap/misc/lan_light_cc")) -- light current consumption
 
 defineProperty("DC_27_volt", globalPropertyf("pnv/button/akb1")) -- 27 volt
 
 
 -- time from simulator start
--- ИСПРАВЛЕНО (08.07.2026): sim/custom/xap/time/frame_time — тот же
+-- ИСПРАВЛЕНО (08.07.2026): il76/custom/xap/time/frame_time — тот же
 -- баг, что и в ark2.lua (см. подробный комментарий там). Путь никто
 -- не создаёт в проекте, get() мог возвращать nil, строки 112/115
 -- (сравнение и накопление passed) падали бы с ошибкой каждый кадр.

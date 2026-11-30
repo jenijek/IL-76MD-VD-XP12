@@ -11,7 +11,7 @@ appitch_up=findCommand("sim/autopilot/vertical_speed_up")
 
 
 defineProperty("actual_time", globalPropertyf("sim/time/total_running_time_sec"))
-defineProperty("bat_on_bus", globalPropertyi("sim/custom/xap/power/bat_on_bus"))
+defineProperty("bat_on_bus", globalPropertyi("il76/custom/xap/power/bat_on_bus"))
 defineProperty("gns430onoff", globalPropertyi("adb/GNS430/onoff"))
 defineProperty("gns430pageupdown", globalPropertyi("adb/GNS430/pageupdown"))
 defineProperty("gns430finetune", globalPropertyi("adb/GNS430/finetune"))

@@ -12131,7 +12131,7 @@ ATTR_cull
 TRIS 1080 792
 ANIM_end
 ANIM_begin
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_hard 
 ATTR_manip_toggle button 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot 
 TRIS 1872 72
@@ -12148,7 +12148,7 @@ ANIM_begin
 TRIS 2505 630
 ANIM_end
 ANIM_begin
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_hard 
 ATTR_no_cull
 TRIS 3135 69
@@ -12168,7 +12168,7 @@ ANIM_end
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ATTR_no_cull
 TRIS 3426 738
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_cull
 TRIS 4164 300
 ATTR_light_level_reset
@@ -12176,7 +12176,7 @@ ATTR_no_hard
 TRIS 4464 288
 ATTR_hard 
 TRIS 4752 528
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 TRIS 5280 654
 ANIM_begin
 ANIM_trans -0.675721 0.796696 3.501290 -0.675721 0.796696 3.501290 0.000000 0.000000 none
@@ -12322,7 +12322,7 @@ ANIM_begin
 ANIM_trans -0.469948 0.873198 3.458320 -0.469948 0.873198 3.458320 0.000000 0.000000 none
 ANIM_rotate -1.000000 0.000000 0.000000 182.000000 60.000000 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
 ANIM_trans 0.469948 -0.873198 -3.458320 0.469948 -0.873198 -3.458320 0.000000 0.000000 none
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 TRIS 13566 36
 ANIM_end
 ANIM_begin
@@ -12353,13 +12353,13 @@ ATTR_no_cull
 TRIS 13926 126
 ANIM_end
 TRIS 14052 459
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_hard 
 ATTR_cull
 TRIS 14511 300
 ANIM_begin
 ANIM_trans -0.703437 0.865267 3.445020 -0.703437 0.865267 3.445020 0.000000 0.000000 none
-ANIM_rotate 0.000000 -0.262741 -0.964866 0.000000 36.000000 0.000000 1.000000 sim/custom/gauges/alt/vbe_fl_knob_left
+ANIM_rotate 0.000000 -0.262741 -0.964866 0.000000 36.000000 0.000000 1.000000 il76/custom/gauges/alt/vbe_fl_knob_left
 ANIM_trans 0.703437 -0.865267 -3.445020 0.703437 -0.865267 -3.445020 0.000000 0.000000 none
 TRIS 14811 72
 ANIM_end
@@ -12372,9 +12372,9 @@ TRIS 14883 6
 ANIM_end
 ANIM_begin
 ANIM_trans -0.641853 0.865458 3.445390 -0.641853 0.865458 3.445390 0.000000 0.000000 none
-ANIM_rotate 0.000000 -0.257614 -0.966248 0.000000 36.000000 0.000000 1.000000 sim/custom/gauges/alt/vbe_press_knob_left
+ANIM_rotate 0.000000 -0.257614 -0.966248 0.000000 36.000000 0.000000 1.000000 il76/custom/gauges/alt/vbe_press_knob_left
 ANIM_trans 0.641853 -0.865458 -3.445390 0.641853 -0.865458 -3.445390 0.000000 0.000000 none
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_hard 
 ATTR_cull
 TRIS 14889 72
@@ -12436,7 +12436,7 @@ ANIM_begin
 ANIM_trans 0.616266 0.865992 3.460910 0.616266 0.865992 3.460910 0.000000 0.000000 none
 ANIM_rotate -1.000000 0.000000 0.000000 182.000000 60.000000 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
 ANIM_trans -0.616266 -0.865992 -3.460910 -0.616266 -0.865992 -3.460910 0.000000 0.000000 none
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 TRIS 19410 36
 ANIM_end
 ANIM_begin
@@ -12479,9 +12479,9 @@ TRIS 19860 138
 ANIM_end
 ANIM_begin
 ANIM_trans -0.703174 0.925206 3.431440 -0.703174 0.925206 3.431440 0.000000 0.000000 none
-ANIM_rotate 0.000000 -0.255903 -0.966702 0.000000 120.000000 0.000000 0.500000 sim/custom/gauges/alt/vbe_brt_left
+ANIM_rotate 0.000000 -0.255903 -0.966702 0.000000 120.000000 0.000000 0.500000 il76/custom/gauges/alt/vbe_brt_left
 ANIM_trans 0.703174 -0.925206 -3.431440 0.703174 -0.925206 -3.431440 0.000000 0.000000 none
-ATTR_light_level 0.000000 1.000000 sim/custom/lights/left_panel_int
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_cull
 TRIS 19998 69
 ANIM_end

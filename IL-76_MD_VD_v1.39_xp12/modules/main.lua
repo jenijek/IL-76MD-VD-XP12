@@ -242,10 +242,16 @@ end
 
 -- Совместимость SASL2 -> SASL3 (il76luas 3.22.x).
 -- Приборы Custom Avionics зовут SASL2-функцию createProp(name, type, default),
--- которой в il76luas нет. Создаём публикуемый пользовательский датареф через
--- createGlobalProperty*. Один и тот же датареф создаётся в нескольких приборах,
--- поэтому повтор не должен падать: при ошибке возвращаем уже существующий.
+-- которой в il76luas нет. Создаём ПУБЛИКУЕМЫЙ пользовательский датареф через
+-- createGlobalProperty* (его читает и 3D-кабина из .obj). ВАЖНО: SASL3 не даёт
+-- создавать датарефы в зарезервированном пространстве sim/... — поэтому во всём
+-- самолёте пространство sim/custom/ заменено на свой il76/custom/ (в скриптах и
+-- в OBJ), по образцу an-24/ (Ан-24) и tu-154/ (Ту-154) от LincolnCFCruz.
+-- Один и тот же датареф создаётся в нескольких приборах, поэтому кешируем:
+-- создаём один раз, при повторном вызове возвращаем уже готовый дескриптор.
+local _createdProps = {}
 function createProp(drefName, drefType, drefDefault)
+    if _createdProps[drefName] ~= nil then return _createdProps[drefName] end
     drefDefault = drefDefault or 0
     local ctor, finder = createGlobalPropertyf, globalPropertyf
     if drefType == "int" or drefType == "integer" then
@@ -254,9 +260,22 @@ function createProp(drefName, drefType, drefDefault)
         ctor, finder = createGlobalPropertys, globalPropertys
     end
     local ok, handle = pcall(ctor, drefName, drefDefault, false, false, false)
-    if ok and handle ~= nil then return handle end
-    return finder(drefName)
+    if not ok or handle == nil then handle = finder(drefName) end
+    _createdProps[drefName] = handle
+    return handle
 end
+
+-- Датарефы, которые анимируются в 3D-кабине (.obj), но раньше создавались
+-- отключённым SASL2-плагином, а не скриптами самолёта. Публикуем их здесь
+-- (значение по умолчанию 0), чтобы анимация ссылалась на реальный датареф и
+-- не было «dataref not found». Если позже появится логика — она просто пишет
+-- в эти же датарефы.
+createProp("il76/custom/lights/left_panel_int", "float", 0)
+createProp("il76/custom/xap/An24_sq/digit_2",   "float", 0)
+createProp("il76/custom/xap/An24_sq/digit_3",   "float", 0)
+createProp("il76/custom/xap/An24_sq/digit_4",   "float", 0)
+createProp("il76/custom/xap/azs/AZS_msrp_on",   "float", 0)
+createProp("il76/custom/xap/misc/salon_brt",    "float", 0)
 
 switch_sound_flags = {0, 0, 0, 0, 0, 0, 0}
 sound_check_button = {0, 0}

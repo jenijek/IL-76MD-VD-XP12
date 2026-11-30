@@ -6185,7 +6185,7 @@ IDX 4807
 IDX 4818
 ATTR_shiny_rat 0.900000
 TRIS 0 1797
-ATTR_light_level 0.000000 0.000001 sim/custom/xap/misc/salon_brt
+ATTR_light_level 0.000000 0.000001 il76/custom/xap/misc/salon_brt
 ATTR_reset
 TRIS 1797 420
 ANIM_begin

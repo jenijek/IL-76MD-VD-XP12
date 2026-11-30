@@ -13,7 +13,7 @@ defineProperty("dme_power_sw", globalPropertyf("pnv/button/pso")) -- power switc
 defineProperty("dme_mode_sw", globalPropertyf("adb/button/ri")) -- mode switcher for DME, 0 = km, 1 = miles
 
 
-defineProperty("dme_cc", globalPropertyf("sim/custom/xap/gauges/dme_cc")) --cc
+defineProperty("dme_cc", globalPropertyf("il76/custom/xap/gauges/dme_cc")) --cc
 
 defineProperty("frame_time", globalPropertyf("sim/operation/misc/frame_rate_period")) -- time for frames
 
