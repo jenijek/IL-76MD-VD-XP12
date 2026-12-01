@@ -276,6 +276,10 @@ createProp("il76/custom/xap/An24_sq/digit_3",   "float", 0)
 createProp("il76/custom/xap/An24_sq/digit_4",   "float", 0)
 createProp("il76/custom/xap/azs/AZS_msrp_on",   "float", 0)
 createProp("il76/custom/xap/misc/salon_brt",    "float", 0)
+-- Датарефы pnv/*, которые читает кабина/лампы, но их не создаёт ни один скрипт
+-- (раньше их вёл отключённый SASL2-плагин): публикуем, чтобы не было dead-ref.
+createProp("pnv/kp_mode",    "float", 0)
+createProp("pnv/valve1_lit", "float", 0)
 
 switch_sound_flags = {0, 0, 0, 0, 0, 0, 0}
 sound_check_button = {0, 0}
@@ -341,6 +345,10 @@ Cdref("flap_status", "il76/flaps/flaps") -- угол выпуска закрыл
 -- ранее никто не СОЗДАВАЛ этот датареф, только читали (dr_f) - давало "not found" из-за порядка загрузки)
 
 components = {
+	-- Логика авионики/щита питания: создаёт датарефы pnv/* (181 createProp),
+	-- в которые пишут манипуляторы 3D-кабины (тумблеры akb/gen/ausk и т.д.).
+	-- Грузится ПЕРВОЙ, чтобы датарефы существовали до чтения приборами.
+	avionics {},
 	time {},
 	flight_controls {},
 	nose_steer_smooth {},
