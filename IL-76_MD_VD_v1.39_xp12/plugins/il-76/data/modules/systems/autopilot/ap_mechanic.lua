@@ -136,7 +136,7 @@ dr_f("needed_hdg", "sim/cockpit2/autopilot/heading_dial_deg_mag_pilot") -- neede
 defineProperty("gps_dir_degt", globalPropertyf("sim/cockpit/radios/gps_course_degtm")) -- gps course
 defineProperty("gps_hdef_dot", globalPropertyf("sim/cockpit/radios/gps_hdef_dot")) -- gps course deviation
 
-defineProperty("obs1", globalPropertyf("sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot")) -- OBS course
+defineProperty("obs1_crs", globalPropertyf("sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot")) -- OBS course
 defineProperty("nav1_hdef_dot", globalPropertyf("sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot")) -- ILS/VOR course deviation
 defineProperty("nav1_vdef_dot", globalPropertyf("sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot")) -- ILS glideslope deviation
 
@@ -1331,7 +1331,7 @@ function horizontal_logic()
 				return
 			end
 
-			roll_command = hold_line(get(obs1), get(nav1_hdef_dot))
+			roll_command = hold_line(get(obs1_crs), get(nav1_hdef_dot))
 			set(ap_roll_reach, roll_command)
 
 		elseif get(ap_mode_selected) == 1 then -- удержание заданного курса
@@ -1353,7 +1353,7 @@ function horizontal_logic()
 			-- h_mode=0 (ЛАНД-H) -> obs1 (курс ILS/VOR), h_mode=1 (ЗК) -> needed_hdg (диск АП),
 			-- h_mode=2 (Маршрут) -> gps_dir_degt (линия пути по GPS)
 			local target_crs = get(needed_hdg)
-			if get(ap_mode_selected) == 0 then target_crs = get(obs1)
+			if get(ap_mode_selected) == 0 then target_crs = get(obs1_crs)
 			elseif get(ap_mode_selected) == 2 then target_crs = get(gps_dir_degt) end
 			print(string.format(
 				"[HORZ] h_mode=%d roll_reach=%+.2f° roll_now=%+.2f° hdg_now=%.1f° target_crs=%.1f° loc_err=%+.3f loc_int=%+.3f",

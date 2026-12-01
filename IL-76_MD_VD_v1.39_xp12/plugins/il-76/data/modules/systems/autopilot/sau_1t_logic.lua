@@ -19,12 +19,12 @@ Cdref("indicated_pitch", "il76/autopilot/indicated_pitch")  -- pitch from AHZ
 defineProperty("bus_27v_l", globalPropertyfae("sim/cockpit2/electrical/bus_volts", 1))
 defineProperty("bus_27v_r", globalPropertyfae("sim/cockpit2/electrical/bus_volts", 2))
 
-defineProperty("obs1", globalPropertyf("sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot")) -- OBS course
+defineProperty("obs1_crs", globalPropertyf("sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot")) -- OBS course
 defineProperty("ias", globalPropertyf("sim/cockpit2/gauges/indicators/airspeed_kts_pilot")) -- indicated airspeed in KTS
 defineProperty("mach", globalPropertyf("sim/flightmodel/misc/machno")) -- mach number
 
 dr_f("altitude", "sim/cockpit2/gauges/indicators/altitude_ft_pilot")
-dr_f("vvi", "sim/flightmodel/position/vh_ind_fpm")
+dr_f("vvi_fpm", "sim/flightmodel/position/vh_ind_fpm")
 dr_f("slip", "sim/cockpit2/gauges/indicators/slip_deg")
 dr_f("pitch_force", "il76/autopilot/ap_pitch_comm")
 dr_f("sim_ap_mode", "sim/cockpit/autopilot/autopilot_mode")
@@ -536,21 +536,21 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
 
     function course_left_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
         if phase == SASL_COMMAND_BEGIN and get(ap_roll_reach) > -max_roll_angle then
-            current_land_crs = get(obs1)
+            current_land_crs = get(obs1_crs)
             if(current_land_crs == 0) then
                 current_land_crs = 360
             end
-            set(obs1, current_land_crs - 1)
+            set(obs1_crs, current_land_crs - 1)
         end
     return 0
     end
     function course_right_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
         if phase == SASL_COMMAND_BEGIN and get(ap_roll_reach) < max_roll_angle then
-            current_land_crs = get(obs1)
+            current_land_crs = get(obs1_crs)
             if(current_land_crs == 359) then
                 current_land_crs = -1
             end
-            set(obs1, current_land_crs + 1)
+            set(obs1_crs, current_land_crs + 1)
         end
     return 0
     end

@@ -1,7 +1,7 @@
 size = { 256, 256 }
 
 -- initialize component property table
-defineProperty("vvi", globalPropertyf("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"))
+defineProperty("vvi_fpm", globalPropertyf("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"))
 
 -- background image
 defineProperty("background", loadImage("var75k.png", size[1], size[2]))
@@ -22,7 +22,7 @@ components = {
         position = { 30, 30, size[1]-60, size[2]-60 },
         image = get(needleImage),
         angle = function() 
-            local v = get(vvi) * 0.00508
+            local v = get(vvi_fpm) * 0.00508
             if 75 < v then
                 v = 75
             elseif -75 > v then

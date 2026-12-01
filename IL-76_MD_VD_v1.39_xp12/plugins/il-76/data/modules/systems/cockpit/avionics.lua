@@ -336,10 +336,10 @@ createProp("il76/custom/xap/azs/AZS_lan1_sw", "float", 1)
 createProp("il76/custom/xap/azs/AZS_lan2_sw", "float", 1)
 createProp("il76/custom/xap/azs/AZS_taxi1_sw", "float", 1)
 createProp("il76/custom/xap/azs/AZS_taxi2_sw", "float", 1)
-createProp("sim/aircraft/view/acf_lanlite_the", "float", 0)
+-- [удалено] битый createProp: sim/aircraft/view/acf_lanlite_the
 createProp("il76/custom/xap/misc/lan_light_cc", "float", 0)
-createProp("62", "float", 0)
-createProp("62k", "float", 0)
+-- [удалено] битый createProp: 62
+-- [удалено] битый createProp: 62k
 createProp("pnv/ri65", "float", 0)
 
 -- time --
