@@ -108,17 +108,17 @@ defineProperty("pso", globalPropertyf("pnv/button/pso"))
 defineProperty("pso_lit", globalPropertyf("pnv/pso_lit"))
 defineProperty("avc1", globalPropertyf("pnv/button/avc1"))
 defineProperty("avc1_lit", globalPropertyf("pnv/avc1_lit"))
-defineProperty("n1_1", globalPropertyf("sim/cockpit2/engine/indicators/N1_percent[0]"))
+defineProperty("n1_1", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[0]"))
 defineProperty("std301", globalPropertyf("adb/std301"))
 defineProperty("std301_lit", globalPropertyf("adb/std301_lit"))
 defineProperty("oos", globalPropertyf("adb/oos"))
-defineProperty("n1_2", globalPropertyf("sim/cockpit2/engine/indicators/N1_percent[1]"))
+defineProperty("n1_2", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[1]"))
 defineProperty("std302", globalPropertyf("adb/std302"))
 defineProperty("std302_lit", globalPropertyf("adb/std302_lit"))
-defineProperty("n1_3", globalPropertyf("sim/cockpit2/engine/indicators/N1_percent[2]"))
+defineProperty("n1_3", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[2]"))
 defineProperty("std303", globalPropertyf("adb/std303"))
 defineProperty("std303_lit", globalPropertyf("adb/std303_lit"))
-defineProperty("n1_4", globalPropertyf("sim/cockpit2/engine/indicators/N1_percent[3]"))
+defineProperty("n1_4", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[3]"))
 defineProperty("std304", globalPropertyf("adb/std304"))
 defineProperty("std304_lit", globalPropertyf("adb/std304_lit"))
 defineProperty("vs", globalPropertyf("sim/autopilot/vertical_speed_pre_sel"))
@@ -221,22 +221,22 @@ if get(pborp) == 1  then
 	   
 	   
 	   
-if get(n1_1)  > 1  and get(std301)   == 1   and get(n1_1)   < 18.0 or get (oos) == 1 then
+if (get(n1_1) or 0)  > 1  and get(std301)   == 1   and (get(n1_1) or 0)   < 18.0 or get (oos) == 1 then
        set(std301_lit,1)
     else 
        set(std301_lit,0)
 	   end
-if get(n1_2)  > 1  and get(std302)   == 1   and get(n1_2)   < 18.0 or get (oos) == 1 then
+if (get(n1_2) or 0)  > 1  and get(std302)   == 1   and (get(n1_2) or 0)   < 18.0 or get (oos) == 1 then
        set(std302_lit,1)
     else 
        set(std302_lit,0)
 	   end
-if get(n1_3)  > 1  and get(std303)   == 1   and get(n1_3)   < 18.0 or get (oos) == 1 then
+if (get(n1_3) or 0)  > 1  and get(std303)   == 1   and (get(n1_3) or 0)   < 18.0 or get (oos) == 1 then
        set(std303_lit,1)
     else 
        set(std303_lit,0)
 	   end
-if get(n1_4)  > 1  and get(std304)   == 1   and get(n1_4)   < 18.0 or get (oos) == 1 then
+if (get(n1_4) or 0)  > 1  and get(std304)   == 1   and (get(n1_4) or 0)   < 18.0 or get (oos) == 1 then
        set(std304_lit,1)
     else 
        set(std304_lit,0)

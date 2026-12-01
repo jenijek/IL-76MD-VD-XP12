@@ -125,7 +125,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 - 1
             if freq_100 < 118 then freq_100 = 136 end
@@ -149,7 +149,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 + 1
             if freq_100 > 136 then freq_100 = 118 end
@@ -175,7 +175,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_10 = math.floor((freq_10_show - 25) / 10)
             
@@ -200,7 +200,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_10 = math.floor((freq_10_show + 25) / 10)
 

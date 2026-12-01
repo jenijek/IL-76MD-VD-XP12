@@ -62,19 +62,19 @@ end
 function cap_sound_function(aa,ii)
 	if get(aa)==2 then
 		if sound_check_cap[ii]==1 then
-			playSample(cap_sound, 0)
+			playSample(cap_sound, false)
 			sound_check_cap[ii]=2
 		end
 	end
 	if get(aa)==1 then
 		if sound_check_cap[ii]==0 then
-			playSample(cap_sound, 0)
+			playSample(cap_sound, false)
 			sound_check_cap[ii]=1
 		end
 	end
 	if get(aa)==0 then
 		if sound_check_cap[ii]==1 or sound_check_cap[ii]==2 then
-			playSample(cap_sound, 0)
+			playSample(cap_sound, false)
 			sound_check_cap[ii]=0
 		end
 	end
@@ -83,37 +83,37 @@ end
 function button_sound_function(aaa,iii, sample_name)
 	if get(aaa)==5 then
 		if sound_check_button[iii]~=5 then
-			playSample(sample_name, 0)
+			playSample(sample_name, false)
 			sound_check_button[iii]=5
 		end
 	end
 	if get(aaa)==4 then
 		if sound_check_button[iii]~=4 then
-			playSample(sample_name, 0)
+			playSample(sample_name, false)
 			sound_check_button[iii]=4
 		end
 	end
 	if get(aaa)==3 then
 		if sound_check_button[iii]~=3 then
-			playSample(sample_name, 0)
+			playSample(sample_name, false)
 			sound_check_button[iii]=3
 		end
 	end
 	if get(aaa)==2 then
 		if sound_check_button[iii]~=2 then
-			playSample(sample_name, 0)
+			playSample(sample_name, false)
 			sound_check_button[iii]=2
 		end
 	end
 	if get(aaa)==1 then
 		if sound_check_button[iii]~=1 then
-			playSample(sample_name, 0)
+			playSample(sample_name, false)
 			sound_check_button[iii]=1
 		end
 	end
 	if get(aaa)==0  then
 		if sound_check_button[iii]~=0 then
-			playSample(sample_name, 0)
+			playSample(sample_name, false)
 			sound_check_button[iii]=0
 		end
 	end

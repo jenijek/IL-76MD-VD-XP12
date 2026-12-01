@@ -81,7 +81,7 @@ components = {
         step = 1;
         position = { 110, 0, 55, 70 };
         adjuster = function(v)
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			v = math.floor(v + 0.5)
 			if v > 359 then v = v - 360
 			elseif v < 0 then v = v + 360 end

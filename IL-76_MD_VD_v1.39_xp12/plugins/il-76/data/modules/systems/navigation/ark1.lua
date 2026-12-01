@@ -195,7 +195,7 @@ components = {
             
 			local freq
             if ones_left > 0 then
-               playSample(rotary_sound, 0)
+               playSample(rotary_sound, false)
 			   ones_left = ones_left - 1
                freq = hundreds_left + decades_left + ones_left
                if act == 0 then
@@ -221,7 +221,7 @@ components = {
         onMouseClick = function(x, y, button) 
 			local freq
             if ones_left < 9 then
-               playSample(rotary_sound, 0)
+               playSample(rotary_sound, false)
 			   ones_left = ones_left + 1
                freq = hundreds_left + decades_left + ones_left
                if act == 0 then
@@ -248,7 +248,7 @@ components = {
         onMouseClick = function(x, y, button) 
             local freq
             if ones_right > 0 then
-               playSample(rotary_sound, 0)
+               playSample(rotary_sound, false)
 			   ones_right = ones_right - 1
                freq = hundreds_right + decades_right + ones_right
                if act == 0 then
@@ -274,7 +274,7 @@ components = {
         onMouseClick = function(x, y, button) 
             local freq
             if ones_right < 9 then
-               playSample(rotary_sound, 0)
+               playSample(rotary_sound, false)
 			   ones_right = ones_right + 1
                freq = hundreds_right + decades_right + ones_right
                if act == 0 then
@@ -299,7 +299,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             decades_left = decades_left - 10
             if decades_left == -10 then decades_left = 90 end
@@ -324,7 +324,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             decades_left = decades_left + 10
             if decades_left == 100 then decades_left = 0 end
@@ -350,7 +350,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             decades_right = decades_right - 10
             if decades_right == -10 then decades_right = 90 end
@@ -376,7 +376,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             decades_right = decades_right + 10
             if decades_right == 100 then decades_right = 0 end
@@ -402,7 +402,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             hundreds_left = hundreds_left - 100
             if hundreds_left == 0 then hundreds_left = 1200 end
@@ -427,7 +427,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             hundreds_left = hundreds_left + 100
             if hundreds_left == 1300 then hundreds_left = 100 end
@@ -453,7 +453,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             hundreds_right = hundreds_right - 100
             if hundreds_right == 0 then hundreds_right = 1200 end
@@ -478,7 +478,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(big_rot_sound, 0)
+            playSample(big_rot_sound, false)
 			local freq
             hundreds_right = hundreds_right + 100
             if hundreds_right == 1300 then hundreds_right = 100 end
@@ -505,7 +505,7 @@ components = {
         
         onMouseClick = function(x, y, button) 
 			local a = get(ark_mode) - 1
-			if a >= 0 then playSample(small_rot_sound, 0) end
+			if a >= 0 then playSample(small_rot_sound, false) end
 			if a < 0 then a = 0 end
             set(ark_mode, a)
             return true
@@ -525,7 +525,7 @@ components = {
         
         onMouseClick = function(x, y, button) 
 			local a = get(ark_mode) + 1
-			if a <=3 then playSample(small_rot_sound, 0) end
+			if a <=3 then playSample(small_rot_sound, false) end
 			if a > 3 then a = 3 end
             set(ark_mode, a)
             return true
@@ -546,14 +546,14 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            if not switcher_pushed then playSample(switch_sound, 0) end
+            if not switcher_pushed then playSample(switch_sound, false) end
 			switcher_pushed = true
 			set(ant_sw, -1)
 			return true
         end,
 		onMouseUp = function()
             switcher_pushed = false
-			playSample(switch_sound, 0)
+			playSample(switch_sound, false)
 			set(ant_sw, 0)
 			return true		
 		end
@@ -571,14 +571,14 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            if not switcher_pushed then playSample(switch_sound, 0) end
+            if not switcher_pushed then playSample(switch_sound, false) end
 			switcher_pushed = true
 			set(ant_sw, 1)
 			return true
         end,
 		onMouseUp = function()
             switcher_pushed = false
-			playSample(switch_sound, 0)
+			playSample(switch_sound, false)
 			set(ant_sw, 0)
 			return true		
 		end
@@ -595,7 +595,7 @@ components = {
        -- btnOff = get(tmb_left),
         onMouseClick = function()
 			if not switcher_pushed then           
-				playSample(switch_sound, 0)
+				playSample(switch_sound, false)
 				if get(active) == 1 then
 					set(active, 0)
 					set(left_freq, freq_L)

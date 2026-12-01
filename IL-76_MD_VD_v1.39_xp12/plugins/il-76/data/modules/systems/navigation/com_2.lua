@@ -45,7 +45,7 @@ function update()
    
    
    if get(ri65) == 1 then
-		playSample(ri65_sound, 0)
+		playSample(ri65_sound, false)
 	end
 
 end
@@ -127,7 +127,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 - 1
             if freq_100 < 118 then freq_100 = 136 end
@@ -151,7 +151,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 + 1
             if freq_100 > 136 then freq_100 = 118 end
@@ -179,7 +179,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
             set(needed_speed, get(needed_speed) - 1)
             
             return true
@@ -198,7 +198,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
             set(needed_speed, get(needed_speed) + 1)
             
             return true

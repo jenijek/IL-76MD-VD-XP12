@@ -111,7 +111,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 - 1
             if freq_100 < 108 then freq_100 = 117 end
@@ -135,7 +135,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 + 1
             if freq_100 > 117 then freq_100 = 108 end
@@ -161,7 +161,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_10 = freq_10 - 5
             if freq_10 < 0 then freq_10 = 95 end
@@ -188,7 +188,7 @@ components = {
         },  
         
         onMouseClick = function(x, y, button) 
-            playSample(rotary_sound, 0)
+            playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_10 = freq_10 + 5
             if freq_10 > 95 then freq_10 = 0 end
@@ -213,7 +213,7 @@ components = {
         --btnOff = get(tmb_dn),
         onMouseClick = function()
             if not switcher_pushed then
-				playSample(switch_sound, 0)
+				playSample(switch_sound, false)
 				if get(dme_power_sw) ~= 0 then
 					set(dme_power_sw, 0)
 				else
@@ -238,7 +238,7 @@ components = {
         --btnOff = get(tmb_dn),
         onMouseClick = function()
             if not switcher_pushed then
-				playSample(switch_sound, 0)
+				playSample(switch_sound, false)
 				if get(dme_mode_sw) ~= 0 then
 					set(dme_mode_sw, 0)
 				else
