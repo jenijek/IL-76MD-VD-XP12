@@ -17,13 +17,13 @@ else
 end
 
 function update()
-	if get(akb3_k) > 0.5 then	
-		if get(akb3) < 0.5 then
+	if (get(akb3_k) or 0) > 0.5 then	
+		if (get(akb3) or 0) < 0.5 then
 			set(akb3, 1)
 		end
 	end
 		
-	if get(akb3) > 0.5 then		
+	if (get(akb3) or 0) > 0.5 then		
 		acc3_work(1)
 	else 
 		acc3_work(0)
@@ -33,7 +33,7 @@ function update()
 		set(akb3, 1)
 	else 
 		set(akb3, 0)
-		if get(akb3_k) > 0.5 then
+		if (get(akb3_k) or 0) > 0.5 then
 			set(akb3_k, 0)
 		end
 	end

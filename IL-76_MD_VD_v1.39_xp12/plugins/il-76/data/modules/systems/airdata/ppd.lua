@@ -16,13 +16,13 @@ function update()
 end
 
 function ppd_switch()
-    if get(ppd_k) < 0.5 then	
-		if get(ppd_sw) > 0.5 then
+    if (get(ppd_k) or 0) < 0.5 then	
+		if (get(ppd_sw) or 0) > 0.5 then
 			set(ppd_sw, 0)
 		end
     end
-    if get(ppd_sw) > 0.5 then
-        if (get(bus_27v_r) > 0 or get(bus_27v_l) > 0) then 
+    if (get(ppd_sw) or 0) > 0.5 then
+        if ((get(bus_27v_r) or 0) > 0 or (get(bus_27v_l) or 0) > 0) then 
             set(ppd_1, 1)
             set(ppd_2, 1)
         else

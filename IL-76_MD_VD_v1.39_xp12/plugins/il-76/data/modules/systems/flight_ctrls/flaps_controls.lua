@@ -46,10 +46,10 @@ flaps_command_down = findCommand("sim/flight_controls/flaps_down")
 
 function flaps_up_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
     if phase == SASL_COMMAND_BEGIN then
-        if get(flaps_set_position) > 0 then
+        if (get(flaps_set_position) or 0) > 0 then
             set(flaps_set_position, get(flaps_set_position) - 1)
         end
-        if get(slats_set_position) > 0 then
+        if (get(slats_set_position) or 0) > 0 then
             set(slats_set_position, get(slats_set_position) - 1)
         end
     end
@@ -58,10 +58,10 @@ end
 
 function flaps_down_handler(phase)
 	if phase == SASL_COMMAND_BEGIN then
-        if get(flaps_set_position) < 4 then
+        if (get(flaps_set_position) or 0) < 4 then
             set(flaps_set_position, get(flaps_set_position) + 1)
         end
-        if get(slats_set_position) < 4 then
+        if (get(slats_set_position) or 0) < 4 then
             set(slats_set_position, get(slats_set_position) + 1)
         end
     end
@@ -81,7 +81,7 @@ local slat_pos = get(slats_ratio)
 local passed = get(frame_time)
 
 function update()
-    if (get(bus_27v_r) > 22 or get(bus_27v_l) > 22) then 
+    if ((get(bus_27v_r) or 0) > 22 or (get(bus_27v_l) or 0) > 22) then 
         power_on_27v = true
     end
 

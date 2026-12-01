@@ -215,7 +215,7 @@ end
 
 function update()
 
-	if (get(bus_27v_r) > 22 or get(bus_27v_l) > 22) then
+	if ((get(bus_27v_r) or 0) > 22 or (get(bus_27v_l) or 0) > 22) then
 		power_on_27v = true
 	else
 		power_on_27v = false

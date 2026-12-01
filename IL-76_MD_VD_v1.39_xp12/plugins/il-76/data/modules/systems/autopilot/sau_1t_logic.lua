@@ -500,7 +500,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
     roll_center_com = sasl.createCommand ("il76/autopilot/pitch_center", "roll center")
 
     function roll_left_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
-        if phase == SASL_COMMAND_BEGIN and get(ap_roll_reach) > -max_roll_angle then
+        if phase == SASL_COMMAND_BEGIN and (get(ap_roll_reach) or 0) > -max_roll_angle then
             set(ap_roll_reach, get(roll_knob) - 1)
             set(horizontal_lit, 0)
             set(ap_horizontal_ch, 0)
@@ -509,7 +509,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
     return 0
     end
     function roll_right_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
-        if phase == SASL_COMMAND_BEGIN and get(ap_roll_reach) < max_roll_angle then
+        if phase == SASL_COMMAND_BEGIN and (get(ap_roll_reach) or 0) < max_roll_angle then
             set(ap_roll_reach, get(roll_knob) + 1)
             set(horizontal_lit, 0)
             set(ap_horizontal_ch, 0)
@@ -535,7 +535,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
     course_right_com = sasl.createCommand ("il76/autopilot/course_knob_up" , "course right")
 
     function course_left_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
-        if phase == SASL_COMMAND_BEGIN and get(ap_roll_reach) > -max_roll_angle then
+        if phase == SASL_COMMAND_BEGIN and (get(ap_roll_reach) or 0) > -max_roll_angle then
             current_land_crs = get(obs1_crs)
             if(current_land_crs == 0) then
                 current_land_crs = 360
@@ -545,7 +545,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
     return 0
     end
     function course_right_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
-        if phase == SASL_COMMAND_BEGIN and get(ap_roll_reach) < max_roll_angle then
+        if phase == SASL_COMMAND_BEGIN and (get(ap_roll_reach) or 0) < max_roll_angle then
             current_land_crs = get(obs1_crs)
             if(current_land_crs == 359) then
                 current_land_crs = -1
@@ -597,7 +597,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
             current_mode = get(ap_mode_selected)
             if current_mode > 0 then
                 set(ap_mode_selected, current_mode - 1)
-                if get(horizontal_lit) > 0 then
+                if (get(horizontal_lit) or 0) > 0 then
                     set(ap_roll_reach, 0)
                 end
                 set(horizontal_lit, 0)
@@ -612,7 +612,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
             current_mode = get(ap_mode_selected)
             if current_mode < 2 then
                 set(ap_mode_selected, current_mode + 1)
-                if get(horizontal_lit) > 0 then
+                if (get(horizontal_lit) or 0) > 0 then
                     set(ap_roll_reach, 0)
                 end
                 set(horizontal_lit, 0)
@@ -706,7 +706,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
 set(ap_pitch_FDM, 1)
 
 function update()
-	if (get(bus_27v_r) > 22 or get(bus_27v_l) > 22) then 
+	if ((get(bus_27v_r) or 0) > 22 or (get(bus_27v_l) or 0) > 22) then 
         power_on_27v = true
     else
         power_on_27v = false
@@ -767,29 +767,29 @@ end
 
 -- power off
 function power_off()
-    if get(aps_mode) > 0 then set(aps_mode, 0) end
-    if get(autothrottle_mode) > 0 then set(autothrottle_mode, 0) end
-    if get(curse_mode) > 0 then set(curse_mode, 0) end
-    if get(roll_mode) > 0 then set(roll_mode, 0) end
-    if get(pitch_mode) > 0 then set(pitch_mode, 0) end
+    if (get(aps_mode) or 0) > 0 then set(aps_mode, 0) end
+    if (get(autothrottle_mode) or 0) > 0 then set(autothrottle_mode, 0) end
+    if (get(curse_mode) or 0) > 0 then set(curse_mode, 0) end
+    if (get(roll_mode) or 0) > 0 then set(roll_mode, 0) end
+    if (get(pitch_mode) or 0) > 0 then set(pitch_mode, 0) end
 
-    if get(aps_on_lit) > 0 then set(aps_on_lit, 0) end
-    if get(aps_on_dubl_lit) > 0 then set(aps_on_dubl_lit, 0) end
-    if get(aps_off_lit) > 0 then set(aps_off_lit, 0) end
-    if get(autothrottle_on_lit) > 0 then set(autothrottle_on_lit, 0) end
-    if get(autothrottle_on_dubl_lit) > 0 then set(autothrottle_on_dubl_lit, 0) end
-    if get(autothrottle_off_lit) > 0 then set(autothrottle_off_lit, 0) end
-    if get(curse_on_lit) > 0 then set(curse_on_lit, 0) end
-    if get(curse_on_dubl_lit) > 0 then set(curse_on_dubl_lit, 0) end
-    if get(curse_off_lit) > 0 then set(curse_off_lit, 0) end
-    if get(roll_on_lit) > 0 then set(roll_on_lit, 0) end
-    if get(roll_on_dubl_lit) > 0 then set(roll_on_dubl_lit, 0) end
-    if get(roll_off_lit) > 0 then set(roll_off_lit, 0) end
-    if get(pitch_on_lit) > 0 then set(pitch_on_lit, 0) end
-    if get(pitch_on_dubl_lit) > 0 then set(pitch_on_dubl_lit, 0) end
-    if get(pitch_off_lit) > 0 then set(pitch_off_lit, 0) end
+    if (get(aps_on_lit) or 0) > 0 then set(aps_on_lit, 0) end
+    if (get(aps_on_dubl_lit) or 0) > 0 then set(aps_on_dubl_lit, 0) end
+    if (get(aps_off_lit) or 0) > 0 then set(aps_off_lit, 0) end
+    if (get(autothrottle_on_lit) or 0) > 0 then set(autothrottle_on_lit, 0) end
+    if (get(autothrottle_on_dubl_lit) or 0) > 0 then set(autothrottle_on_dubl_lit, 0) end
+    if (get(autothrottle_off_lit) or 0) > 0 then set(autothrottle_off_lit, 0) end
+    if (get(curse_on_lit) or 0) > 0 then set(curse_on_lit, 0) end
+    if (get(curse_on_dubl_lit) or 0) > 0 then set(curse_on_dubl_lit, 0) end
+    if (get(curse_off_lit) or 0) > 0 then set(curse_off_lit, 0) end
+    if (get(roll_on_lit) or 0) > 0 then set(roll_on_lit, 0) end
+    if (get(roll_on_dubl_lit) or 0) > 0 then set(roll_on_dubl_lit, 0) end
+    if (get(roll_off_lit) or 0) > 0 then set(roll_off_lit, 0) end
+    if (get(pitch_on_lit) or 0) > 0 then set(pitch_on_lit, 0) end
+    if (get(pitch_on_dubl_lit) or 0) > 0 then set(pitch_on_dubl_lit, 0) end
+    if (get(pitch_off_lit) or 0) > 0 then set(pitch_off_lit, 0) end
 
-    if get(ap_on_lit) > 0 then 
+    if (get(ap_on_lit) or 0) > 0 then 
         set(ap_on_lit, 0)
         set(course_lit, 0)
         playSample(autopilot_disconnect_sound)
@@ -1201,7 +1201,7 @@ function autopilot_control()
         if(get(ap_v_mode_selected) == 0 and get(ap_vertical_ch) == 1 and get(ap_horizontal_ch) == 1 and get(ap_mode_selected) == 0) then -- если включена стабилизация высоты и захвачен курс ILS...
 
 
-            if(get(flap_status) >= 42 and get(gear1def) == 1 and get(gear2def) == 1 and get(gear3def) == 1 and get(gear4def) == 1 and get(gear5def) == 1) then -- и если закрылки выпущены полностью (>=42°), и все шасси выпущены...
+            if((get(flap_status) or 0) >= 42 and get(gear1def) == 1 and get(gear2def) == 1 and get(gear3def) == 1 and get(gear4def) == 1 and get(gear5def) == 1) then -- и если закрылки выпущены полностью (>=42°), и все шасси выпущены...
 
 
                 if math.abs(get(nav1_vdef_dot)) < 0.7 and get(gs_flag) == 1 then -- и мы можем захватить глиссаду...
@@ -1225,7 +1225,7 @@ function ap_on_switch(mode)
         -- ЗАЩИТА: запрет включения АП ниже 400м над земной поверхностью.
         -- Если высота меньше порога - АП не включается вообще (каналы
         -- не активируются), как требует РЛЭ для безопасного применения АП.
-        if mode == 1 and get(agl_alt) < 400 then
+        if mode == 1 and (get(agl_alt) or 0) < 400 then
             return
         end
 

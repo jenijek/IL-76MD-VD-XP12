@@ -48,27 +48,27 @@ if get(avc1) == 1 then
         set(Avc_1, 0)
         end
 	
-	if get(gns430pageupdown)>gns430pageupdownLOC then
+	if (get(gns430pageupdown) or 0)>gns430pageupdownLOC then
 		commandOnce(g430n1_page_up)
 		gns430pageupdownLOC=get(gns430pageupdown)
 	end
-	if get(gns430pageupdown)<gns430pageupdownLOC then
+	if (get(gns430pageupdown) or 0)<gns430pageupdownLOC then
 		commandOnce(g430n1_page_down)
 		gns430pageupdownLOC=get(gns430pageupdown)
 	end
-        if get(gns430finetune)>gns430finetuneLOC then
+        if (get(gns430finetune) or 0)>gns430finetuneLOC then
 		commandOnce(g430n1_fine_up)
 		gns430finetuneLOC=get(gns430finetune)
 	end
-	if get(gns430finetune)<gns430finetuneLOC then
+	if (get(gns430finetune) or 0)<gns430finetuneLOC then
 		commandOnce(g430n1_fine_down)
 		gns430finetuneLOC=get(gns430finetune)
 	end
-   if get(appitchupdown)<appitchupdownLOC then
+   if (get(appitchupdown) or 0)<appitchupdownLOC then
 		commandOnce(appitch_down)
 		appitchupdownLOC=get(appitchupdown)
 	end
-	if get(appitchupdown)>appitchupdownLOC then
+	if (get(appitchupdown) or 0)>appitchupdownLOC then
 		commandOnce(appitch_up)
 		appitchupdownLOC=get(appitchupdown)
 	end

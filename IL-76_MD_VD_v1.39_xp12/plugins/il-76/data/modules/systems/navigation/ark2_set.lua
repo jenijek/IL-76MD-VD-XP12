@@ -171,7 +171,7 @@ function update()
 	local source_angle = get(adf)
 	local mode = get(ark_mode)
 	local signal = 0
-	if power and mode > 0 and get(fail) < 6 then
+	if power and mode > 0 and (get(fail) or 0) < 6 then
 		set(backlit, 1)
 		set(ark_cc, 0.3)
 		-- calculate random course
@@ -224,7 +224,7 @@ components = {
         position = { 0, 0, 388, 284 },
         image = get(background_lit),
         visible = function()
-           if get(mode) > 0 and get(fail) < 6 and power == 1 then return true
+           if (get(mode) or 0) > 0 and (get(fail) or 0) < 6 and power == 1 then return true
            else return false
            end 
            return false        

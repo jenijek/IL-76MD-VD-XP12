@@ -75,13 +75,14 @@ function update()
     -- записать сглаженный угол в командный датареф стойки
     set(ns_steer_cmd, current_deg)
 
-    -- ДИАГНОСТИКА (раз в ~2 сек): проверить что скрипт реально работает
-    ns_diag_timer = (ns_diag_timer or 0) + dt
-    if ns_diag_timer >= 2.0 then
-        ns_diag_timer = 0
-        print(string.format("[NOSE_STEER] ovr=%d ratio=%.2f target=%.1f current=%.1f max=%.0f gs=%.0f",
-            get(ns_override) or -1, ratio, target_deg, current_deg, max_deg, gs))
-    end
+    -- ДИАГНОСТИКА отключена: отладочный print каждые 2 сек засорял лог
+    -- (и падал на nil-аргументе в string.format). Оставлено на случай отладки.
+    -- ns_diag_timer = (ns_diag_timer or 0) + dt
+    -- if ns_diag_timer >= 2.0 then
+    --     ns_diag_timer = 0
+    --     print(string.format("[NOSE_STEER] ovr=%d ratio=%.2f target=%.1f current=%.1f max=%.0f gs=%.0f",
+    --         get(ns_override) or -1, ratio, target_deg, current_deg, max_deg, gs))
+    -- end
 end
 
 function onAvionicsDone()

@@ -53,11 +53,11 @@ function vsu_lamp()
 end
 
 function vsu_work()
-    if (get(vsu27v_switch) > 0.5 and vsu_state == 0) then
+    if ((get(vsu27v_switch) or 0) > 0.5 and vsu_state == 0) then
         set(vsu27v_sim, 1)
         vsu_state = 1
     end
-    if (get(vsu27v_switch) < 0.5 and vsu_state == 1) then
+    if ((get(vsu27v_switch) or 0) < 0.5 and vsu_state == 1) then
         set(vsu27v_sim, 0)
         vsu_state = 0
     end

@@ -51,7 +51,7 @@ function update()
     -- local a = get(world_green)
     -- print(a)
     
-    if get(world_green) > 0.75 then night = 0
+    if (get(world_green) or 0) > 0.75 then night = 0
        else night = 1
     end 
     

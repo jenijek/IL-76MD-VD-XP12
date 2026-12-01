@@ -55,18 +55,18 @@ function draw()
 end
 
 function update()     
-    if get(dme2_dist_sel) > 0.5 then 
+    if (get(dme2_dist_sel) or 0) > 0.5 then 
         set(dme2_r_dist, get(dme2_dist_nm) * 1.852)
     else
         set(dme2_r_dist, get(dme2_dist_nm))
     end
 
-    if (get(bus_27v_r) > 0 or get(bus_27v_l) > 0) then 
+    if ((get(bus_27v_r) or 0) > 0 or (get(bus_27v_l) or 0) > 0) then 
         power_on = true
     end
 
     if (get(avionics_on) == 1 and power_on == true) then
-        if get(dme2_power) > 0.5 then
+        if (get(dme2_power) or 0) > 0.5 then
             dme2_p = true
             set(dme2_power_sim, 1)
         else
@@ -87,7 +87,7 @@ function dme2_fr_mhz_up_CommandHandler ( phase )
             mhz = 108
         end
         set(dme2_frequency_mhz, mhz)
-        if get(dme2_fr_mhz_knob) <= 360 then
+        if (get(dme2_fr_mhz_knob) or 0) <= 360 then
             set(dme2_fr_mhz_knob, get(dme2_fr_mhz_knob) + 5)
         else
             set(dme2_fr_mhz_knob, 0)
@@ -104,7 +104,7 @@ function dme2_fr_mhz_dn_CommandHandler ( phase )
             mhz = 118
         end
         set(dme2_frequency_mhz, mhz)
-        if get(dme2_fr_mhz_knob) >= 0 then
+        if (get(dme2_fr_mhz_knob) or 0) >= 0 then
             set(dme2_fr_mhz_knob, get(dme2_fr_mhz_knob) - 5)
         else
             set(dme2_fr_mhz_knob, 360)
@@ -121,7 +121,7 @@ function dme2_fr_khz_up_CommandHandler ( phase )
             khz = 0
         end
         set(dme2_frequency_khz, khz)
-        if get(dme2_fr_khz_knob) < 360 then
+        if (get(dme2_fr_khz_knob) or 0) < 360 then
             set(dme2_fr_khz_knob, get(dme2_fr_khz_knob) + 5)
         else
             set(dme2_fr_khz_knob, 0)
@@ -138,7 +138,7 @@ function dme2_fr_khz_dn_CommandHandler ( phase )
             khz = 95
         end
         set(dme2_frequency_khz, khz)
-        if get(dme2_fr_khz_knob) > 0 then
+        if (get(dme2_fr_khz_knob) or 0) > 0 then
             set(dme2_fr_khz_knob, get(dme2_fr_khz_knob) - 5)
         else
             set(dme2_fr_khz_knob, 360)
@@ -154,7 +154,7 @@ function dme2_vol_up_CommandHandler ( phase )
         else
             vol = 100
         end    
-        if get(dme2_vol_knob) < 360 then
+        if (get(dme2_vol_knob) or 0) < 360 then
             set(dme2_vol_knob, get(dme2_vol_knob) + 5)
         else
             set(dme2_vol_knob, 0)
@@ -168,7 +168,7 @@ function dme2_vol_dn_CommandHandler ( phase )
         if vol >= 0 then
             vol = vol - 1
         end    
-        if get(dme2_vol_knob) > 0 then
+        if (get(dme2_vol_knob) or 0) > 0 then
             set(dme2_vol_knob, get(dme2_vol_knob) - 5)
         else
             set(dme2_vol_knob, 360)
@@ -185,7 +185,7 @@ function dme2_bright_up_CommandHandler ( phase )
             brightnes = 1
         end  
         clRed = {1.0 , 0.0 , 0.0 , brightnes }
-        if get(dme2_bright_knob) <= 360 then
+        if (get(dme2_bright_knob) or 0) <= 360 then
             set(dme2_bright_knob, get(dme2_bright_knob) + 5)
         else
             set(dme2_bright_knob, 0)
@@ -202,7 +202,7 @@ function dme2_bright_dn_CommandHandler ( phase )
             brightnes = 0.05
         end  
         clRed = {1.0 , 0.0 , 0.0 , brightnes }
-        if get(dme2_bright_knob) >= 0 then
+        if (get(dme2_bright_knob) or 0) >= 0 then
             set(dme2_bright_knob, get(dme2_bright_knob) - 5)
         else
             set(dme2_bright_knob, 360)

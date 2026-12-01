@@ -145,7 +145,7 @@ function update()
 	-- initialise
 	set(overr, 0)
     
-    if (get(bus_27v_r) > 22 or get(bus_27v_l) > 22) then 
+    if ((get(bus_27v_r) or 0) > 22 or (get(bus_27v_l) or 0) > 22) then 
         power_on_27v = true
     end
     
@@ -248,7 +248,7 @@ function ailerons_control()
 	--set(spoil2_set_L, spoil_actual_L)
 	--set(spoil2_set_R, spoil_actual_R)
 
-	if get(aileron_trim) > 0.05 or get(aileron_trim) < -0.05 then
+	if (get(aileron_trim) or 0) > 0.05 or (get(aileron_trim) or 0) < -0.05 then
 		set(aileron_trim_lit, 0)
 	else
 		set(aileron_trim_lit, 1)
@@ -319,7 +319,7 @@ function rudder_control()
 	
 	set(rudder, rudder_actual)
 
-	if get(rudder_trim) > 0.05 or get(rudder_trim) < -0.05 then
+	if (get(rudder_trim) or 0) > 0.05 or (get(rudder_trim) or 0) < -0.05 then
 		set(rudder_trim_lit, 0)
 	else
 		set(rudder_trim_lit, 1)

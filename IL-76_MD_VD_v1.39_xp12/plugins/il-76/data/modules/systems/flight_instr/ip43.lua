@@ -97,8 +97,8 @@ end
 function update()
     -- Ограничение запрошенного угла установки стабилизатора
     if get(incidence_ratio) then
-        if get(incidence_ratio) < 0 then set(incidence_ratio, 0) end
-        if get(incidence_ratio) > 1 then set(incidence_ratio, 1) end
+        if (get(incidence_ratio) or 0) < 0 then set(incidence_ratio, 0) end
+        if (get(incidence_ratio) or 0) > 1 then set(incidence_ratio, 1) end
     end
 end
 

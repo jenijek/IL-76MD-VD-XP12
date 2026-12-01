@@ -23,7 +23,7 @@ function draw()
     sasl.gl.drawText(digital, 5, 1, "000.0", 9, false, false, TEXT_ALIGN_LEFT, clRed_a)
     if get(dme1_power_sim) == 1 then
         sasl.gl.drawText(digital, 5, 1, string.format("%05.1f", get(dme1_r_dist)), 9, false, false, TEXT_ALIGN_LEFT, clRed)
-        if get(dme1_dist_sel) > 0.5 then 
+        if (get(dme1_dist_sel) or 0) > 0.5 then 
             sasl.gl.drawTexture ( km_img , 3, -32, 35, 14)
         else
             sasl.gl.drawTexture ( mile_img , 0, -20, 37, 16)        

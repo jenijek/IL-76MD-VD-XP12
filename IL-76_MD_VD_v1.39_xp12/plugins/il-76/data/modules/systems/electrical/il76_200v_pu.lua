@@ -63,25 +63,25 @@ function update()
     set(gen3_amps, get(gen3_200v_amps))
     set(gen4_amps, get(gen4_200v_amps))
 
-    if get(gen1_200v_sw) > 0.5 then
+    if (get(gen1_200v_sw) or 0) > 0.5 then
         set(gen1_200v_sim, 1)
     else
         set(gen1_200v_sim, 0)
     end
 
-    if get(gen2_200v_sw) > 0.5 then
+    if (get(gen2_200v_sw) or 0) > 0.5 then
         set(gen2_200v_sim, 1)
     else
         set(gen2_200v_sim, 0)
     end
 
-    if get(gen3_200v_sw) > 0.5 then
+    if (get(gen3_200v_sw) or 0) > 0.5 then
         set(gen3_200v_sim, 1)
     else
         set(gen3_200v_sim, 0)
     end
 
-    if get(gen4_200v_sw) > 0.5 then
+    if (get(gen4_200v_sw) or 0) > 0.5 then
         set(gen4_200v_sim, 1)
     else
         set(gen4_200v_sim, 0)
@@ -123,10 +123,10 @@ function update()
 end
 
 function vsu_work()
-    if (get(vsu_200_sw) > 0.5 and vsu_state == 0) then
+    if ((get(vsu_200_sw) or 0) > 0.5 and vsu_state == 0) then
         vsu_state = 1
     end
-    if (get(vsu_200_sw) < 0.5 and vsu_state == 1) then
+    if ((get(vsu_200_sw) or 0) < 0.5 and vsu_state == 1) then
         vsu_state = 0
     end
 

@@ -58,27 +58,27 @@ defineProperty("akb1", globalPropertyf("pnv/button/akb1"))
 
 
 function update()
-if  get(flap) > 0.05   then
+if  (get(flap) or 0) > 0.05   then
        set(flap_lit,1)
     else 
        set(flap_lit,0)
 	   end	   
-if  get(sk0) > 0.1 or get(akb1) ==0  then
+if  (get(sk0) or 0) > 0.1 or get(akb1) ==0  then
        set(sk0_lit,0)
     else 
        set(sk0_lit,1)
 	   end	   	   
-if  get(sk3) > 0.1 or get(akb1) ==0  then
+if  (get(sk3) or 0) > 0.1 or get(akb1) ==0  then
        set(sk3_lit,0)
     else 
        set(sk3_lit,1)
 	   end	   	   
-if  get(sk2) > 0.1 or get(akb1) ==0 then
+if  (get(sk2) or 0) > 0.1 or get(akb1) ==0 then
        set(sk2_lit,0)
     else 
        set(sk2_lit,1)
 	   end	   	   
-if  get(sk1) > 0.1 or get(akb1) ==0 then
+if  (get(sk1) or 0) > 0.1 or get(akb1) ==0 then
        set(sk1_lit,0)
     else 
        set(sk1_lit,1)
@@ -86,73 +86,73 @@ if  get(sk1) > 0.1 or get(akb1) ==0 then
   
 
 --перепуск воздуха открыт на 1м
-if  get(n2_0) < 14  or get(n2_0)   > 80.10 or get(akb1) ==0 then
+if  (get(n2_0) or 0) < 14  or (get(n2_0) or 0)   > 80.10 or get(akb1) ==0 then
        set(rudpv0_lit,0)
     else 
        set(rudpv0_lit,1)
 	   end
 --перепуск воздуха открыт на 2м
-if  get(n2_1) < 14  or get(n2_1)   > 78.50 or get(akb1) ==0 then
+if  (get(n2_1) or 0) < 14  or (get(n2_1) or 0)   > 78.50 or get(akb1) ==0 then
        set(rudpv1_lit,0)
     else 
        set(rudpv1_lit,1)
 	   end   
 --перепуск воздуха открыт на 3м
-if  get(n2_2) < 14  or get(n2_2)   > 79.50 or get(akb1) ==0 then
+if  (get(n2_2) or 0) < 14  or (get(n2_2) or 0)   > 79.50 or get(akb1) ==0 then
        set(rudpv2_lit,0)
     else 
        set(rudpv2_lit,1)
 	   end
 --перепуск воздуха открыт на 4м
-if  get(n2_3) < 14  or get(n2_3)   > 80.50 or get(akb1) ==0 then
+if  (get(n2_3) or 0) < 14  or (get(n2_3) or 0)   > 80.50 or get(akb1) ==0 then
        set(rudpv3_lit,0)
     else 
        set(rudpv3_lit,1)
 	   end
 --вна на -35 на 1м  
-if  get(n2_0) > 74.50 or get(akb1) ==0 then
+if  (get(n2_0) or 0) > 74.50 or get(akb1) ==0 then
        set(rud0_lit,0)
     else 
        set(rud0_lit,1)
 	   end 
 --вна на -35 на 2м	   
-if  get(n2_1) > 73.50 or get(akb1) ==0 then
+if  (get(n2_1) or 0) > 73.50 or get(akb1) ==0 then
        set(rud1_lit,0)
     else 
        set(rud1_lit,1)
 	   end
 --вна на -35 на 3м
-if  get(n2_2) > 75.90 or get(akb1) ==0 then
+if  (get(n2_2) or 0) > 75.90 or get(akb1) ==0 then
        set(rud2_lit,0)
     else
        set(rud2_lit,1)
 	   end
 --вна на -35 на 4м
-if  get(n2_3) > 74.90 or get(akb1) ==0 then
+if  (get(n2_3) or 0) > 74.90 or get(akb1) ==0 then
        set(rud3_lit,0)
     else 
        set(rud3_lit,1)
 	   end 
 --вна на -5 на 1м
-if  get(n2_0) > 91.50 or get(akb1) ==0 then
+if  (get(n2_0) or 0) > 91.50 or get(akb1) ==0 then
        set(pv0_lit,0)
     else 
        set(pv0_lit,1)
 	   end
 --вна на -5 на 2м	   
-if  get(n2_1) > 90.50 or get(akb1) ==0 then
+if  (get(n2_1) or 0) > 90.50 or get(akb1) ==0 then
        set(pv1_lit,0)
     else 
        set(pv1_lit,1)
 	   end
 --вна на -5 на 3м   
-if  get(n2_2) > 89.50 or get(akb1) ==0 then
+if  (get(n2_2) or 0) > 89.50 or get(akb1) ==0 then
        set(pv2_lit,0)
     else 
        set(pv2_lit,1)
 	   end
 --вна на -5 на 4м	   
-if  get(n2_3) > 90.10 or get(akb1) ==0 then
+if  (get(n2_3) or 0) > 90.10 or get(akb1) ==0 then
        set(pv3_lit,0)
     else 
        set(pv3_lit,1)

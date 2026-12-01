@@ -45,7 +45,7 @@ function update()
 end
 
 function rap27Switch()
-    if (get(rap_27v_switch) > 0.5 and get(rap_27v_aviable) == 1) then
+    if ((get(rap_27v_switch) or 0) > 0.5 and get(rap_27v_aviable) == 1) then
         if rap_27v_status == 0 then
             set(pl_bus_27v_r_current, get(pl_bus_27v_r_current) - rap_27v_n_curr)
             set(rap_27v_lit, 1)

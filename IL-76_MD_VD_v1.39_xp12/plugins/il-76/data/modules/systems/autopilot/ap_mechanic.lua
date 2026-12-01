@@ -211,7 +211,7 @@ local alt_pid_integral = 0     -- накопленная интегральна�
 local vs_last = 0              -- предыдущее значение VS (для D по измерению, без "удара")
 
 local passed = get(frame_time)
-local press = get(main_press) > 30
+local press = (get(main_press) or 0) > 30
 
 local Kp = 0.03           			-- чувствительность по крену
 local Kd = 0.015          			-- демпфирование
@@ -407,7 +407,7 @@ function update()
 	end
 
 	passed = get(frame_time)
-	press = get(main_press) > 30
+	press = (get(main_press) or 0) > 30
 	airspeed = get(ias) * 1.852
 
 	V_stab = airspeed
@@ -1602,7 +1602,7 @@ function aps_logic()
 		-- Запрет автоматической перестановки при выпущенных шасси в воздухе
 		-- (по РЛЭ Ил-76 — ограничение для предотвращения дисбаланса на посадке).
 		-- Ниже 50 м (на земле и при посадке) АПС снова разрешён.
-		if(get(gear1def) == 1 and get(gear2def) == 1 and get(msl_alt) > 50) then
+		if(get(gear1def) == 1 and get(gear2def) == 1 and (get(msl_alt) or 0) > 50) then
 			aps_timer = 0
 			if aps_was_active then
 				set(stab_valve, 0)
@@ -1619,7 +1619,7 @@ function aps_logic()
 		-- Auto_trim в полёте работает через триммер РВ — этого достаточно
 		-- для балансировки. АПС оставляем работать только на земле (msl_alt < 50)
 		-- для предпосадочной балансировки.
-		if get(msl_alt) > 50 then
+		if (get(msl_alt) or 0) > 50 then
 			aps_timer = 0
 			if aps_was_active then
 				set(stab_valve, 0)
@@ -1631,7 +1631,7 @@ function aps_logic()
 
 		-- Порог чувствительности по РВ: меньше на больших скоростях
 		local elev_threshold = 2  -- по умолчанию (закрылки убраны, V < 400)
-		if get(flap_status) > 0 then
+		if (get(flap_status) or 0) > 0 then
 			elev_threshold = 5    -- с механизацией реагируем позже
 		elseif airspeed > 400 then
 			elev_threshold = 1.5  -- на крейсере малое отклонение РВ = большой момент

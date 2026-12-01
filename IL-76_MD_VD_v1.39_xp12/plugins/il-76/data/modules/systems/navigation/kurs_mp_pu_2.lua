@@ -56,12 +56,12 @@ end
 
 function update()     
 
-    if (get(bus_27v_r) > 0 or get(bus_27v_l) > 0) then 
+    if ((get(bus_27v_r) or 0) > 0 or (get(bus_27v_l) or 0) > 0) then 
         power_on = true
     end
 
     if (get(avionics_on) == 1 and power_on == true) then
-        if get(kurs_mp_2_power) > 0.5 then
+        if (get(kurs_mp_2_power) or 0) > 0.5 then
             kurs_mp_2_p = true
             set(kurs_mp_2_power_sim, 1)
         else
@@ -82,7 +82,7 @@ function kurs_mp_2_fr_mhz_up_CommandHandler ( phase )
             mhz = 108
         end
         set(kurs_mp_2_frequency_mhz, mhz)
-        if get(kurs_mp_2_fr_mhz_knob) <= 360 then
+        if (get(kurs_mp_2_fr_mhz_knob) or 0) <= 360 then
             set(kurs_mp_2_fr_mhz_knob, get(kurs_mp_2_fr_mhz_knob) + 5)
         else
             set(kurs_mp_2_fr_mhz_knob, 0)
@@ -99,7 +99,7 @@ function kurs_mp_2_fr_mhz_dn_CommandHandler ( phase )
             mhz = 118
         end
         set(kurs_mp_2_frequency_mhz, mhz)
-        if get(kurs_mp_2_fr_mhz_knob) >= 0 then
+        if (get(kurs_mp_2_fr_mhz_knob) or 0) >= 0 then
             set(kurs_mp_2_fr_mhz_knob, get(kurs_mp_2_fr_mhz_knob) - 5)
         else
             set(kurs_mp_2_fr_mhz_knob, 360)
@@ -116,7 +116,7 @@ function kurs_mp_2_fr_khz_up_CommandHandler ( phase )
             khz = 0
         end
         set(kurs_mp_2_frequency_khz, khz)
-        if get(kurs_mp_2_fr_khz_knob) <= 360 then
+        if (get(kurs_mp_2_fr_khz_knob) or 0) <= 360 then
             set(kurs_mp_2_fr_khz_knob, get(kurs_mp_2_fr_khz_knob) + 5)
         else
             set(kurs_mp_2_fr_khz_knob, 0)
@@ -133,7 +133,7 @@ function kurs_mp_2_fr_khz_dn_CommandHandler ( phase )
             khz = 95
         end
         set(kurs_mp_2_frequency_khz, khz)
-        if get(kurs_mp_2_fr_khz_knob) >= 0 then
+        if (get(kurs_mp_2_fr_khz_knob) or 0) >= 0 then
             set(kurs_mp_2_fr_khz_knob, get(kurs_mp_2_fr_khz_knob) - 5)
         else
             set(kurs_mp_2_fr_khz_knob, 360)
@@ -150,7 +150,7 @@ function kurs_mp_2_vol_up_CommandHandler ( phase )
             vol = 100
         end    
         set(kurs_mp_2_vol, vol / 100)
-        if get(kurs_mp_2_vol_knob) <= 360 then
+        if (get(kurs_mp_2_vol_knob) or 0) <= 360 then
             set(kurs_mp_2_vol_knob, get(kurs_mp_2_vol_knob) + 5)
         else
             set(kurs_mp_2_vol_knob, 0)
@@ -165,7 +165,7 @@ function kurs_mp_2_vol_dn_CommandHandler ( phase )
             vol = vol - 1
         end    
         set(kurs_mp_2_vol, vol / 100)
-        if get(kurs_mp_2_vol_knob) >= 0 then
+        if (get(kurs_mp_2_vol_knob) or 0) >= 0 then
             set(kurs_mp_2_vol_knob, get(kurs_mp_2_vol_knob) - 5)
         else
             set(kurs_mp_2_vol_knob, 360)
@@ -182,7 +182,7 @@ function kurs_mp_2_bright_up_CommandHandler ( phase )
             brightnes = 1
         end  
         clRed = {1.0 , 0.0 , 0.0 , brightnes }
-        if get(kurs_mp_2_bright_knob) <= 360 then
+        if (get(kurs_mp_2_bright_knob) or 0) <= 360 then
             set(kurs_mp_2_bright_knob, get(kurs_mp_2_bright_knob) + 5)
         else
             set(kurs_mp_2_bright_knob, 0)
@@ -199,7 +199,7 @@ function kurs_mp_2_bright_dn_CommandHandler ( phase )
             brightnes = 0.05
         end  
         clRed = {1.0 , 0.0 , 0.0 , brightnes }
-        if get(kurs_mp_2_bright_knob) >= 0 then
+        if (get(kurs_mp_2_bright_knob) or 0) >= 0 then
             set(kurs_mp_2_bright_knob, get(kurs_mp_2_bright_knob) - 5)
         else
             set(kurs_mp_2_bright_knob, 360)

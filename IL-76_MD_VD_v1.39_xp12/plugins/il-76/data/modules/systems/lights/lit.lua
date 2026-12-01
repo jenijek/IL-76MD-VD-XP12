@@ -261,12 +261,12 @@ if get(avc1) == 1  then
        set(avc1_lit,0)
 	   end
 
-if get(st1)  > 99.1 then
+if (get(st1) or 0)  > 99.1 then
        set(stape_lit,1)
     else 
        set(stape_lit,0)
 	   end
-if get(st1)  > 1  and get(stapusw1)   == 1   and get(st1)   < 99.0 then
+if (get(st1) or 0)  > 1  and get(stapusw1)   == 1   and (get(st1) or 0)   < 99.0 then
        set(stap_lit,1)
     else 
        set(stap_lit,0)

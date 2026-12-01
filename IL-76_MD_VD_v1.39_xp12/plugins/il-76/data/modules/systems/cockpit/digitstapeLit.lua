@@ -74,7 +74,7 @@ function draw(self)
                 break;
             end
         end
-        if sign and (0 > get(value)) then
+        if sign and (0 > (get(value) or 0)) then
             local y = (13 + 1) * digitHeight
             drawTexturePart(img, pos, 0, digitWidth, 100, 0, y, 1, digitHeight, 1, 1, 1) 
         end

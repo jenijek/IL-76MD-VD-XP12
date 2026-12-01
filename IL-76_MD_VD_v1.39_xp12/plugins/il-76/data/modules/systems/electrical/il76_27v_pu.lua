@@ -85,14 +85,14 @@ function update()
 end
 
 function crosstieWork()
-    if get(crosstie_27_k) < 0.5 then	
-		if get(crosstie_27_sw) > 0.5 then
+    if (get(crosstie_27_k) or 0) < 0.5 then	
+		if (get(crosstie_27_sw) or 0) > 0.5 then
 			set(crosstie_27_sw, 0)
 		end
     end
-    if get(crosstie_27_sw) > 0.5 then
+    if (get(crosstie_27_sw) or 0) > 0.5 then
         set(crosstie_27, 1)
-        if (get(bus_27v_r) > 0 or get(bus_27v_l) > 0) then 
+        if ((get(bus_27v_r) or 0) > 0 or (get(bus_27v_l) or 0) > 0) then 
             set(crosstie_27_lit, 1)
         else
             set(crosstie_27_lit, 0)
@@ -104,8 +104,8 @@ function crosstieWork()
 end
 
 function busSwitch()
-    if (get(bus_27v_r) > 0 or get(bus_27v_l) > 0) then
-        if get(bus_27v_l) > get(bus_27v_r)  then
+    if ((get(bus_27v_r) or 0) > 0 or (get(bus_27v_l) or 0) > 0) then
+        if (get(bus_27v_l) or 0) > (get(bus_27v_r) or 0)  then
             gauge_voltage = get(bus_27v_l)
         else
             gauge_voltage = get(bus_27v_r)
@@ -117,12 +117,12 @@ end
 
 function oacc()
     if gauge_voltage > 0 then
-        if get(oacc_1_switch) < 0 then
+        if (get(oacc_1_switch) or 0) < 0 then
             set(oacc_1_ann, 1)
         else
             set(oacc_1_ann, 0)
         end        
-        if get(oacc_2_switch) < 0 then
+        if (get(oacc_2_switch) or 0) < 0 then
             set(oacc_2_ann, 1)
         else
             set(oacc_2_ann, 0)
@@ -135,25 +135,25 @@ end
 
 function vu_ann()
     if gauge_voltage > 0 then
-        if (get(gen1_200v_off) == 0 and get(vu_1_switch) > 0.5) then
+        if (get(gen1_200v_off) == 0 and (get(vu_1_switch) or 0) > 0.5) then
             set(vu_1_amps, get(gen1_200v_amps))
             set(vu_1_ann, 0)
         else
             set(vu_1_ann, 1)
         end
-        if (get(gen2_200v_off) == 0 and get(vu_2_switch) > 0.5) then
+        if (get(gen2_200v_off) == 0 and (get(vu_2_switch) or 0) > 0.5) then
             set(vu_2_amps, get(gen2_200v_amps))
             set(vu_2_ann, 0)
         else
             set(vu_2_ann, 1)
         end
-        if (get(gen3_200v_off) == 0 and get(vu_3_switch) > 0.5) then
+        if (get(gen3_200v_off) == 0 and (get(vu_3_switch) or 0) > 0.5) then
             set(vu_3_amps, get(gen3_200v_amps))
             set(vu_3_ann, 0)
         else
             set(vu_3_ann, 1)
         end
-        if (get(gen4_200v_off) == 0 and get(vu_4_switch) > 0.5) then
+        if (get(gen4_200v_off) == 0 and (get(vu_4_switch) or 0) > 0.5) then
             set(vu_4_amps, get(gen4_200v_amps))
             set(vu_4_ann, 0)
         else
