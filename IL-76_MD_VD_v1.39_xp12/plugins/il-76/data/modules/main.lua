@@ -275,6 +275,11 @@ end
 -- не было «dataref not found». Если позже появится логика — она просто пишет
 -- в эти же датарефы.
 createProp("il76/custom/lights/left_panel_int", "float", 0)
+-- угол фары: в SASL2 его создавал createProp в avionics под именем
+-- sim/aircraft/view/acf_lanlite_the (кастомный, не стоковый — его писал
+-- только il76light). В SASL3 под sim/ создавать нельзя -> перенесён в
+-- легальный namespace. il76light пишет/читает только его. Контракт SASL2.
+createProp("il76/custom/lights/lan_light_angle", "float", 0)
 createProp("il76/custom/xap/An24_sq/digit_2",   "float", 0)
 createProp("il76/custom/xap/An24_sq/digit_3",   "float", 0)
 createProp("il76/custom/xap/An24_sq/digit_4",   "float", 0)

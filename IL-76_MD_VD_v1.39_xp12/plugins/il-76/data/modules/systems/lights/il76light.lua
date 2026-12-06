@@ -20,7 +20,7 @@ defineProperty("taxi_light1", globalPropertyi("il76/custom/xap/azs/AZS_taxi1_sw"
 defineProperty("taxi_light2", globalPropertyi("il76/custom/xap/azs/AZS_taxi2_sw")) -- AZS right
 
 -- sim variables
-defineProperty("sim_lan_light_angle", globalPropertyf("sim/aircraft/view/acf_lanlite_the")) -- angle of OpenGL light
+defineProperty("sim_lan_light_angle", globalPropertyf("il76/custom/lights/lan_light_angle")) -- angle of OpenGL light (SASL2: sim/aircraft/view/acf_lanlite_the, кастомный -> перенесён в il76/custom/)
 defineProperty("sim_taxi_light_sw", globalPropertyf("sim/cockpit/electrical/taxi_light_on")) -- sim landing light switcher
 defineProperty("sim_lan_light_sw", globalPropertyf("sim/cockpit/electrical/landing_lights_on")) -- sim landing light switcher
 defineProperty("sim_lan_light_ratio", globalPropertyf("sim/cockpit2/switches/landing_lights_switch[0]")) -- landing lights switch
