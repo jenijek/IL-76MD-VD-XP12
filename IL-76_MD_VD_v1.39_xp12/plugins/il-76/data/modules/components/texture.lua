@@ -8,6 +8,6 @@ function draw(self)
     -- SASL 3.23.x: get() возвращает nil для неустановленного/непрогруженного
     -- изображения; drawTexture(nil) падает каждый кадр. Пропускаем nil.
     if img ~= nil then
-        drawTexture(img, 0, 0, 100, 100)
+        drawTexture(img, 0, 0, size[1], size[2])
     end
 end

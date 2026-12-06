@@ -35,20 +35,20 @@ function draw(self)
     if 0 < frac then
         symbolsNum = symbolsNum + 1
     end
-    local digitWidth = 100 / symbolsNum
+    local digitWidth = size[1] / symbolsNum
 
     local v = math.abs(get(value)) * (10 ^ frac)
     if get(allowNonRound) then
         v = math.floor(v + 0.5)
     end
-    local pos = 100 - digitWidth
+    local pos = size[1] - digitWidth
     local digitHeight = 0.0714285714286
     local img = get(image)
     local overlayImg = get(overlayImage)
 
     if 0 < frac then
         local y = (12 + 1) * digitHeight
-        drawTexturePart(img, pos - digitWidth * frac, 0, digitWidth, 100, 
+        drawTexturePart(img, pos - digitWidth * frac, 0, digitWidth, size[2], 
                 0, y, 1, digitHeight) 
     end
 
@@ -65,7 +65,7 @@ function draw(self)
             prevDigit = digit
             v = math.floor(v / 10)
             local y = (10 - digit + 1) * digitHeight
-            drawTexturePart(img, pos, 0, digitWidth, 100, 0, y, 1, digitHeight) 
+            drawTexturePart(img, pos, 0, digitWidth, size[2], 0, y, 1, digitHeight) 
             pos = pos - digitWidth
             if frac == i then
                 pos = pos - digitWidth
@@ -76,12 +76,12 @@ function draw(self)
         end
         if sign and (0 > get(value)) then
             local y = (13 + 1) * digitHeight
-            drawTexturePart(img, pos, 0, digitWidth, 100, 0, y, 1, digitHeight) 
+            drawTexturePart(img, pos, 0, digitWidth, size[2], 0, y, 1, digitHeight) 
         end
     end
         
     if overlayImg then
-        drawTexture(overlayImg, 0, 0, 100, 100) 
+        drawTexture(overlayImg, 0, 0, size[1], size[2]) 
     end
 end
 

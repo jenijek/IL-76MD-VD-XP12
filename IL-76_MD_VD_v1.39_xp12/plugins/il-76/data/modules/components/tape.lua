@@ -15,7 +15,7 @@ defineProperty("scrollY", 0)
 -- draw tape
 function draw(self)
     local sz = get(window)
-    drawTexturePart(get(image), 0, 0, 100, 100, 
+    drawTexturePart(get(image), 0, 0, size[1], size[2], 
         get(scrollX), get(scrollY), sz[1], sz[2]) 
 end
 
