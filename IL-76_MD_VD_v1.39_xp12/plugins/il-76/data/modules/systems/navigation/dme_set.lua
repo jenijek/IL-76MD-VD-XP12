@@ -110,7 +110,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 - 1
@@ -134,7 +134,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 + 1
@@ -160,7 +160,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_10 = freq_10 - 5
@@ -187,7 +187,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_10 = freq_10 + 5
@@ -211,7 +211,7 @@ components = {
         end,
         --btnOn = get(tmb_up),
         --btnOff = get(tmb_dn),
-        onMouseClick = function()
+        onMouseDown = function()
             if not switcher_pushed then
 				playSample(switch_sound, false)
 				if get(dme_power_sw) ~= 0 then
@@ -236,7 +236,7 @@ components = {
         end,
         --btnOn = get(tmb_up),
         --btnOff = get(tmb_dn),
-        onMouseClick = function()
+        onMouseDown = function()
             if not switcher_pushed then
 				playSample(switch_sound, false)
 				if get(dme_mode_sw) ~= 0 then

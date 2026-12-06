@@ -200,7 +200,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             
 			local freq
             if ones_left > 0 then
@@ -227,7 +227,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
 			local freq
             if ones_left < 9 then
                playSample(rotary_sound, false)
@@ -254,7 +254,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             if ones_right > 0 then
                playSample(rotary_sound, false)
@@ -280,7 +280,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             if ones_right < 9 then
                playSample(rotary_sound, false)
@@ -307,7 +307,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             decades_left = decades_left - 10
@@ -332,7 +332,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             decades_left = decades_left + 10
@@ -358,7 +358,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             decades_right = decades_right - 10
@@ -384,7 +384,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             decades_right = decades_right + 10
@@ -410,7 +410,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             hundreds_left = hundreds_left - 100
@@ -435,7 +435,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             hundreds_left = hundreds_left + 100
@@ -461,7 +461,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             hundreds_right = hundreds_right - 100
@@ -486,7 +486,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(big_rot_sound, false)
 			local freq
             hundreds_right = hundreds_right + 100
@@ -512,7 +512,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
 			local a = (get(ark_mode) or 0) - 1
 			if a >= 0 then playSample(small_rot_sound, false) end
 			if a < 0 then a = 0 end
@@ -532,7 +532,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
 			local a = (get(ark_mode) or 0) + 1
 			if a <=3 then playSample(small_rot_sound, false) end
 			if a > 3 then a = 3 end
@@ -554,7 +554,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             if not switcher_pushed then playSample(switch_sound, false) end
 			switcher_pushed = true
 			set(ant_sw, -1)
@@ -579,7 +579,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             if not switcher_pushed then playSample(switch_sound, false) end
 			switcher_pushed = true
 			set(ant_sw, 1)
@@ -602,7 +602,7 @@ components = {
         end,
        -- btnOn = get(tmb_right),
        -- btnOff = get(tmb_left),
-        onMouseClick = function()
+        onMouseDown = function()
 			if not switcher_pushed then           
 				playSample(switch_sound, false)
 				if get(active) == 1 then

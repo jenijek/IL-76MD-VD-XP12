@@ -126,7 +126,7 @@ components = {
             shape = loadImage("rotateleft2.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 - 1
@@ -150,7 +150,7 @@ components = {
             shape = loadImage("rotateright2.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
 			-- calculate new frequency
             freq_100 = freq_100 + 1
@@ -178,7 +178,7 @@ components = {
             shape = loadImage("rotateleft2.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
             set(needed_speed, (get(needed_speed) or 0) - 1)
             
@@ -197,7 +197,7 @@ components = {
             shape = loadImage("rotateright2.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             playSample(rotary_sound, false)
             set(needed_speed, (get(needed_speed) or 0) + 1)
             

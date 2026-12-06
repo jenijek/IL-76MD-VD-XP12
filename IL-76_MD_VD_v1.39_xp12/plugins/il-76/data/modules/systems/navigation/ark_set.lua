@@ -345,7 +345,7 @@ components = {
         end,
         btnOn = get(tmb_right),
         btnOff = get(tmb_left),
-        onMouseClick = function()
+        onMouseDown = function()
             if get(active) == 1 then
                 set(active, 0)
                 set(left_freq, freq_L)
@@ -371,7 +371,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             if ones_left > 0 then
                ones_left = ones_left - 1
@@ -396,7 +396,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             if ones_left < 9 then
                ones_left = ones_left + 1
@@ -421,7 +421,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             if ones_right > 0 then
                ones_right = ones_right - 1
@@ -446,7 +446,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             if ones_right < 9 then
                ones_right = ones_right + 1
@@ -472,7 +472,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             decades_left = decades_left - 10
             if decades_left == -10 then decades_left = 90 end
@@ -496,7 +496,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             decades_left = decades_left + 10
             if decades_left == 100 then decades_left = 0 end
@@ -521,7 +521,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             decades_right = decades_right - 10
             if decades_right == -10 then decades_right = 90 end
@@ -546,7 +546,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             decades_right = decades_right + 10
             if decades_right == 100 then decades_right = 0 end
@@ -571,7 +571,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             hundreds_left = hundreds_left - 100
             if hundreds_left == 0 then hundreds_left = 1200 end
@@ -595,7 +595,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             hundreds_left = hundreds_left + 100
             if hundreds_left == 1300 then hundreds_left = 100 end
@@ -620,7 +620,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             hundreds_right = hundreds_right - 100
             if hundreds_right == 0 then hundreds_right = 1200 end
@@ -644,7 +644,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local freq
             hundreds_right = hundreds_right + 100
             if hundreds_right == 1300 then hundreds_right = 100 end
@@ -669,7 +669,7 @@ components = {
             shape = loadImage("rotateleft.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local mod
             if mode_sel > 0 then mode_sel = mode_sel - 1 end
             
@@ -694,7 +694,7 @@ components = {
             shape = loadImage("rotateright.png")
         },  
         
-        onMouseClick = function(x, y, button) 
+        onMouseDown = function(x, y, button) 
             local mod
             if mode_sel < 3 then mode_sel = mode_sel + 1 end
             
