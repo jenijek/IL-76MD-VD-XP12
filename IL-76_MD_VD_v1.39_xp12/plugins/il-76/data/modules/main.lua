@@ -259,7 +259,11 @@ function createProp(drefName, drefType, drefDefault)
     elseif drefType == "string" or drefType == "str" then
         ctor, finder = createGlobalPropertys, globalPropertys
     end
-    local ok, handle = pcall(ctor, drefName, drefDefault, false, false, false)
+    -- writable=TRUE: как SASL2-createProp. Иначе 3D-манипуляторы из .obj
+    -- (ATTR_manip_drag_axis -> yarkost'/ruchki: vbe_brt_left, press_knob и т.д.)
+    -- не могут писать в датареф, и ручки/яркость «не крутятся». Владелец-скрипт
+    -- пишет через set() независимо от флага, поэтому логика не меняется.
+    local ok, handle = pcall(ctor, drefName, drefDefault, true, false, false)
     if not ok or handle == nil then handle = finder(drefName) end
     _createdProps[drefName] = handle
     return handle
