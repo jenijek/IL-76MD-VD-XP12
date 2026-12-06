@@ -210,8 +210,8 @@ local pitch_damper_rate_smoothed = 0
 local alt_pid_integral = 0     -- накопленная интегральная составляющая
 local vs_last = 0              -- предыдущее значение VS (для D по измерению, без "удара")
 
-local passed = (get(frame_time) or 0)
-local press = (get(main_press) or 0) > 30
+local passed = get(frame_time)
+local press = get(main_press) > 30
 
 local Kp = 0.03           			-- чувствительность по крену
 local Kd = 0.015          			-- демпфирование
@@ -242,8 +242,8 @@ local Kd_speed = 0.1
 local Ki_speed = 0.04
 local Kff_speed = 0.08
 
-local airspeed = (get(ias) or 0) * 1.852
-local prev_airspeed = (get(ias) or 0) * 1.852
+local airspeed = get(ias) * 1.852
+local prev_airspeed = get(ias) * 1.852
 
 local pitch_elev_tbl = {
 {0, 0.5},
@@ -278,11 +278,11 @@ local h_stab_pitch_tbl = {
 
 }
 
-local V_stab = (get(ias) or 0) * 1.852
+local V_stab = get(ias) * 1.852
 local V_smth = V_stab
 local V_last = V_stab
 local I_V = 0
-local PU_pitch = (get(sim_pitch_now) or 0)
+local PU_pitch = get(sim_pitch_now)
 
 local Kp_stab_mach = 15.0      -- градусы тангажа на 1 Mach
 local Ki_stab_mach = 2.0
@@ -364,7 +364,7 @@ function pitch_damper_sas()
 		return
 	end
 
-	local dt = (get(frame_time) or 0)
+	local dt = get(frame_time)
 	if dt == nil or dt <= 0 then return end
 
 	local current_pitch = get(sim_pitch_now) or 0
@@ -620,8 +620,8 @@ function pitch_holder_v2()
 	end
 
 	-- ===== Целевой тангаж (от существующих режимов) =====
-	local pitch_now_val = (get(sim_pitch_now) or 0)
-	local pitch_target = (get(ap_pitch_reach) or 0)
+	local pitch_now_val = get(sim_pitch_now)
+	local pitch_target = get(ap_pitch_reach)
 	if pitch_target == 999 then
 		set(ap_pitch_reach, pitch_now_val)
 		pitch_target = pitch_now_val
@@ -632,7 +632,7 @@ function pitch_holder_v2()
 	local D_term = get(pitch_spd) or 0                    -- скорость тангажа (град/сек)
 
 	-- Коэффициент по скорости
-	local ias_kmh = (get(ias) or 0) * 1.852                      -- из KIAS в км/ч
+	local ias_kmh = get(ias) * 1.852                      -- из KIAS в км/ч
 	local speed_coef = interpolate(pitch_coeff_table_ilyushin, ias_kmh)
 	if not speed_coef or speed_coef <= 0 then speed_coef = 1.0 end
 
@@ -850,7 +850,7 @@ end
 --   - Помогает в координированных разворотах
 --
 -- ЛОГИКА (из absu_controls.lua строки 1733-1744):
---   local yaw_W = (get(yaw_rate) or 0)
+--   local yaw_W = get(yaw_rate)
 --   absu_yaw_damp = сглаженная производная yaw_W (фильтр τ=2.5)
 --   yaw_act = -2.5/25 * absu_yaw_damp - 4.5/25 * yaw_W * (спец режим)
 --   Лимит: ±0.4 (40% хода РН)
@@ -1002,7 +1002,7 @@ function vertical_logic()
 
 				-- Ограничение СКОРОСТИ движения команды — ключевая защита
 				-- от раскачки при неточно подобранных коэффициентах
-				local prev_reach = (get(ap_pitch_reach) or 0)
+				local prev_reach = get(ap_pitch_reach)
 				local max_step = MAX_RATE * passed
 				local step = pitch_target_raw - prev_reach
 				if step > max_step then step = max_step end
@@ -1146,7 +1146,7 @@ function vertical_logic()
 				-- порога. Теперь печатаем не по величине скачка, а раз
 				-- в 1 секунду — этого достаточно, чтобы увидеть, какая
 				-- ветка доминирует, и лог не раздувается.
-				local prev_pitch_reach_for_diag = (get(ap_pitch_reach) or 0)
+				local prev_pitch_reach_for_diag = get(ap_pitch_reach)
 				vlad_diag_timer = vlad_diag_timer + passed
 				if vlad_diag_timer >= 1.0 then
 					print(string.format(
@@ -1352,7 +1352,7 @@ function horizontal_logic()
 			-- целевой курс зависит от активного режима:
 			-- h_mode=0 (ЛАНД-H) -> obs1 (курс ILS/VOR), h_mode=1 (ЗК) -> needed_hdg (диск АП),
 			-- h_mode=2 (Маршрут) -> gps_dir_degt (линия пути по GPS)
-			local target_crs = (get(needed_hdg) or 0)
+			local target_crs = get(needed_hdg)
 			if get(ap_mode_selected) == 0 then target_crs = get(obs1_crs)
 			elseif get(ap_mode_selected) == 2 then target_crs = get(gps_dir_degt) end
 			print(string.format(
@@ -1509,7 +1509,7 @@ function at_logic()
 			return
 		end
 
-		local dt = (get(frame_time) or 0)
+		local dt = get(frame_time)
 		if dt <= 0 then dt = 0.025 end  -- защита от деления на 0
 
 		-- Алгоритм АТ адаптирован из Felis АБСУ Ту-154 (absu_at.lua, AT_mode == 3):
@@ -1517,7 +1517,7 @@ function at_logic()
 		-- К_D отрицательный — гасит разгон.
 
 		-- P: ошибка скорости (нужная - текущая)
-		local P = (get(needed_speed) or 0) - airspeed
+		local P = get(needed_speed) - airspeed
 
 		-- D: производная скорости (продольное ускорение из самой IAS)
 		-- Это КОРРЕКТНОЕ продольное ускорение, не зависит от крена.
@@ -1651,7 +1651,7 @@ function aps_logic()
 				-- ЗАЩИТА ОТ УПОРОВ:
 				-- Не двигаем стабилизатор за пределы безопасного диапазона.
 				-- Это предотвращает залипание в крайнем положении при долгой команде АП.
-				local current_stab = (get(stab_position) or 0)
+				local current_stab = get(stab_position)
 				if cmd > 0 and current_stab >= 1.5 then
 					cmd = 0  -- уже в зоне ПИК, не двигаем дальше
 				elseif cmd < 0 and current_stab <= -8.5 then

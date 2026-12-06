@@ -107,13 +107,13 @@ local not_loaded = true
 
 
 -- local variables
-local now = (get(sim_time) or 0)
+local now = get(sim_time)
 local angle = -8
 
 function update()
       -- time variables
 	now = get(sim_time)
-	local passed = (get(frame_time) or 0)
+	local passed = get(frame_time)
 if passed > 0 and passed < 0.1 then
 
         -- initial switchers values
@@ -127,11 +127,11 @@ if passed > 0 and passed < 0.1 then
 	end
 
 	-- power calculations
-	local power = (get(DC_27_volt) or 0) 
+	local power = get(DC_27_volt) 
 	
 	-- landing light logic
-	local lan_sw = (get(lan_light_sw) or 0)
-	local lan_sw2 = (get(lan_light_sw2) or 0)
+	local lan_sw = get(lan_light_sw)
+	local lan_sw2 = get(lan_light_sw2)
 	local lan_brt = 0 
 	local lan_brt2 = 0
 

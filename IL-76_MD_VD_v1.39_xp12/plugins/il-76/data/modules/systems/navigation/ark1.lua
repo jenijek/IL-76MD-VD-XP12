@@ -61,11 +61,11 @@ local switcher_pushed = false
 
 
 function update()
-	local passed = (get(frame_time) or 0)
+	local passed = get(frame_time)
     
     act = get(active)
-	local left_fr = (get(left_freq) or 0)
-    local right_fr = (get(right_freq) or 0)
+	local left_fr = get(left_freq)
+    local right_fr = get(right_freq)
 	
 	-- set disks to their freq
     if get(active) == 0 then
@@ -87,7 +87,7 @@ function update()
 	
 	light = get(backlit) == 1
 
-	local signal_need = (get(res_signal) or 0)
+	local signal_need = get(res_signal)
 	signal = signal + (signal_need - signal_last) * passed * 3
 	signal_last = signal
 	
@@ -504,7 +504,7 @@ components = {
         },  
         
         onMouseDown = function(x, y, button) 
-			local a = (get(ark_mode) or 0) - 1
+			local a = get(ark_mode) - 1
 			if a >= 0 then playSample(small_rot_sound, false) end
 			if a < 0 then a = 0 end
             set(ark_mode, a)
@@ -524,7 +524,7 @@ components = {
         },  
         
         onMouseDown = function(x, y, button) 
-			local a = (get(ark_mode) or 0) + 1
+			local a = get(ark_mode) + 1
 			if a <=3 then playSample(small_rot_sound, false) end
 			if a > 3 then a = 3 end
             set(ark_mode, a)

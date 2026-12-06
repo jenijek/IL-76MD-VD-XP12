@@ -28,28 +28,28 @@ defineProperty("showSign", false)
 
 
 function draw(self)
-    local sign = (get(showSign) or 0)
-    local leading = (get(showLeadingZeros) or 0)
-    local digitsNum = (get(digits) or 0)
-    local frac = (get(fractional) or 0)
+    local sign = get(showSign)
+    local leading = get(showLeadingZeros)
+    local digitsNum = get(digits)
+    local frac = get(fractional)
     local symbolsNum = digitsNum
     if 0 < frac then
         symbolsNum = symbolsNum + 1
     end
-    local digitWidth = 100 / symbolsNum
+    local digitWidth = size[1] / symbolsNum
 
     local v = math.abs(get(value)) * (10 ^ frac)
     if get(allowNonRound) then
         v = math.floor(v + 0.5)
     end
-    local pos = 100 - digitWidth
+    local pos = size[1] - digitWidth
     local digitHeight = 0.0714285714286
-    local img = (get(image) or 0)
-    local overlayImg = (get(overlayImage) or 0)
+    local img = get(image)
+    local overlayImg = get(overlayImage)
 
     if 0 < frac then
         local y = (12 + 1) * digitHeight
-        drawTexturePart(img, pos - digitWidth * frac, 0, digitWidth, 100, 0, y, 1, digitHeight, 1, 1, 1) 
+        drawTexturePart(img, pos - digitWidth * frac, 0, digitWidth, size[2], 0, y, 1, digitHeight, 1, 1, 1) 
     end
 
     if get(valueEnabler) then
@@ -65,7 +65,7 @@ function draw(self)
             prevDigit = digit
             v = math.floor(v / 10)
             local y = (10 - digit + 1) * digitHeight
-            drawTexturePart(img, pos, 0, digitWidth, 100, 0, y, 1, digitHeight, 1, 1, 1) 
+            drawTexturePart(img, pos, 0, digitWidth, size[2], 0, y, 1, digitHeight, 1, 1, 1) 
             pos = pos - digitWidth
             if frac == i then
                 pos = pos - digitWidth
@@ -76,12 +76,12 @@ function draw(self)
         end
         if sign and (0 > (get(value) or 0)) then
             local y = (13 + 1) * digitHeight
-            drawTexturePart(img, pos, 0, digitWidth, 100, 0, y, 1, digitHeight, 1, 1, 1) 
+            drawTexturePart(img, pos, 0, digitWidth, size[2], 0, y, 1, digitHeight, 1, 1, 1) 
         end
     end
         
     if overlayImg then
-        drawTexture(overlayImg, 0, 0, 100, 100, 1, 1, 1) 
+        drawTexture(overlayImg, 0, 0, size[1], size[2], 1, 1, 1) 
     end
 end
 

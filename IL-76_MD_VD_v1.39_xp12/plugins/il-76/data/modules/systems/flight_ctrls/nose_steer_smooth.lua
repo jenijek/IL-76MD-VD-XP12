@@ -37,7 +37,7 @@ local current_deg = 0.0     -- текущий сглаженный угол ст
 
 function update()
     -- работаем только на земле (любая стойка обжата)
-    local on_gnd = (get(ns_on_ground) or 0) > 0 or (get(ns_on_ground2) or 0) > 0
+    local on_gnd = get(ns_on_ground) > 0 or (get(ns_on_ground2) or 0) > 0
     if not on_gnd then
         set(ns_override, 0)   -- отдать управление X-Plane в воздухе
         current_deg = 0.0

@@ -27,13 +27,13 @@ local freq_100  = 0
 local freq_10 = 0
 
 local power = false
-local freq = (get(frequency) or 0)
+local freq = get(frequency)
  
 local start_counter = 0
 local notLoaded = true 
  
 function update()
-	local passed = (get(frame_time) or 0)
+	local passed = get(frame_time)
 
     
     

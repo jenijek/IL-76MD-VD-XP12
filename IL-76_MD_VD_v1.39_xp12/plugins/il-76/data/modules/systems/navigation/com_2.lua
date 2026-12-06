@@ -26,7 +26,7 @@ local freq_10_show = 0
 local power = false
 
 function update()
-   local freq = (get(frequency) or 0)
+   local freq = get(frequency)
 	power = get(DC_27_volt)  == 1 
    -- calculate separate digits
    freq_100 = math.floor(freq / 100)  -- cut off last two digits

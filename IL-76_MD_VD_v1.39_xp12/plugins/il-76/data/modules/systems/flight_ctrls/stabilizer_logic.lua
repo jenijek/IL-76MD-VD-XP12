@@ -76,15 +76,15 @@ defineProperty("bus_27v_l", globalPropertyfae("sim/cockpit2/electrical/bus_volts
 defineProperty("bus_27v_r", globalPropertyfae("sim/cockpit2/electrical/bus_volts", 2))
 
 local power_on_27v = false
-local passed = (get(frame_time) or 0)
+local passed = get(frame_time)
 
 -- ===== Состояние стабилизатора (визуал + кнопка АПС) =====
 local stab_SPEED = 0.008 / 14
-local stab_pos = (get(stab_position) or 0)
+local stab_pos = get(stab_position)
 local stab_direction = 0
 
 -- ===== Состояние триммера РВ =====
-local elevator_trim_pos = (get(elevator_trim_sim) or 0)
+local elevator_trim_pos = get(elevator_trim_sim)
 local elevator_trim_SPEED = 0.008 / 14
 
 -- ===== Ускоренное дотриммирование после изменения закрылков (только когда триммирует АП) =====
@@ -344,7 +344,7 @@ function update()
 		-- ТОЛЬКО сырое смещение (см), это достоверно в любом случае и
 		-- полезно для отслеживания ТРЕНДА (растёт/падает по мере
 		-- выработки топлива), просто не как абсолютный "% САХ".
-		local cg_offset_cm = (get(cg_offset_m) or 0) * 100
+		local cg_offset_cm = get(cg_offset_m) * 100
 
 		print(string.format(
 			"[TRIM] ap_on=%d ap_pitch_comm=%+.3f manual_cmd=%+d ap_cmd=%+d final_cmd=%+d elev_trim=%+.3f stab_visual=%+.2f° stab_real=%+.2f° cg_offset=%+.1fсм",

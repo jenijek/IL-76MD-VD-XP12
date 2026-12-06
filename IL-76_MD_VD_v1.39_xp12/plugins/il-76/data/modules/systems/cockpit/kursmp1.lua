@@ -9,10 +9,10 @@ defineProperty("digitsImage", loadImage("white_digit_strip.png", 3, 0, 10, 196))
 -- variables for separate manipulations
 local freq_100 = 0
 local freq_10 = 0
-local freq_num = (get(frequency) or 0) / 100
+local freq_num = get(frequency) / 100
 
 function update()
-  local freq = (get(frequency) or 0)
+  local freq = get(frequency)
   freq_num = freq / 100
    
   -- calculate separate digits

@@ -38,8 +38,8 @@ Cdref("dme1_vol_knob", "il-76/radio/dmeI/vol_knob")
 
 set(dme1_power_sim, 0)
 
-local khz = (get(dme1_frequency_khz) or 0)
-local mhz = (get(dme1_frequency_mhz) or 0)
+local khz = get(dme1_frequency_khz)
+local mhz = get(dme1_frequency_mhz)
 
 local vol = 0
 local brightnes = 1

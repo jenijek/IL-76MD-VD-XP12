@@ -99,7 +99,7 @@ local notLoaded = true
 function update()
 	act = get(active)
     power = get(DC_27_volt) == 1 
-	local passed = (get(frame_time) or 0)
+	local passed = get(frame_time)
 
     start_counter = start_counter + passed	
     
@@ -110,8 +110,8 @@ function update()
     end
 	
     -- set limits for frequency that gauge can set (0100 - 1299)
-    local left_fr = (get(left_freq) or 0)
-    local right_fr = (get(right_freq) or 0)
+    local left_fr = get(left_freq)
+    local right_fr = get(right_freq)
     if left_fr > 1299 then 
     	set(left_freq, 1299) 
     	left_fr = 1299
@@ -168,8 +168,8 @@ function update()
 	-- bearing calculations --
 	--------------------------
 	
-	local source_angle = (get(adf) or 0)
-	local mode = (get(ark_mode) or 0)
+	local source_angle = get(adf)
+	local mode = get(ark_mode)
 	local signal = 0
 	if power and mode > 0 and (get(fail) or 0) < 6 then
 		set(backlit, 1)

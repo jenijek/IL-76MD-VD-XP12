@@ -48,7 +48,7 @@ local start_flight  -- time of flight chrono start
 local night = 0
 
 function update()
-    -- local a = (get(world_green) or 0)
+    -- local a = get(world_green)
     -- print(a)
     
     if (get(world_green) or 0) > 0.75 then night = 0

@@ -152,13 +152,13 @@ local fcd_diag_timer = 0
 -- ════════════════════════════════════════════════════════════════════════════
 
 function update()
-    local dt = (get(fcd_frame_time) or 0)
+    local dt = get(fcd_frame_time)
     if dt == nil or dt <= 0 then return end
 
     -- При первом кадре — считываем РЕАЛЬНОЕ базовое значение X-Plane,
     -- чтобы при пустой (нулевой) таблице ничего не менялось в физике.
     if not baseline_captured then
-        local real_base = (get(fcd_fuse_cd) or 0)
+        local real_base = get(fcd_fuse_cd)
         if real_base ~= nil and real_base > 0 then
             baseline_fuse_cd = real_base
             current_fuse_cd = real_base
@@ -167,7 +167,7 @@ function update()
         print(string.format("[FUSE_CD] Базовое значение acf_fuse_cd считано: %.4f (таблица дельт пока пустая — изменений нет)", baseline_fuse_cd))
     end
 
-    local alt = (get(fcd_alt_m) or 0)
+    local alt = get(fcd_alt_m)
     local delta = interpolate_table(fuse_cd_delta_table, alt)
     local target_fuse_cd = baseline_fuse_cd + delta
 

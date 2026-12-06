@@ -34,8 +34,8 @@ Cdref("kurs_mp_1_vol_knob", "il-76/radio/kurs_mp/1/vol_knob")
 
 set(kurs_mp_1_power_sim, 0)
 
-local khz = (get(kurs_mp_1_frequency_khz) or 0)
-local mhz = (get(kurs_mp_1_frequency_mhz) or 0)
+local khz = get(kurs_mp_1_frequency_khz)
+local mhz = get(kurs_mp_1_frequency_mhz)
 
 local vol = 0
 local brightnes = 1

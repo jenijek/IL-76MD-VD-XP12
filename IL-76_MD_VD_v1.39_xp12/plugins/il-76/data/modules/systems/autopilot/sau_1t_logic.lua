@@ -847,9 +847,9 @@ function aps_control()
 end
 
 function aps_switch(mode)
-    local on_light = (get(aps_on_lit) or 0)
-    local on_altn_light = (get(aps_on_dubl_lit) or 0)
-    local off_light = (get(aps_off_lit) or 0)
+    local on_light = get(aps_on_lit)
+    local on_altn_light = get(aps_on_dubl_lit)
+    local off_light = get(aps_off_lit)
     if get(ap_power) == 1 then 
         if mode == 1 then
             if on_altn_light == 1 then set(aps_on_dubl_lit, 0) end
@@ -912,9 +912,9 @@ function autothrottle_control()
 end
 
 function autothrottle_switch(mode)
-    local on_light = (get(autothrottle_on_lit) or 0)
-    local on_altn_light = (get(autothrottle_on_dubl_lit) or 0)
-    local off_light = (get(autothrottle_off_lit) or 0)
+    local on_light = get(autothrottle_on_lit)
+    local on_altn_light = get(autothrottle_on_dubl_lit)
+    local off_light = get(autothrottle_off_lit)
 
     set(needed_speed, (get(ias) or 0) * 1.852)
 
@@ -971,9 +971,9 @@ function curse_control()
 end
 
 function curse_switch(mode)
-    local on_light = (get(curse_on_lit) or 0)
-    local on_altn_light = (get(curse_on_dubl_lit) or 0)
-    local off_light = (get(curse_off_lit) or 0)
+    local on_light = get(curse_on_lit)
+    local on_altn_light = get(curse_on_dubl_lit)
+    local off_light = get(curse_off_lit)
     if get(ap_power) == 1 then 
         if mode == 1 then
             if on_altn_light == 1 then set(curse_on_dubl_lit, 0) end
@@ -1027,9 +1027,9 @@ function roll_control()
 end
 
 function roll_switch(mode)
-    local on_light = (get(roll_on_lit) or 0)
-    local on_altn_light = (get(roll_on_dubl_lit) or 0)
-    local off_light = (get(roll_off_lit) or 0)
+    local on_light = get(roll_on_lit)
+    local on_altn_light = get(roll_on_dubl_lit)
+    local off_light = get(roll_off_lit)
     if get(ap_power) == 1 then 
         if mode == 1 then
             if on_altn_light == 1 then set(roll_on_dubl_lit, 0) end
@@ -1084,10 +1084,10 @@ function pitch_control()
 end
 
 function pitch_switch(mode)
-    local on_light = (get(pitch_on_lit) or 0)
-    local on_altn_light = (get(pitch_on_dubl_lit) or 0)
-    local off_light = (get(pitch_off_lit) or 0)
-    local prev_pitch_mode = (get(pitch_mode) or 0)
+    local on_light = get(pitch_on_lit)
+    local on_altn_light = get(pitch_on_dubl_lit)
+    local off_light = get(pitch_off_lit)
+    local prev_pitch_mode = get(pitch_mode)
 
     if get(ap_power) == 1 then 
         if mode == 1 then

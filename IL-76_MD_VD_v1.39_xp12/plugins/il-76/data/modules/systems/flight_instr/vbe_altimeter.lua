@@ -114,9 +114,9 @@ local brightness = 0.5
 
 local mod_but_last = 0
 
-local press = (get(pressure) or 0)
-local press_knob_last = (get(press_knob) or 0)
-local fl_knob_last = (get(fl_knob) or 0)
+local press = get(pressure)
+local press_knob_last = get(press_knob)
+local fl_knob_last = get(fl_knob)
 
 local flight_level_show = 0
 local flight_level = 0
@@ -140,15 +140,15 @@ local self_test_timer = 0
 local border_mode = 0 -- 0 - hide, 1 - blink, 2 - show
 local border_blink_timer = 0
 local mode_last = border_mode
-local switcher_last = (get(vbe_on) or 0)
+local switcher_last = get(vbe_on)
 
 function update()
 	
 		local MASTER = get(ismaster) ~= 1
 
 	
-	local passed = (get(frame_time) or 0)
-	local num = (get(gauge_num) or 0)
+	local passed = get(frame_time)
+	local num = get(gauge_num)
 	-- check switchers and make it sound
 	if get(vbe_on) ~= switcher_last then
 		playSample(switcher_sound, false)
@@ -168,7 +168,7 @@ function update()
 	else brightness = get(brt_knob) ^ 0.8 end
 	
 	-- set modes
-	local mod_but = (get(mode_button) or 0)
+	local mod_but = get(mode_button)
 	mode = get(vbe_mode)
 	
 if MASTER then 
@@ -182,7 +182,7 @@ if MASTER then
 end
 	
 	-- check pressure knob rotation
-	local press_knob_now = (get(press_knob) or 0)
+	local press_knob_now = get(press_knob)
 
 	while press_knob_now > 11 do
 		press_knob_now = press_knob_now - 10
@@ -219,7 +219,7 @@ end
 	flight_level = get(vbe_flightlevel)
 
 if MASTER then 	
-	local fl_knob_now = (get(fl_knob) or 0)
+	local fl_knob_now = get(fl_knob)
 
 	while fl_knob_now > 11 do
 		fl_knob_now = fl_knob_now - 10
@@ -256,7 +256,7 @@ end
 	
 	-- calculate altitude
 	local staticFail = get(static_fail) == 6 or get(sensors_caps) == 1
-	local msl = (get(msl_alt) or 0) * 3.28083 -- real alt MSL in feet
+	local msl = get(msl_alt) * 3.28083 -- real alt MSL in feet
 
 	if not staticFail then
 		vbe_MSL = msl -- update altitudes for left altimeters
