@@ -501,7 +501,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
 
     function roll_left_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
         if phase == SASL_COMMAND_BEGIN and (get(ap_roll_reach) or 0) > -max_roll_angle then
-            set(ap_roll_reach, get(roll_knob) - 1)
+            set(ap_roll_reach, (get(roll_knob) or 0) - 1)
             set(horizontal_lit, 0)
             set(ap_horizontal_ch, 0)
             set(roll_knob, get(ap_roll_reach))
@@ -510,7 +510,7 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
     end
     function roll_right_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
         if phase == SASL_COMMAND_BEGIN and (get(ap_roll_reach) or 0) < max_roll_angle then
-            set(ap_roll_reach, get(roll_knob) + 1)
+            set(ap_roll_reach, (get(roll_knob) or 0) + 1)
             set(horizontal_lit, 0)
             set(ap_horizontal_ch, 0)
             set(roll_knob, get(ap_roll_reach))
@@ -563,25 +563,25 @@ registerCommandHandler(roll_off_button_com, 0, roll_off_button_com_handler)
 
     function pitch_up_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
         if phase == SASL_COMMAND_BEGIN then
-            set(ap_pitch_reach, get(ap_pitch_reach) + 0.25)
+            set(ap_pitch_reach, (get(ap_pitch_reach) or 0) + 0.25)
             set(vertical_stab_lit, 0)
             set(speed_stab_lit, 0)
             set(speed_mah_stab_lit, 0)
             set(vertical_lit, 0)
             set(ap_vertical_ch, 0)
-            set(pitch_knob, get(pitch_knob) + 1)
+            set(pitch_knob, (get(pitch_knob) or 0) + 1)
         end
     return 0
     end
     function pitch_dn_com_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
         if phase == SASL_COMMAND_BEGIN then
-            set(ap_pitch_reach, get(ap_pitch_reach) - 0.25)
+            set(ap_pitch_reach, (get(ap_pitch_reach) or 0) - 0.25)
             set(vertical_stab_lit, 0)
             set(speed_stab_lit, 0)
             set(speed_mah_stab_lit, 0)
             set(vertical_lit, 0)
             set(ap_vertical_ch, 0)
-            set(pitch_knob, get(pitch_knob) - 1)
+            set(pitch_knob, (get(pitch_knob) or 0) - 1)
         end
     return 0
     end
@@ -847,9 +847,9 @@ function aps_control()
 end
 
 function aps_switch(mode)
-    local on_light = get(aps_on_lit)
-    local on_altn_light = get(aps_on_dubl_lit)
-    local off_light = get(aps_off_lit)
+    local on_light = (get(aps_on_lit) or 0)
+    local on_altn_light = (get(aps_on_dubl_lit) or 0)
+    local off_light = (get(aps_off_lit) or 0)
     if get(ap_power) == 1 then 
         if mode == 1 then
             if on_altn_light == 1 then set(aps_on_dubl_lit, 0) end
@@ -912,11 +912,11 @@ function autothrottle_control()
 end
 
 function autothrottle_switch(mode)
-    local on_light = get(autothrottle_on_lit)
-    local on_altn_light = get(autothrottle_on_dubl_lit)
-    local off_light = get(autothrottle_off_lit)
+    local on_light = (get(autothrottle_on_lit) or 0)
+    local on_altn_light = (get(autothrottle_on_dubl_lit) or 0)
+    local off_light = (get(autothrottle_off_lit) or 0)
 
-    set(needed_speed, get(ias) * 1.852)
+    set(needed_speed, (get(ias) or 0) * 1.852)
 
     if get(ap_power) == 1 then 
         if mode == 1 then
@@ -971,9 +971,9 @@ function curse_control()
 end
 
 function curse_switch(mode)
-    local on_light = get(curse_on_lit)
-    local on_altn_light = get(curse_on_dubl_lit)
-    local off_light = get(curse_off_lit)
+    local on_light = (get(curse_on_lit) or 0)
+    local on_altn_light = (get(curse_on_dubl_lit) or 0)
+    local off_light = (get(curse_off_lit) or 0)
     if get(ap_power) == 1 then 
         if mode == 1 then
             if on_altn_light == 1 then set(curse_on_dubl_lit, 0) end
@@ -1027,9 +1027,9 @@ function roll_control()
 end
 
 function roll_switch(mode)
-    local on_light = get(roll_on_lit)
-    local on_altn_light = get(roll_on_dubl_lit)
-    local off_light = get(roll_off_lit)
+    local on_light = (get(roll_on_lit) or 0)
+    local on_altn_light = (get(roll_on_dubl_lit) or 0)
+    local off_light = (get(roll_off_lit) or 0)
     if get(ap_power) == 1 then 
         if mode == 1 then
             if on_altn_light == 1 then set(roll_on_dubl_lit, 0) end
@@ -1084,10 +1084,10 @@ function pitch_control()
 end
 
 function pitch_switch(mode)
-    local on_light = get(pitch_on_lit)
-    local on_altn_light = get(pitch_on_dubl_lit)
-    local off_light = get(pitch_off_lit)
-    local prev_pitch_mode = get(pitch_mode)
+    local on_light = (get(pitch_on_lit) or 0)
+    local on_altn_light = (get(pitch_on_dubl_lit) or 0)
+    local off_light = (get(pitch_off_lit) or 0)
+    local prev_pitch_mode = (get(pitch_mode) or 0)
 
     if get(ap_power) == 1 then 
         if mode == 1 then
@@ -1254,7 +1254,7 @@ end
 function h_stab_switch(mode)
     if get(ap_power) == 1 and get(ap_on) == 1 then
         set(vertical_stab_lit, 1)
-        set(needed_msl_alt, ((get(msl_alt) * 3.28083) + (29.92 - (get(baro_press_pa) / 3386.389)) * 1000) * 0.3048)
+        set(needed_msl_alt, (((get(msl_alt) or 0) * 3.28083) + (29.92 - ((get(baro_press_pa) or 0) / 3386.389)) * 1000) * 0.3048)
         set(ap_vertical_ch, 1)
         set(ap_v_mode_selected, 0)
     end
@@ -1263,7 +1263,7 @@ end
 function speed_stab_switch(mode)
     if get(ap_power) == 1 and get(ap_on) == 1 then
         set(speed_stab_lit, 1)
-        set(needed_speed_pitch, get(ias) * 1.852)
+        set(needed_speed_pitch, (get(ias) or 0) * 1.852)
         set(pitch_balance, get(sim_pitch_now))
         set(ap_vertical_ch, 1)
         set(ap_v_mode_selected, 1)

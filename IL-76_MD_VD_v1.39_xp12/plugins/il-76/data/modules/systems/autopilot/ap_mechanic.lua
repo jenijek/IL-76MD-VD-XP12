@@ -210,7 +210,7 @@ local pitch_damper_rate_smoothed = 0
 local alt_pid_integral = 0     -- накопленная интегральная составляющая
 local vs_last = 0              -- предыдущее значение VS (для D по измерению, без "удара")
 
-local passed = get(frame_time)
+local passed = (get(frame_time) or 0)
 local press = (get(main_press) or 0) > 30
 
 local Kp = 0.03           			-- чувствительность по крену
@@ -242,8 +242,8 @@ local Kd_speed = 0.1
 local Ki_speed = 0.04
 local Kff_speed = 0.08
 
-local airspeed = get(ias) * 1.852
-local prev_airspeed = get(ias) * 1.852
+local airspeed = (get(ias) or 0) * 1.852
+local prev_airspeed = (get(ias) or 0) * 1.852
 
 local pitch_elev_tbl = {
 {0, 0.5},
@@ -278,7 +278,7 @@ local h_stab_pitch_tbl = {
 
 }
 
-local V_stab = get(ias) * 1.852
+local V_stab = (get(ias) or 0) * 1.852
 local V_smth = V_stab
 local V_last = V_stab
 local I_V = 0
@@ -364,7 +364,7 @@ function pitch_damper_sas()
 		return
 	end
 
-	local dt = get(frame_time)
+	local dt = (get(frame_time) or 0)
 	if dt == nil or dt <= 0 then return end
 
 	local current_pitch = get(sim_pitch_now) or 0
@@ -408,7 +408,7 @@ function update()
 
 	passed = get(frame_time)
 	press = (get(main_press) or 0) > 30
-	airspeed = get(ias) * 1.852
+	airspeed = (get(ias) or 0) * 1.852
 
 	V_stab = airspeed
 
@@ -620,8 +620,8 @@ function pitch_holder_v2()
 	end
 
 	-- ===== Целевой тангаж (от существующих режимов) =====
-	local pitch_now_val = get(sim_pitch_now)
-	local pitch_target = get(ap_pitch_reach)
+	local pitch_now_val = (get(sim_pitch_now) or 0)
+	local pitch_target = (get(ap_pitch_reach) or 0)
 	if pitch_target == 999 then
 		set(ap_pitch_reach, pitch_now_val)
 		pitch_target = pitch_now_val
@@ -632,7 +632,7 @@ function pitch_holder_v2()
 	local D_term = get(pitch_spd) or 0                    -- скорость тангажа (град/сек)
 
 	-- Коэффициент по скорости
-	local ias_kmh = get(ias) * 1.852                      -- из KIAS в км/ч
+	local ias_kmh = (get(ias) or 0) * 1.852                      -- из KIAS в км/ч
 	local speed_coef = interpolate(pitch_coeff_table_ilyushin, ias_kmh)
 	if not speed_coef or speed_coef <= 0 then speed_coef = 1.0 end
 
@@ -931,16 +931,16 @@ local vlad_diag_timer = 0
 
 function vertical_logic()
 
-	current_speed = get(ias) * 1.852
+	current_speed = (get(ias) or 0) * 1.852
 
 	if(get(ap_on) == 1 and get(pitch_mode) ~= 0 and get(ap_vertical_ch) == 1) then
 		
 		if get(ap_v_mode_selected) == 0 then -- удержание барометрической высоты H
 
-			msl = get(msl_alt) * 3.28083
-			real_alt = (msl + (29.92 - (get(baro_press_pa) / 3386.389)) * 1000) * 0.3048
+			msl = (get(msl_alt) or 0) * 3.28083
+			real_alt = (msl + (29.92 - ((get(baro_press_pa) or 0) / 3386.389)) * 1000) * 0.3048
 
-			alt_diff = real_alt - get(needed_msl_alt)   -- фт, "+" = выше цели
+			alt_diff = real_alt - (get(needed_msl_alt) or 0)   -- фт, "+" = выше цели
 
 			if get(use_vertical_pid_v2) == 1 then
 				-- =============================================================
@@ -1002,7 +1002,7 @@ function vertical_logic()
 
 				-- Ограничение СКОРОСТИ движения команды — ключевая защита
 				-- от раскачки при неточно подобранных коэффициентах
-				local prev_reach = get(ap_pitch_reach)
+				local prev_reach = (get(ap_pitch_reach) or 0)
 				local max_step = MAX_RATE * passed
 				local step = pitch_target_raw - prev_reach
 				if step > max_step then step = max_step end
@@ -1048,80 +1048,80 @@ function vertical_logic()
 				if passed > 0 then closure_rate = (alt_diff - alt_diff_last) / passed end
 
 				if math.abs(alt_diff) - math.abs(alt_diff_last) > 0 and alt_diff > 25 then
-					pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 2 * passed * pitch_coef)
+					pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 2 * passed * pitch_coef)
 					branch_tag = "A1(div,>25)"
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) < 0 and alt_diff > 25 then
 					if passed > 0 then
 						if (alt_diff - alt_diff_last) / passed > -spd_coef then
-							pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 1 * passed * pitch_coef)
 							branch_tag = "A2a(conv,>25,slow)"
 						elseif (alt_diff - alt_diff_last) / passed < -spd_coef then
-							pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 1 * passed * pitch_coef)
 							branch_tag = "A2b(conv,>25,BRAKE+)"
 						end
 					end
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) > 0 and alt_diff < -25 then
-					pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 2 * passed * pitch_coef)
+					pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 2 * passed * pitch_coef)
 					branch_tag = "B1(div,<-25)"
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) < 0 and alt_diff < -25 then
 					if passed > 0 then
 						if (alt_diff - alt_diff_last) / passed < spd_coef then
-							pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 1 * passed * pitch_coef)
 							branch_tag = "B2a(conv,<-25,slow)"
 						elseif (alt_diff - alt_diff_last) / passed > spd_coef then
-							pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 1 * passed * pitch_coef)
 							branch_tag = "B2b(conv,<-25,BRAKE-)"
 						end
 					end
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) > 0 and alt_diff > 10 then
-					pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 1 * passed * pitch_coef)
+					pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 1 * passed * pitch_coef)
 					branch_tag = "C1(div,>10)"
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) < 0 and alt_diff > 10 then
 					if passed > 0 then
 						if (alt_diff - alt_diff_last) / passed > -spd_coef then
-							pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 0.5 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 0.5 * passed * pitch_coef)
 							branch_tag = "C2a(conv,>10,slow)"
 						elseif (alt_diff - alt_diff_last) / passed < -spd_coef then
-							pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 0.5 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 0.5 * passed * pitch_coef)
 							branch_tag = "C2b(conv,>10,BRAKE+)"
 						end
 					end
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) > 0 and alt_diff < -10 then
-					pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 1 * passed * pitch_coef)
+					pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 1 * passed * pitch_coef)
 					branch_tag = "D1(div,<-10)"
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) < 0 and alt_diff < -10 then
 					if passed > 0 then
 						if (alt_diff - alt_diff_last) / passed < spd_coef then
-							pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 0.5 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 0.5 * passed * pitch_coef)
 							branch_tag = "D2a(conv,<-10,slow)"
 						elseif (alt_diff - alt_diff_last) / passed > spd_coef then
-							pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 0.5 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 0.5 * passed * pitch_coef)
 							branch_tag = "D2b(conv,<-10,BRAKE-)"
 						end
 					end
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) > 0 and alt_diff > 0 then
-					pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 0.2 * passed * pitch_coef)
+					pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 0.2 * passed * pitch_coef)
 					branch_tag = "E1(div,>0)"
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) < 0 and alt_diff > 0 then
 					if passed > 0 then
 						if (alt_diff - alt_diff_last) / passed > -spd_coef then
-							pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 0.1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 0.1 * passed * pitch_coef)
 							branch_tag = "E2a(conv,>0,slow)"
 						elseif (alt_diff - alt_diff_last) / passed < -spd_coef then
-							pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 0.1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 0.1 * passed * pitch_coef)
 							branch_tag = "E2b(conv,>0,BRAKE+)"
 						end
 					end
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) > 0 and alt_diff < 0 then
-					pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 0.2 * passed * pitch_coef)
+					pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 0.2 * passed * pitch_coef)
 					branch_tag = "F1(div,<0)"
 				elseif math.abs(alt_diff) - math.abs(alt_diff_last) < 0 and alt_diff < 0 then
 					if passed > 0 then
 						if (alt_diff - alt_diff_last) / passed < spd_coef then
-							pitch_need = get(ap_pitch_reach) + (pitch_step_eff * 0.1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) + (pitch_step_eff * 0.1 * passed * pitch_coef)
 							branch_tag = "F2a(conv,<0,slow)"
 						elseif (alt_diff - alt_diff_last) / passed > spd_coef then
-							pitch_need = get(ap_pitch_reach) - (pitch_step_eff * 0.1 * passed * pitch_coef)
+							pitch_need = (get(ap_pitch_reach) or 0) - (pitch_step_eff * 0.1 * passed * pitch_coef)
 							branch_tag = "F2b(conv,<0,BRAKE-)"
 						end
 					end
@@ -1146,7 +1146,7 @@ function vertical_logic()
 				-- порога. Теперь печатаем не по величине скачка, а раз
 				-- в 1 секунду — этого достаточно, чтобы увидеть, какая
 				-- ветка доминирует, и лог не раздувается.
-				local prev_pitch_reach_for_diag = get(ap_pitch_reach)
+				local prev_pitch_reach_for_diag = (get(ap_pitch_reach) or 0)
 				vlad_diag_timer = vlad_diag_timer + passed
 				if vlad_diag_timer >= 1.0 then
 					print(string.format(
@@ -1182,10 +1182,10 @@ function vertical_logic()
 			needed_speed = get(needed_speed_pitch)
 
 			speed_error = needed_speed - current_speed
-			speed_rate = (current_speed - prev_speed) / get(frame_time)
+			speed_rate = (current_speed - prev_speed) / (get(frame_time) or 0)
 
 			if math.abs(speed_error) < 5 and math.abs(speed_rate) < 1 then
-				speed_int = speed_int + speed_error * get(frame_time)
+				speed_int = speed_int + speed_error * (get(frame_time) or 0)
 			else
 				speed_int = speed_int * 0.995
 			end
@@ -1198,7 +1198,7 @@ function vertical_logic()
 				speed_error = 0
 			end
 
-			needed_pitch = get(pitch_balance) - ((Kff_speed * (needed_speed - current_speed) - Kp_speed * speed_error - Kd_speed * speed_rate - Ki_speed * speed_int) * pitch_coef)
+			needed_pitch = (get(pitch_balance) or 0) - ((Kff_speed * (needed_speed - current_speed) - Kp_speed * speed_error - Kd_speed * speed_rate - Ki_speed * speed_int) * pitch_coef)
 			set(ap_pitch_reach, needed_pitch)
 			gs_error = 0
 
@@ -1217,13 +1217,13 @@ function vertical_logic()
 				mach_error = 0
 			end
 
-			mach_int = mach_int + mach_error * Ki_stab_mach * get(frame_time)
+			mach_int = mach_int + mach_error * Ki_stab_mach * (get(frame_time) or 0)
     		mach_int = clamp(mach_int, -3.0, 3.0)
 
 			pitch_cmd = mach_error * Kp_stab_mach + mach_int
 			pitch_cmd = clamp(pitch_cmd, -8.0, 8.0)
 
-			needed_pitch = get(pitch_balance) - pitch_cmd
+			needed_pitch = (get(pitch_balance) or 0) - pitch_cmd
 			set(ap_pitch_reach, needed_pitch)
 
 			V_smth = V_stab
@@ -1231,13 +1231,13 @@ function vertical_logic()
 
 		elseif get(ap_v_mode_selected) == 3 then -- полёт по глиссаде
 
-			gs_error = gs_error + (get(nav1_vdef_dot) - gs_error) * passed * 5
+			gs_error = gs_error + ((get(nav1_vdef_dot) or 0) - gs_error) * passed * 5
 
-			gs_rate = (gs_error - prev_gs) / get(frame_time)
+			gs_rate = (gs_error - prev_gs) / (get(frame_time) or 0)
     		prev_gs = gs_error
 
 			if math.abs(gs_error) < 0.7 then
-				gs_int = gs_int + gs_error * Ki_glide * get(frame_time)
+				gs_int = gs_int + gs_error * Ki_glide * (get(frame_time) or 0)
 			else
 				gs_int = gs_int * 0.98
 			end
@@ -1246,13 +1246,13 @@ function vertical_logic()
 
 			pitch_cmd = -Kp_glide * gs_error - Kd_glide * gs_rate - gs_int
 
-			needed_pitch = get(pitch_balance) + pitch_cmd
+			needed_pitch = (get(pitch_balance) or 0) + pitch_cmd
 			needed_pitch = clamp(needed_pitch, -10, 10)
 			set(ap_pitch_reach, needed_pitch)
 
 		end
 
-		vh_diag_timer = vh_diag_timer + get(frame_time)
+		vh_diag_timer = vh_diag_timer + (get(frame_time) or 0)
 		if vh_diag_timer >= 2.0 then
 			print(string.format(
 				"[VERT] v_mode=%d pitch_reach=%+.2f° pitch_now=%+.2f° gs_err=%+.3f V=%.1f alt_diff=%+.1fft roll=%+.1f°",
@@ -1279,7 +1279,7 @@ end
 function roll_logic()
 	if(get(ap_on) == 1 and get(roll_mode) ~= 0) then
 		current_roll = get(sim_roll_now)
-		roll_rate = (current_roll - get(ap_prev_roll)) / get(frame_time)
+		roll_rate = (current_roll - (get(ap_prev_roll) or 0)) / (get(frame_time) or 0)
 		set(ap_prev_roll, current_roll)
 
 		needed_roll = get(ap_roll_reach)
@@ -1292,7 +1292,7 @@ function roll_logic()
 		current_ap_roll_com = get(ap_roll_comm)
 
 		delta = target_yoke - current_ap_roll_com
-		max_delta = max_yoke_rate * get(frame_time)
+		max_delta = max_yoke_rate * (get(frame_time) or 0)
 
 		if delta > max_delta then
 			delta = max_delta
@@ -1347,12 +1347,12 @@ function horizontal_logic()
 		end
 
 
-		hz_diag_timer = hz_diag_timer + get(frame_time)
+		hz_diag_timer = hz_diag_timer + (get(frame_time) or 0)
 		if hz_diag_timer >= 2.0 then
 			-- целевой курс зависит от активного режима:
 			-- h_mode=0 (ЛАНД-H) -> obs1 (курс ILS/VOR), h_mode=1 (ЗК) -> needed_hdg (диск АП),
 			-- h_mode=2 (Маршрут) -> gps_dir_degt (линия пути по GPS)
-			local target_crs = get(needed_hdg)
+			local target_crs = (get(needed_hdg) or 0)
 			if get(ap_mode_selected) == 0 then target_crs = get(obs1_crs)
 			elseif get(ap_mode_selected) == 2 then target_crs = get(gps_dir_degt) end
 			print(string.format(
@@ -1407,7 +1407,7 @@ function hold_line(crs, crs_deviation)
 
 	crs_deviation_last = crs_deviation
 	loc_error = crs_deviation
-	loc_rate = (loc_error - prev_loc) / get(frame_time)
+	loc_rate = (loc_error - prev_loc) / (get(frame_time) or 0)
 	prev_loc = loc_error
 
 	-- ANTI-WINDUP: не копим интегратор, если регулятор уже упёрся в
@@ -1418,7 +1418,7 @@ function hold_line(crs, crs_deviation)
 	local saturated = math.abs(pre_offset) >= loc_max_diff_course
 
 	if math.abs(loc_error) < 0.7 and not saturated then
-        loc_int = loc_int + loc_error * Ki_loc * get(frame_time)
+        loc_int = loc_int + loc_error * Ki_loc * (get(frame_time) or 0)
     else
         loc_int = loc_int * 0.98
     end
@@ -1499,7 +1499,7 @@ local auto_trim_active = false -- состояние гистерезиса тр
 
 function at_logic()
 
-	cur_throttle = (get(engine_throttle_lever_1) + get(engine_throttle_lever_2) + get(engine_throttle_lever_3) + get(engine_throttle_lever_4)) * 0.25
+	cur_throttle = ((get(engine_throttle_lever_1) or 0) + (get(engine_throttle_lever_2) or 0) + (get(engine_throttle_lever_3) or 0) + (get(engine_throttle_lever_4) or 0)) * 0.25
 
 	if(get(ap_on) == 1 and get(autothrottle_mode) ~= 0) then
 
@@ -1509,7 +1509,7 @@ function at_logic()
 			return
 		end
 
-		local dt = get(frame_time)
+		local dt = (get(frame_time) or 0)
 		if dt <= 0 then dt = 0.025 end  -- защита от деления на 0
 
 		-- Алгоритм АТ адаптирован из Felis АБСУ Ту-154 (absu_at.lua, AT_mode == 3):
@@ -1517,7 +1517,7 @@ function at_logic()
 		-- К_D отрицательный — гасит разгон.
 
 		-- P: ошибка скорости (нужная - текущая)
-		local P = get(needed_speed) - airspeed
+		local P = (get(needed_speed) or 0) - airspeed
 
 		-- D: производная скорости (продольное ускорение из самой IAS)
 		-- Это КОРРЕКТНОЕ продольное ускорение, не зависит от крена.
@@ -1564,7 +1564,7 @@ function at_logic()
 		prev_airspeed_at = airspeed  -- держим в синхроне когда АТ выключен
 	end
 
-	prev_cur_throttle = (get(engine_throttle_lever_1) + get(engine_throttle_lever_2) + get(engine_throttle_lever_3) + get(engine_throttle_lever_4)) * 0.25
+	prev_cur_throttle = ((get(engine_throttle_lever_1) or 0) + (get(engine_throttle_lever_2) or 0) + (get(engine_throttle_lever_3) or 0) + (get(engine_throttle_lever_4) or 0)) * 0.25
 
 end
 
@@ -1651,7 +1651,7 @@ function aps_logic()
 				-- ЗАЩИТА ОТ УПОРОВ:
 				-- Не двигаем стабилизатор за пределы безопасного диапазона.
 				-- Это предотвращает залипание в крайнем положении при долгой команде АП.
-				local current_stab = get(stab_position)
+				local current_stab = (get(stab_position) or 0)
 				if cmd > 0 and current_stab >= 1.5 then
 					cmd = 0  -- уже в зоне ПИК, не двигаем дальше
 				elseif cmd < 0 and current_stab <= -8.5 then
@@ -1931,9 +1931,9 @@ function apply_ap_to_controls()
 		set(override_joystick_pitch, 1)
 		set(override_joystick_roll, 1)
 		set(override_joystick_heading, 1)
-		set(xp_ap_pitch_out, get(xp_ap_pitch_out) * fade)
-		set(xp_ap_roll_out,  get(xp_ap_roll_out) * fade)
-		set(xp_ap_yaw_out,   get(xp_ap_yaw_out) * fade)
+		set(xp_ap_pitch_out, (get(xp_ap_pitch_out) or 0) * fade)
+		set(xp_ap_roll_out,  (get(xp_ap_roll_out) or 0) * fade)
+		set(xp_ap_yaw_out,   (get(xp_ap_yaw_out) or 0) * fade)
 
 		if ap_release_timer >= AP_RELEASE_DURATION then
 			set(override_joystick_pitch, 0)

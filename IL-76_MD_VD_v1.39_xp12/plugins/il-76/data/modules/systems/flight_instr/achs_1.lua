@@ -48,7 +48,7 @@ local start_flight  -- time of flight chrono start
 local night = 0
 
 function update()
-    -- local a = get(world_green)
+    -- local a = (get(world_green) or 0)
     -- print(a)
     
     if (get(world_green) or 0) > 0.75 then night = 0
@@ -80,7 +80,7 @@ components = {
                sec_time = 0
                return sec_time 
             elseif sec_mode == 1 then 
-               sec_time = get(sim_run_time) - start_sec
+               sec_time = (get(sim_run_time) or 0) - start_sec
                return sec_time * 360 / (60 * 60)
             else
                return sec_time * 360 / (60 * 60)
@@ -97,7 +97,7 @@ components = {
                sec_time = 0
                return sec_time 
             elseif sec_mode == 1 then 
-               sec_time = get(sim_run_time) - start_sec
+               sec_time = (get(sim_run_time) or 0) - start_sec
                return sec_time * 360 / 60
             else
                return sec_time * 360 / 60
@@ -153,7 +153,7 @@ components = {
                flight_time = 0
                return flight_time 
             elseif flight_mode == 1 then 
-               flight_time = get(sim_run_time) - start_flight
+               flight_time = (get(sim_run_time) or 0) - start_flight
                return flight_time * 360 / (60 * 60 * 12)
             else
                return flight_time * 360 / (60 * 60 * 12)
@@ -170,7 +170,7 @@ components = {
                flight_time = 0
                return flight_time 
             elseif flight_mode == 1 then 
-               flight_time = get(sim_run_time) - start_flight
+               flight_time = (get(sim_run_time) or 0) - start_flight
                return flight_time * 360 / (60 * 60)
             else
                return flight_time * 360 / (60 * 60)
@@ -211,7 +211,7 @@ components = {
         position = { 36, 29, 160, 160 },
         image = get(time_hour_nd),
         angle = function() 
-            return get(utc_time) * 360 / (60 * 60 * 12)
+            return (get(utc_time) or 0) * 360 / (60 * 60 * 12)
         end
     },  
 
@@ -220,7 +220,7 @@ components = {
         position = { 36, 29, 160, 160 },
         image = get(time_min_nd),
         angle = function() 
-            return get(utc_time) * 360 / (60 * 60)
+            return (get(utc_time) or 0) * 360 / (60 * 60)
         end
     },  
     
@@ -255,7 +255,7 @@ components = {
 --               sec_time = 0
  --              return sec_time 
 --            elseif sec_mode == 1 then 
- --              sec_time = get(sim_run_time) - start_sec
+ --              sec_time = (get(sim_run_time) or 0) - start_sec
 --               return sec_time * 360 / (60 * 60)
 --            else
 --               return sec_time * 360 / (60 * 60)
@@ -275,7 +275,7 @@ components = {
 --               sec_time = 0
 --               return sec_time 
 --            elseif sec_mode == 1 then 
---               sec_time = get(sim_run_time) - start_sec
+--               sec_time = (get(sim_run_time) or 0) - start_sec
 --               return sec_time * 360 / 60
 --            else
 --               return sec_time * 360 / 60
@@ -295,7 +295,7 @@ components = {
  --              flight_time = 0
 --               return flight_time 
 --            elseif flight_mode == 1 then 
---               flight_time = get(sim_run_time) - start_flight
+--               flight_time = (get(sim_run_time) or 0) - start_flight
 --               return flight_time * 360 / (60 * 60 * 12)
 --            else
 --               return flight_time * 360 / (60 * 60 * 12)
@@ -315,7 +315,7 @@ components = {
 --               flight_time = 0
 --               return flight_time 
 --            elseif flight_mode == 1 then 
---               flight_time = get(sim_run_time) - start_flight
+--               flight_time = (get(sim_run_time) or 0) - start_flight
 --               return flight_time * 360 / (60 * 60)
 --            else
 --               return flight_time * 360 / (60 * 60)
@@ -332,7 +332,7 @@ components = {
 --        position = { 22.5, 28, 160, 160 },
 --        image = get(time_hour_nd_lit),
 --        angle = function() 
---            return get(utc_time) * 360 / (60 * 60 * 12)
+--            return (get(utc_time) or 0) * 360 / (60 * 60 * 12)
 --        end,
 --        visible = function()
 --           return night == 1
@@ -344,7 +344,7 @@ components = {
 --        position = { 22.5, 28, 160, 160 },
 --        image = get(time_min_nd_lit),
 --        angle = function() 
---            return get(utc_time) * 360 / (60 * 60)
+--            return (get(utc_time) or 0) * 360 / (60 * 60)
 --        end,
 --        visible = function()
 --           return night == 1

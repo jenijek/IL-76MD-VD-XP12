@@ -31,7 +31,7 @@ function draw(self)
     local sign = get(showSign)
     local leading = get(showLeadingZeros)
     local digitsNum = get(digits)
-    local frac = get(fractional)
+    local frac = (get(fractional) or 0)
     local symbolsNum = digitsNum
     if 0 < frac then
         symbolsNum = symbolsNum + 1
@@ -44,7 +44,7 @@ function draw(self)
     end
     local pos = 100 - digitWidth
     local digitHeight = 0.0714285714286
-    local img = get(image)
+    local img = (get(image) or 0)
     local overlayImg = get(overlayImage)
 
     if 0 < frac then

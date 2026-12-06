@@ -26,7 +26,7 @@ local freq_10_show = 0
 local power = false
 
 function update()
-   local freq = get(frequency)
+   local freq = (get(frequency) or 0)
 	power = get(DC_27_volt)  == 1 
    -- calculate separate digits
    freq_100 = math.floor(freq / 100)  -- cut off last two digits
@@ -180,7 +180,7 @@ components = {
         
         onMouseClick = function(x, y, button) 
             playSample(rotary_sound, false)
-            set(needed_speed, get(needed_speed) - 1)
+            set(needed_speed, (get(needed_speed) or 0) - 1)
             
             return true
         end
@@ -199,7 +199,7 @@ components = {
         
         onMouseClick = function(x, y, button) 
             playSample(rotary_sound, false)
-            set(needed_speed, get(needed_speed) + 1)
+            set(needed_speed, (get(needed_speed) or 0) + 1)
             
             return true
         end

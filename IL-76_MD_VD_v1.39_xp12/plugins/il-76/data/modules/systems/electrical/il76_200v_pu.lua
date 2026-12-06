@@ -132,7 +132,7 @@ function vsu_work()
 
     if vsu_state == 1 then
         set(vsu_200_lit, 1)
-        vsu_amp = get(vsu_sim_amp) / 3
+        vsu_amp = (get(vsu_sim_amp) or 0) / 3
     else
         set(vsu_200_lit, 0)
         vsu_amp = 0

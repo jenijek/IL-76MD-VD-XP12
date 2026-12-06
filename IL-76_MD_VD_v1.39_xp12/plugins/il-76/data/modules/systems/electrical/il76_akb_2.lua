@@ -44,7 +44,7 @@ function update()
 end
 
 function acc2_work(state)
-	local ftime = get(flight_time)
+	local ftime = (get(flight_time) or 0)
 	if state == 1 then
 		if acc2_statement == 0 then			
 			acc2_statement = 1	

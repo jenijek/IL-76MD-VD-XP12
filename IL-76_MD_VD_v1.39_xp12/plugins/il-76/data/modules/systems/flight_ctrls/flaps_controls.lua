@@ -47,10 +47,10 @@ flaps_command_down = findCommand("sim/flight_controls/flaps_down")
 function flaps_up_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
     if phase == SASL_COMMAND_BEGIN then
         if (get(flaps_set_position) or 0) > 0 then
-            set(flaps_set_position, get(flaps_set_position) - 1)
+            set(flaps_set_position, (get(flaps_set_position) or 0) - 1)
         end
         if (get(slats_set_position) or 0) > 0 then
-            set(slats_set_position, get(slats_set_position) - 1)
+            set(slats_set_position, (get(slats_set_position) or 0) - 1)
         end
     end
 return 1
@@ -59,10 +59,10 @@ end
 function flaps_down_handler(phase)
 	if phase == SASL_COMMAND_BEGIN then
         if (get(flaps_set_position) or 0) < 4 then
-            set(flaps_set_position, get(flaps_set_position) + 1)
+            set(flaps_set_position, (get(flaps_set_position) or 0) + 1)
         end
         if (get(slats_set_position) or 0) < 4 then
-            set(slats_set_position, get(slats_set_position) + 1)
+            set(slats_set_position, (get(slats_set_position) or 0) + 1)
         end
     end
 return 1
@@ -75,10 +75,10 @@ local power_on_27v = false
 local flaps_direction = 0
 local slats_direction = 0
 local FLAP_SPEED = 0.008 / 14
-local flap_pos = get(flap_ratio)
+local flap_pos = (get(flap_ratio) or 0)
 local slat_SPEED = 0.008 / 14
-local slat_pos = get(slats_ratio)
-local passed = get(frame_time)
+local slat_pos = (get(slats_ratio) or 0)
+local passed = (get(frame_time) or 0)
 
 function update()
     if ((get(bus_27v_r) or 0) > 22 or (get(bus_27v_l) or 0) > 22) then 
@@ -110,8 +110,8 @@ function slats_control()
 end
 
 function slats_set()
-    local pos = get(slats_set_position)
-    local status = get(slats_status)
+    local pos = (get(slats_set_position) or 0)
+    local status = (get(slats_status) or 0)
 
     if pos == 0 then
         if status > 0 then
@@ -185,8 +185,8 @@ function flaps_control()
 end
 
 function flaps_set()
-    local pos = get(flaps_set_position)
-    local status = get(flap_status)
+    local pos = (get(flaps_set_position) or 0)
+    local status = (get(flap_status) or 0)
 
     if pos == 0 then
         if status > 0 then

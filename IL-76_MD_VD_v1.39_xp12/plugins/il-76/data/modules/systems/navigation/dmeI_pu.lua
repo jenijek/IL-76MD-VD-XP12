@@ -38,8 +38,8 @@ Cdref("dme1_vol_knob", "il-76/radio/dmeI/vol_knob")
 
 set(dme1_power_sim, 0)
 
-local khz = get(dme1_frequency_khz)
-local mhz = get(dme1_frequency_mhz)
+local khz = (get(dme1_frequency_khz) or 0)
+local mhz = (get(dme1_frequency_mhz) or 0)
 
 local vol = 0
 local brightnes = 1
@@ -61,7 +61,7 @@ end
 function update()     
     set(dme1_freq_hz, get(dme1_frequency_hz))
     if (get(dme1_dist_sel) or 0) > 0.5 then 
-        set(dme1_r_dist, get(dme1_dist_nm) * 1.852)
+        set(dme1_r_dist, (get(dme1_dist_nm) or 0) * 1.852)
     else
         set(dme1_r_dist, get(dme1_dist_nm))
     end
@@ -98,7 +98,7 @@ function dme1_fr_mhz_up_CommandHandler ( phase )
         end
         set(dme1_frequency_mhz, mhz)
         if (get(dme1_fr_mhz_knob) or 0) <= 360 then
-            set(dme1_fr_mhz_knob, get(dme1_fr_mhz_knob) + 5)
+            set(dme1_fr_mhz_knob, (get(dme1_fr_mhz_knob) or 0) + 5)
         else
             set(dme1_fr_mhz_knob, 0)
         end
@@ -115,7 +115,7 @@ function dme1_fr_mhz_dn_CommandHandler ( phase )
         end
         set(dme1_frequency_mhz, mhz)
         if (get(dme1_fr_mhz_knob) or 0) >= 0 then
-            set(dme1_fr_mhz_knob, get(dme1_fr_mhz_knob) - 5)
+            set(dme1_fr_mhz_knob, (get(dme1_fr_mhz_knob) or 0) - 5)
         else
             set(dme1_fr_mhz_knob, 360)
         end
@@ -132,7 +132,7 @@ function dme1_fr_khz_up_CommandHandler ( phase )
         end
         set(dme1_frequency_khz, khz)
         if (get(dme1_fr_khz_knob) or 0) <= 360 then
-            set(dme1_fr_khz_knob, get(dme1_fr_khz_knob) + 5)
+            set(dme1_fr_khz_knob, (get(dme1_fr_khz_knob) or 0) + 5)
         else
             set(dme1_fr_khz_knob, 0)
         end
@@ -149,7 +149,7 @@ function dme1_fr_khz_dn_CommandHandler ( phase )
         end
         set(dme1_frequency_khz, khz)
         if (get(dme1_fr_khz_knob) or 0) >= 0 then
-            set(dme1_fr_khz_knob, get(dme1_fr_khz_knob) - 5)
+            set(dme1_fr_khz_knob, (get(dme1_fr_khz_knob) or 0) - 5)
         else
             set(dme1_fr_khz_knob, 360)
         end
@@ -166,7 +166,7 @@ function dme1_vol_up_CommandHandler ( phase )
         end    
         set(dme1_vol, vol / 100)
         if (get(dme1_vol_knob) or 0) <= 360 then
-            set(dme1_vol_knob, get(dme1_vol_knob) + 5)
+            set(dme1_vol_knob, (get(dme1_vol_knob) or 0) + 5)
         else
             set(dme1_vol_knob, 0)
         end
@@ -181,7 +181,7 @@ function dme1_vol_dn_CommandHandler ( phase )
         end    
         set(dme1_vol, vol / 100)
         if (get(dme1_vol_knob) or 0) >= 0 then
-            set(dme1_vol_knob, get(dme1_vol_knob) - 5)
+            set(dme1_vol_knob, (get(dme1_vol_knob) or 0) - 5)
         else
             set(dme1_vol_knob, 360)
         end
@@ -198,7 +198,7 @@ function dme1_bright_up_CommandHandler ( phase )
         end  
         clRed = {1.0 , 0.0 , 0.0 , brightnes }
         if (get(dme1_bright_knob) or 0) <= 360 then
-            set(dme1_bright_knob, get(dme1_bright_knob) + 5)
+            set(dme1_bright_knob, (get(dme1_bright_knob) or 0) + 5)
         else
             set(dme1_bright_knob, 0)
         end
@@ -215,7 +215,7 @@ function dme1_bright_dn_CommandHandler ( phase )
         end  
         clRed = {1.0 , 0.0 , 0.0 , brightnes }
         if (get(dme1_bright_knob) or 0) >= 0 then
-            set(dme1_bright_knob, get(dme1_bright_knob) - 5)
+            set(dme1_bright_knob, (get(dme1_bright_knob) or 0) - 5)
         else
             set(dme1_bright_knob, 360)
         end

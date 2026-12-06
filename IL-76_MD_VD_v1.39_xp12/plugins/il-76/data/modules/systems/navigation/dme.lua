@@ -29,7 +29,7 @@ components = {
         fractional = 1;
 
         value = function()
-            return get(distance) * 1.852;
+            return (get(distance) or 0) * 1.852;
         end;
 
         valueEnabler = function()

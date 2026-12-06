@@ -22,7 +22,7 @@ components = {
         position = { 30, 30, size[1]-60, size[2]-60 },
         image = get(needleImage),
         angle = function() 
-            local v = get(vvi_fpm) * 0.00508
+            local v = (get(vvi_fpm) or 0) * 0.00508
             if 30 < v then
                 v = 30
             elseif -30 > v then

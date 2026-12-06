@@ -99,7 +99,7 @@ local notLoaded = true
 function update()
 	act = get(active)
     power = get(DC_27_volt) == 1 
-	local passed = get(frame_time)
+	local passed = (get(frame_time) or 0)
 
     start_counter = start_counter + passed	
     
@@ -110,8 +110,8 @@ function update()
     end
 	
     -- set limits for frequency that gauge can set (0100 - 1299)
-    local left_fr = get(left_freq)
-    local right_fr = get(right_freq)
+    local left_fr = (get(left_freq) or 0)
+    local right_fr = (get(right_freq) or 0)
     if left_fr > 1299 then 
     	set(left_freq, 1299) 
     	left_fr = 1299
@@ -168,8 +168,8 @@ function update()
 	-- bearing calculations --
 	--------------------------
 	
-	local source_angle = get(adf)
-	local mode = get(ark_mode)
+	local source_angle = (get(adf) or 0)
+	local mode = (get(ark_mode) or 0)
 	local signal = 0
 	if power and mode > 0 and (get(fail) or 0) < 6 then
 		set(backlit, 1)
@@ -187,7 +187,7 @@ function update()
 		if mode == 1 and signal > 0.5 then
 			cr_angle = source_angle + (math.random() - 0.49999) * 2		
 		elseif mode == 3 then
-			cr_angle = cr_angle + get(ant_sw) * passed * 20
+			cr_angle = cr_angle + (get(ant_sw) or 0) * passed * 20
 			signal = signal * math.abs(math.cos(math.rad(source_angle - cr_angle)))
 		elseif mode == 1 then
 			cr_angle = random_course --math.random(0, 360) - 180

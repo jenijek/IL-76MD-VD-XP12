@@ -107,13 +107,13 @@ local not_loaded = true
 
 
 -- local variables
-local now = get(sim_time)
+local now = (get(sim_time) or 0)
 local angle = -8
 
 function update()
       -- time variables
 	now = get(sim_time)
-	local passed = get(frame_time)
+	local passed = (get(frame_time) or 0)
 if passed > 0 and passed < 0.1 then
 
         -- initial switchers values
@@ -130,8 +130,8 @@ if passed > 0 and passed < 0.1 then
 	local power = get(DC_27_volt) 
 	
 	-- landing light logic
-	local lan_sw = get(lan_light_sw)
-	local lan_sw2 = get(lan_light_sw2)
+	local lan_sw = (get(lan_light_sw) or 0)
+	local lan_sw2 = (get(lan_light_sw2) or 0)
 	local lan_brt = 0 
 	local lan_brt2 = 0
 
@@ -161,8 +161,8 @@ if passed > 0 and passed < 0.1 then
 	if power > 0.1 then set(sim_lan_light_open1, get(lan_light_open_sw1)) end	
 	
 		-- set angle for light
-	angle = -7 - 90 * (-get(sim_lan_light_slider) + 1) + (lan_sw + lan_sw2) * 1.5 * 0.5   --фюз
-	angle2 = -7 - 90 * (-get(sim_lan_light_slider1) + 1) + (lan_sw + lan_sw2) * 1.5 * 0.5  --крыло
+	angle = -7 - 90 * (-(get(sim_lan_light_slider) or 0) + 1) + (lan_sw + lan_sw2) * 1.5 * 0.5   --фюз
+	angle2 = -7 - 90 * (-(get(sim_lan_light_slider1) or 0) + 1) + (lan_sw + lan_sw2) * 1.5 * 0.5  --крыло
 	
 	if angle < -30 then 
 		lan_brt2 = 0 --ф

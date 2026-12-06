@@ -44,7 +44,7 @@ createCommand("custcommand/il76/commands/toggle_stab_up", "Stab up")
 toggle_stab_up = findCommand("custcommand/il76/commands/toggle_stab_up")
 function ktoggle_stab_up(phase)
   if 1 == phase then
-    set(incidence_ratio, get(incidence_ratio) - 0.00375)
+    set(incidence_ratio, (get(incidence_ratio) or 0) - 0.00375)
     set(stab_set, -1)
   end
   return 0
@@ -55,7 +55,7 @@ createCommand("custcommand/il76/commands/toggle_stab_down", "Stab down")
 toggle_stab_down = findCommand("custcommand/il76/commands/toggle_stab_down")
 function ktoggle_stab_down(phase)
   if 1 == phase then
-    set(incidence_ratio, get(incidence_ratio) + 0.00375)
+    set(incidence_ratio, (get(incidence_ratio) or 0) + 0.00375)
     set(stab_set, 1)
   end
   return 0

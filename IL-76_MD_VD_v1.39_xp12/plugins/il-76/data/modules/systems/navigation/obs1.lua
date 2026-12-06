@@ -16,7 +16,7 @@ defineProperty("digitsImage", loadImage("white_digit_strip.png", 3, 0, 10, 196))
 defineProperty("glass_img", loadImage("gmk_panel.png", 0, 480, 68, 32)) 
 local rotary_sound = loadSample('sounds/rot_click.wav')
 
-local obs_num = get(obs)
+local obs_num = (get(obs) or 0)
 
 
 local power = false

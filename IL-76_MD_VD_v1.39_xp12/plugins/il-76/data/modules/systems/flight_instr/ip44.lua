@@ -27,7 +27,7 @@ components = {
         position_x = 40,
         ---- nul=275 43g=130
         position_y = function()
-            return get(wing1l_fla1def) *-3.372 +275
+            return (get(wing1l_fla1def) or 0) *-3.372 +275
           end,  
         width = 20,
         height = 15,
@@ -37,7 +37,7 @@ components = {
         image = get(right_s),         
         position_x = 150,
         position_y =function()
-           return get(wing1r_fla1def) *-3.372 +275
+           return (get(wing1r_fla1def) or 0) *-3.372 +275
          end,  
         width = 20,
         height = 15,
@@ -48,7 +48,7 @@ components = {
         image = get(left_s),         
         position_x = 185,
         position_y =function()
-           return get(slatrat) *-145 +275
+           return (get(slatrat) or 0) *-145 +275
          end,  
         width = 20,
         height = 15,
@@ -59,7 +59,7 @@ components = {
         image = get(right_s),         
         position_x = 290,
         position_y =function()
-           return get(slatrat) *-145 +275
+           return (get(slatrat) or 0) *-145 +275
          end,  
         width = 20,
         height = 15,

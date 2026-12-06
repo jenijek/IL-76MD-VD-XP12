@@ -76,15 +76,15 @@ defineProperty("bus_27v_l", globalPropertyfae("sim/cockpit2/electrical/bus_volts
 defineProperty("bus_27v_r", globalPropertyfae("sim/cockpit2/electrical/bus_volts", 2))
 
 local power_on_27v = false
-local passed = get(frame_time)
+local passed = (get(frame_time) or 0)
 
 -- ===== Состояние стабилизатора (визуал + кнопка АПС) =====
 local stab_SPEED = 0.008 / 14
-local stab_pos = get(stab_position)
+local stab_pos = (get(stab_position) or 0)
 local stab_direction = 0
 
 -- ===== Состояние триммера РВ =====
-local elevator_trim_pos = get(elevator_trim_sim)
+local elevator_trim_pos = (get(elevator_trim_sim) or 0)
 local elevator_trim_SPEED = 0.008 / 14
 
 -- ===== Ускоренное дотриммирование после изменения закрылков (только когда триммирует АП) =====

@@ -39,7 +39,7 @@ components = {
         position = { 50, 50, size[1]-100, size[2]-100 },
         image = get(longNeedleImage),
         angle = function() 
-            return get(altitude) * 0.3048 * 0.001 * 360.0; 
+            return (get(altitude) or 0) * 0.3048 * 0.001 * 360.0; 
         end
     },
 
@@ -48,7 +48,7 @@ components = {
         position = { 70, 70, size[1]-140, size[2]-140 },
         image = get(shortNeedleImage),
         angle = function() 
-            return get(altitude) * 0.3048 * 0.0001 * 360.0; 
+            return (get(altitude) or 0) * 0.3048 * 0.0001 * 360.0; 
         end
     },
     
@@ -57,7 +57,7 @@ components = {
         position = { 30, 30, size[1]-60, size[2]-60 },
         image = get(topNeedleImage),
         angle = function() 
-            return get(altitude) * 0.3048 * 0.00001 * 360.0; 
+            return (get(altitude) or 0) * 0.3048 * 0.00001 * 360.0; 
         end
     },
     
@@ -81,7 +81,7 @@ components = {
         digits = 3;
         
         value = function() 
-            return get(pressure) * 25.3970886; 
+            return (get(pressure) or 0) * 25.3970886; 
         end;
     };
 }

@@ -34,9 +34,9 @@ function update()
 	
 
 	power = get(DC_27_volt) == 1
-	mode = 1 - get(dme_mode_sw)
+	mode = 1 - (get(dme_mode_sw) or 0)
 	
-	local dist = get(distance)
+	local dist = (get(distance) or 0)
 	dist_km = dist * (0.852 * mode + 1)
 	if dist_km > 999.9 then dist_km = 999.9 end
 

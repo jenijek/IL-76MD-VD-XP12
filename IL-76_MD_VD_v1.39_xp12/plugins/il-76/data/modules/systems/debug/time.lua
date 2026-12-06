@@ -8,7 +8,7 @@ local time_last = get(sim_run_time)  -- time for previous frame
 
 function update()
 	-- time calculations
-	local time_now = get(sim_run_time)
+	local time_now = (get(sim_run_time) or 0)
 	local passed = math.abs(time_now - time_last)
 	if passed > 0.1 then passed = 0.1 end
 	

@@ -47,7 +47,7 @@ end
 function rap27Switch()
     if ((get(rap_27v_switch) or 0) > 0.5 and get(rap_27v_aviable) == 1) then
         if rap_27v_status == 0 then
-            set(pl_bus_27v_r_current, get(pl_bus_27v_r_current) - rap_27v_n_curr)
+            set(pl_bus_27v_r_current, (get(pl_bus_27v_r_current) or 0) - rap_27v_n_curr)
             set(rap_27v_lit, 1)
             set(rap_27v_st_b, 1)
             rap_27v_status = 1            
@@ -55,7 +55,7 @@ function rap27Switch()
     else
         if rap_27v_status == 1 then
             set(rap_27v_lit, 0)
-            set(pl_bus_27v_r_current, get(pl_bus_27v_r_current) + rap_27v_n_curr)
+            set(pl_bus_27v_r_current, (get(pl_bus_27v_r_current) or 0) + rap_27v_n_curr)
             set(rap_27v_st_b, 0)
             rap_27v_status = 0
         end
