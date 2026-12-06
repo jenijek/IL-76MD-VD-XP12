@@ -1,4 +1,5 @@
 -- Main start script
+print("================ IL-76 main.lua ЗАГРУЖЕН: МЕТКА FIX15 ================")
 size = {2048, 2048}
 panel2d = false
 panelWidth3d = 2048 
