@@ -442,15 +442,15 @@ components = {
 
 	-- ===== Custom Avionics (перенесено из SASL2-плагина sasl) =====
 	obs1 {position={63,2220,170,70} },
-	com_1 {position={50,2100,300,200} },
-	com_2 {position={50,2000,300,200} },
+	com_1 {position={50,2100,245,110} },   -- w/h = объявл.size 245x110 (все суб-координаты абсолютные под 245x110)
+	com_2 {position={50,2000,245,110} },   -- w/h = объявл.size 245x110
 	vbe_altimeter {position={63,1690,424,424} },
 	ip44 {position={850,1630,352,385} },
-	ip43 {position={480,1690,360,525} },
+	ip43 {position={480,1690,360,625} },   -- h = объявл.size 625 (абс.координаты указателей РВ/стаб/спойлеров ждут 625)
 	sph51 {position={850,2100,422,424} },
 	var75k {position={53,240,256,256} },
 	vvi {position={1125,490,240,240} },
-	vd_10 {position={400,100,240,240} },
+	vd_10 {position={400,100,256,256} },   -- w/h = объявл.size 256 (SASL3: size[]=w/h позиции, абс.координаты digitstape ждут 256)
 	achs_1 {position={615,2220,512,512} },
 	dme {position={520,1500,86,86} },
 	il76stuff {},
