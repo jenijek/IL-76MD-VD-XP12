@@ -28,9 +28,9 @@ defineProperty("showSign", false)
 
 
 function draw(self)
-    local sign = get(showSign)
-    local leading = get(showLeadingZeros)
-    local digitsNum = get(digits)
+    local sign = (get(showSign) or 0)
+    local leading = (get(showLeadingZeros) or 0)
+    local digitsNum = (get(digits) or 0)
     local frac = (get(fractional) or 0)
     local symbolsNum = digitsNum
     if 0 < frac then
@@ -45,7 +45,7 @@ function draw(self)
     local pos = 100 - digitWidth
     local digitHeight = 0.0714285714286
     local img = (get(image) or 0)
-    local overlayImg = get(overlayImage)
+    local overlayImg = (get(overlayImage) or 0)
 
     if 0 < frac then
         local y = (12 + 1) * digitHeight

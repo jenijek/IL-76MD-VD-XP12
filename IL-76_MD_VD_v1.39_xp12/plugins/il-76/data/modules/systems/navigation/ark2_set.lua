@@ -104,7 +104,7 @@ function update()
     start_counter = start_counter + passed	
     
     -- initial switchers position
-    if start_counter > 0.3 and start_counter < 0.5 and notLoaded and get(N1) < 10 and get(N2) < 10  then
+    if start_counter > 0.3 and start_counter < 0.5 and notLoaded and (get(N1) or 0) < 10 and (get(N2) or 0) < 10  then
     	set(ark_mode, 0)
     	notLoaded = false
     end

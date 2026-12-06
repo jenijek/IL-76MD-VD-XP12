@@ -282,7 +282,7 @@ local V_stab = (get(ias) or 0) * 1.852
 local V_smth = V_stab
 local V_last = V_stab
 local I_V = 0
-local PU_pitch = get(sim_pitch_now)
+local PU_pitch = (get(sim_pitch_now) or 0)
 
 local Kp_stab_mach = 15.0      -- градусы тангажа на 1 Mach
 local Ki_stab_mach = 2.0
@@ -850,7 +850,7 @@ end
 --   - Помогает в координированных разворотах
 --
 -- ЛОГИКА (из absu_controls.lua строки 1733-1744):
---   local yaw_W = get(yaw_rate)
+--   local yaw_W = (get(yaw_rate) or 0)
 --   absu_yaw_damp = сглаженная производная yaw_W (фильтр τ=2.5)
 --   yaw_act = -2.5/25 * absu_yaw_damp - 4.5/25 * yaw_W * (спец режим)
 --   Лимит: ±0.4 (40% хода РН)
@@ -1642,7 +1642,7 @@ function aps_logic()
 
 			if aps_timer >= 5 then
 				local cmd
-				if get(elevator_L) > 0 then
+				if (get(elevator_L) or 0) > 0 then
 					cmd = 1   -- РВ задней кромкой вниз → нос идёт вверх → стабилизатор в ПИК (+2°) для разгрузки
 				else
 					cmd = -1  -- РВ задней кромкой вверх → нос идёт вниз → стабилизатор в КАБР (-9°) для разгрузки

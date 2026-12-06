@@ -72,7 +72,7 @@ local spoil_actual_R = 0
 local elevator_actual = 0
 local rudder_actual = 0
 local sync_counter = 0
-local IAS = get(airspeed)
+local IAS = (get(airspeed) or 0)
 local trimm_infuence = 0;
 
 local passed = (get(frame_time) or 0)

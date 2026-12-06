@@ -734,7 +734,7 @@ function update()
 end
 
 function pitch_hold_status()    
-    if get(ALT_hold_sim) > 0 or get(VS_hold_sim) > 0 or get(GS_hold_sim) > 0 then
+    if (get(ALT_hold_sim) or 0) > 0 or (get(VS_hold_sim) or 0) > 0 or (get(GS_hold_sim) or 0) > 0 then
         set(ap_pitch_power, 1)
     else
         set(ap_pitch_power, 0)

@@ -118,7 +118,7 @@ if passed > 0 and passed < 0.1 then
 
         -- initial switchers values
 	time_counter = time_counter + passed
-	if get(N1) < 40 and get(N2) < 40 and get(N3) < 40 and time_counter > 0.3 and time_counter < 0.4 and not_loaded then
+	if (get(N1) or 0) < 40 and (get(N2) or 0) < 40 and (get(N3) or 0) < 40 and time_counter > 0.3 and time_counter < 0.4 and not_loaded then
 		set(sim_taxi_light_sw, 0)
 		set(sim_lan_light_sw, 0)
 		set(sim_lan_light_ratio, 0)	
@@ -127,7 +127,7 @@ if passed > 0 and passed < 0.1 then
 	end
 
 	-- power calculations
-	local power = get(DC_27_volt) 
+	local power = (get(DC_27_volt) or 0) 
 	
 	-- landing light logic
 	local lan_sw = (get(lan_light_sw) or 0)
