@@ -149,9 +149,9 @@ function update()
         power_on_27v = true
     end
     
-    passed = get(frame_time)
+    passed = get(frame_time) or 0
     
-	IAS = get(airspeed)	
+	IAS = get(airspeed) or 0	
 	trimm_infuence = math.min(1, math.abs(IAS) / 100)
 	
 	-- stab_control() и elevator_trim_control() перенесены в
@@ -163,8 +163,8 @@ function update()
 	-- АВТОВЫПУСК СПОЙЛЕРОВ при ПОСАДКЕ (по РЛЭ, без ARM).
 	-- Спойлеры выходят ТОЛЬКО если самолёт был в воздухе и коснулся земли
 	-- на скорости (посадка), а НЕ на стоянке/рулении/разбеге.
-	local on_gnd = get(gear_on_ground) > 0 or (get(gear_on_ground2) or 0) > 0
-	local spd_kmh = get(airspeed) * 1.852  -- узлы -> км/ч
+	local on_gnd = (get(gear_on_ground) or 0) > 0 or (get(gear_on_ground2) or 0) > 0
+	local spd_kmh = (get(airspeed) or 0) * 1.852  -- узлы -> км/ч
 	if not on_gnd then
 		-- в воздухе: запоминаем что летели, сбрасываем флаг выпуска
 		if spd_kmh > 150 then was_airborne = true end
@@ -199,7 +199,7 @@ end
 -- ailerons control
 function ailerons_control()
 	local ail_coef = math.abs(get(roll_ratio)) ^ (1 + math.max(0, IAS - 150) / 50) -- wind dependency
-	local roll_wheel = get(roll_ratio) * ail_coef -- yoke roll by pilots hands
+	local roll_wheel = (get(roll_ratio) or 0) * ail_coef -- yoke roll by pilots hands
 	-- При выключенном АП команда ap_roll_comm НЕ учитывается (см. pitch)
 	local ap_roll_contribution = 0
 	if get(ap_on_fc) == 1 then
@@ -259,7 +259,7 @@ end
 function elevator_control()    	
 		
 	local elev_coef = (math.abs(get(pitch_ratio)) ^ (1 + math.max(0, IAS - 150) / 150))
-	local pitch_wheel = get(pitch_ratio) * elev_coef -- pitch commanded by pilot
+	local pitch_wheel = (get(pitch_ratio) or 0) * elev_coef -- pitch commanded by pilot
 	-- При выключенном АП команда ap_pitch_comm НЕ учитывается вообще -
 	-- штурвал не должен двигаться сам по себе от остаточной/затухающей
 	-- команды АП, только пилот управляет (через pitch_wheel).
@@ -299,7 +299,7 @@ end
     -- rudder control
 function rudder_control()
 	local yaw_coef = (math.abs(get(head_ratio)) ^ (1 + math.max(0, IAS - 150) / 100))
-	local yaw_wheel = get(head_ratio) * yaw_coef -- yaw by pilots
+	local yaw_wheel = (get(head_ratio) or 0) * yaw_coef -- yaw by pilots
 	-- При выключенном АП команда ap_yaw_comm НЕ учитывается (см. pitch/roll)
 	local ap_yaw_contribution = 0
 	if get(ap_on_fc) == 1 then
