@@ -1,8 +1,8 @@
 -- Main start script
-size = {2048, 2048}
+size = {2048, 2752}  -- высота 2752: приборы занимают y до 2732, при 2048 нижние уезжали на другие
 panel2d = false
 panelWidth3d = 2048 
-panelHeight3d = 2048
+panelHeight3d = 2752
 sasl.options.setAircraftPanelRendering(true)
 sasl.options.setInteractivity(true)
 sasl.options.set3DRendering(true)
