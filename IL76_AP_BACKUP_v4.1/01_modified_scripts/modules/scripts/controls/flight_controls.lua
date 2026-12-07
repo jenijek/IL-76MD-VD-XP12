@@ -72,10 +72,10 @@ local spoil_actual_R = 0
 local elevator_actual = 0
 local rudder_actual = 0
 local sync_counter = 0
-local IAS = get(airspeed)
+local IAS = get(airspeed) or 0
 local trimm_infuence = 0;
 
-local passed = get(frame_time)
+local passed = get(frame_time) or 0
 
 -- ПЕРЕНЕСЕНО в scripts/controls/stabilizer_logic.lua (04.07.2026):
 -- stab_SPEED, stab_pos, stab_direction, stab_diag_timer,
@@ -88,7 +88,7 @@ local passed = get(frame_time)
 toggle_yoke_command = findCommand("sim/operation/toggle_yoke")
 function toggle_yoke_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
 	if 0 == phase then
-		set(hide_yokes, math.abs(get(hide_yokes) - 1))
+		set(hide_yokes, math.abs((get(hide_yokes) or 0) - 1))
 	end
 return 0
 end
@@ -97,7 +97,7 @@ registerCommandHandler(toggle_yoke_command, 0, toggle_yoke_handler)
 rud_stop_command = findCommand("sim/flight_controls/tail_wheel_lock_toggle")
 function rud_stop_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
 	if 0 == phase then
-		set(rud_stopor, math.abs(get(rud_stopor) - 1))
+		set(rud_stopor, math.abs((get(rud_stopor) or 0) - 1))
 	end
 return 0
 end
@@ -145,13 +145,13 @@ function update()
 	-- initialise
 	set(overr, 0)
     
-    if (get(bus_27v_r) > 22 or get(bus_27v_l) > 22) then 
+    if (get(bus_27v_r) > 22 or (get(bus_27v_l) or 0) > 22) then 
         power_on_27v = true
     end
     
-    passed = get(frame_time)
+    passed = get(frame_time) or 0
     
-	IAS = get(airspeed)	
+	IAS = get(airspeed) or 0	
 	trimm_infuence = math.min(1, math.abs(IAS) / 100)
 	
 	-- stab_control() и elevator_trim_control() перенесены в
@@ -181,8 +181,8 @@ function update()
 		if spd_kmh < 50 then was_airborne = false end
 	end
 
-	set(spoil_1, get(speedbrake_ratio) * 40)
-	set(spoil_2, get(speedbrake_ratio) * 40)	
+	set(spoil_1, (get(speedbrake_ratio) or 0) * 40)
+	set(spoil_2, (get(speedbrake_ratio) or 0) * 40)	
 end
 
 function onAvionicsDone()
@@ -199,13 +199,13 @@ end
 -- ailerons control
 function ailerons_control()
 	local ail_coef = math.abs(get(roll_ratio)) ^ (1 + math.max(0, IAS - 150) / 50) -- wind dependency
-	local roll_wheel = get(roll_ratio) * ail_coef -- yoke roll by pilots hands
+	local roll_wheel = (get(roll_ratio) or 0) * ail_coef -- yoke roll by pilots hands
 	-- При выключенном АП команда ap_roll_comm НЕ учитывается (см. pitch)
 	local ap_roll_contribution = 0
 	if get(ap_on_fc) == 1 then
 		ap_roll_contribution = get(ap_roll_comm)
 	end
-	local roll_comm = roll_wheel + get(aileron_trim) * 0.5 * trimm_infuence + ap_roll_contribution -- add wheel ratio and trimmers. add AP here
+	local roll_comm = roll_wheel + (get(aileron_trim) or 0) * 0.5 * trimm_infuence + ap_roll_contribution -- add wheel ratio and trimmers. add AP here
 	
 	if roll_comm > 1 then roll_comm = 1
 	elseif roll_comm < -1 then roll_comm = -1 end
@@ -248,7 +248,7 @@ function ailerons_control()
 	--set(spoil2_set_L, spoil_actual_L)
 	--set(spoil2_set_R, spoil_actual_R)
 
-	if get(aileron_trim) > 0.05 or get(aileron_trim) < -0.05 then
+	if (get(aileron_trim) or 0) > 0.05 or (get(aileron_trim) or 0) < -0.05 then
 		set(aileron_trim_lit, 0)
 	else
 		set(aileron_trim_lit, 1)
@@ -259,7 +259,7 @@ end
 function elevator_control()    	
 		
 	local elev_coef = (math.abs(get(pitch_ratio)) ^ (1 + math.max(0, IAS - 150) / 150))
-	local pitch_wheel = get(pitch_ratio) * elev_coef -- pitch commanded by pilot
+	local pitch_wheel = (get(pitch_ratio) or 0) * elev_coef -- pitch commanded by pilot
 	-- При выключенном АП команда ap_pitch_comm НЕ учитывается вообще -
 	-- штурвал не должен двигаться сам по себе от остаточной/затухающей
 	-- команды АП, только пилот управляет (через pitch_wheel).
@@ -299,13 +299,13 @@ end
     -- rudder control
 function rudder_control()
 	local yaw_coef = (math.abs(get(head_ratio)) ^ (1 + math.max(0, IAS - 150) / 100))
-	local yaw_wheel = get(head_ratio) * yaw_coef -- yaw by pilots
+	local yaw_wheel = (get(head_ratio) or 0) * yaw_coef -- yaw by pilots
 	-- При выключенном АП команда ap_yaw_comm НЕ учитывается (см. pitch/roll)
 	local ap_yaw_contribution = 0
 	if get(ap_on_fc) == 1 then
 		ap_yaw_contribution = get(ap_yaw_comm)
 	end
-	local yaw_comm = yaw_wheel + get(rudder_trim) * 0.5 * trimm_infuence + ap_yaw_contribution -- commaded yaw + trimmers + AP
+	local yaw_comm = yaw_wheel + (get(rudder_trim) or 0) * 0.5 * trimm_infuence + ap_yaw_contribution -- commaded yaw + trimmers + AP
 	
 	if yaw_comm > 1 then yaw_comm = 1
 	elseif yaw_comm < -1 then yaw_comm = -1 end
@@ -319,7 +319,7 @@ function rudder_control()
 	
 	set(rudder, rudder_actual)
 
-	if get(rudder_trim) > 0.05 or get(rudder_trim) < -0.05 then
+	if (get(rudder_trim) or 0) > 0.05 or (get(rudder_trim) or 0) < -0.05 then
 		set(rudder_trim_lit, 0)
 	else
 		set(rudder_trim_lit, 1)
