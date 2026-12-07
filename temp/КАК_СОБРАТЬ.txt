@@ -1,0 +1,10 @@
+Полный самолёт Ил-76МД ВД (SASL3, актуальная версия) — части по 95 МБ.
+
+1. Скачайте ВСЕ части: IL-76_PS90_SASL3_full.zip.001 ... .006
+2. Склейте в один архив:
+   Windows (cmd):  copy /b IL-76_PS90_SASL3_full.zip.001 + IL-76_PS90_SASL3_full.zip.002 + IL-76_PS90_SASL3_full.zip.003 + IL-76_PS90_SASL3_full.zip.004 + IL-76_PS90_SASL3_full.zip.005 + IL-76_PS90_SASL3_full.zip.006 IL-76_full.zip
+   Linux/Mac:      cat IL-76_PS90_SASL3_full.zip.0* > IL-76_full.zip
+3. Распакуйте IL-76_full.zip — внутри папка IL-76_MD_VD_v1.39_xp12.
+4. Положите её в X-Plane 12/Aircraft/.
+
+Это полная актуальная версия со всеми фиксами и расстановкой FIX21.
