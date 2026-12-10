@@ -160,6 +160,10 @@ defineProperty("elevator_L", globalPropertyf("sim/flightmodel/controls/hstab1_el
 -- первым) — двойное Cdref давало WARN "already exists". Возвращено
 -- на dr_f (только поиск существующего).
 dr_f("stab_valve", "il76/hydrosystem/stab_valve") -- включение перекладки стабилизатора
+dr_f("stab_position", "il76/controls/stab_pos")
+dr_i("manual_stab_direction", "cust/il76/controls/stab_set")
+dr_f("stab_limit_up", "sim/aircraft/controls/acf_hstb_trim_up")
+dr_f("stab_limit_down", "sim/aircraft/controls/acf_hstb_trim_dn")
 -- elevator_trim_valve УДАЛЁН отсюда (05.07.2026) — больше не используется
 -- в этом файле после переноса auto_trim() в stabilizer_logic.lua,
 -- а старая dr_f-декларация вызывала ту же ошибку "not found"
@@ -1586,12 +1590,19 @@ function aps_logic()
 	-- Проверка вмешательства пилота: если stab_valve отличается от того,
 	-- что мы установили в прошлом кадре — кто-то нажал ручную кнопку.
 	-- Отключаем АПС для безопасности (как АТ отключается от движения РУД).
-	if aps_was_active and get(stab_valve) ~= aps_last_cmd then
+	local manual_stab = (get(manual_stab_direction) or 0) ~= 0
+	if aps_was_active and (manual_stab or get(stab_valve) ~= aps_last_cmd) then
+		if manual_stab then set(stab_valve, 0) end
 		set(aps_mode, 0)
 		set(aps_on_lit, 0)
 		set(aps_on_dubl_lit, 0)
 		set(aps_off_lit, 1)
 		aps_was_active = false
+		aps_timer = 0
+		return
+	end
+
+	if manual_stab then
 		aps_timer = 0
 		return
 	end
@@ -1652,9 +1663,9 @@ function aps_logic()
 				-- Не двигаем стабилизатор за пределы безопасного диапазона.
 				-- Это предотвращает залипание в крайнем положении при долгой команде АП.
 				local current_stab = get(stab_position)
-				if cmd > 0 and current_stab >= 1.5 then
+				if cmd > 0 and current_stab >= (get(stab_limit_down) or 2) - 0.5 then
 					cmd = 0  -- уже в зоне ПИК, не двигаем дальше
-				elseif cmd < 0 and current_stab <= -8.5 then
+				elseif cmd < 0 and current_stab <= -(get(stab_limit_up) or 8) + 0.5 then
 					cmd = 0  -- уже в зоне КАБР, не двигаем дальше
 				end
 

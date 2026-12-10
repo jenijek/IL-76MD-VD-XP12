@@ -34,33 +34,9 @@ defineProperty("right_s", loadImage("strelka.png", 23, 0, 22, 14))
 -- ===== Ночная подсветка =====
 defineProperty("instr_brightness", globalPropertyf("sim/cockpit/electrical/instrument_brightness"))
 
--- ===== Ручное управление перекладкой стабилизатора =====
+-- Legacy datarefs for external bindings. Commands are handled by stabilizer_logic.
 Cdref("stab_up",   "cust/il76/controls/stab_up")
 Cdref("stab_down", "cust/il76/controls/stab_down")
-dr_f("incidence_ratio", "sim/cockpit2/controls/incidence_ratio") -- запрошенный угол установки, 0..1
-Cdr_i("stab_set", "cust/il76/controls/stab_set")
-
-createCommand("custcommand/il76/commands/toggle_stab_up", "Stab up")
-toggle_stab_up = findCommand("custcommand/il76/commands/toggle_stab_up")
-function ktoggle_stab_up(phase)
-  if 1 == phase then
-    set(incidence_ratio, (get(incidence_ratio) or 0) - 0.00375)
-    set(stab_set, -1)
-  end
-  return 0
-end
-registerCommandHandler(toggle_stab_up, 1, ktoggle_stab_up)
-
-createCommand("custcommand/il76/commands/toggle_stab_down", "Stab down")
-toggle_stab_down = findCommand("custcommand/il76/commands/toggle_stab_down")
-function ktoggle_stab_down(phase)
-  if 1 == phase then
-    set(incidence_ratio, (get(incidence_ratio) or 0) + 0.00375)
-    set(stab_set, 1)
-  end
-  return 0
-end
-registerCommandHandler(toggle_stab_down, 1, ktoggle_stab_down)
 
 -- ===== Функции калибровки указателей =====
 
@@ -92,14 +68,6 @@ end
 local function spoiler_needle_y(dref)
     local a = get(dref) or 0.0
     return a * 1.75 + 100
-end
-
-function update()
-    -- Ограничение запрошенного угла установки стабилизатора
-    if get(incidence_ratio) then
-        if (get(incidence_ratio) or 0) < 0 then set(incidence_ratio, 0) end
-        if (get(incidence_ratio) or 0) > 1 then set(incidence_ratio, 1) end
-    end
 end
 
 -- ============================================================================
