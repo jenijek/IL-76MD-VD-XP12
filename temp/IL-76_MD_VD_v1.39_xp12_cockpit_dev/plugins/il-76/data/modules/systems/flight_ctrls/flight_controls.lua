@@ -33,10 +33,8 @@ defineProperty("rudder", globalPropertyf("sim/flightmodel/controls/vstab1_rud1de
 -- ПЕРЕНЕСЕНО в scripts/controls/stabilizer_logic.lua (04.07.2026):
 -- stab_L, stab_R, stab_position, stab_valve, xp_stab_actual, xp_elevator_trim
 
--- spoilers
-defineProperty("spoil_1", globalPropertyfae("sim/flightmodel2/wing/speedbrake1_deg", 3))
-defineProperty("spoil_2", globalPropertyfae("sim/flightmodel2/wing/speedbrake1_deg", 4))
-dr_f("speedbrake_ratio","sim/flightmodel2/controls/speedbrake_ratio")
+-- Command the cockpit handle. X-Plane moves the surfaces using the ACF settings.
+dr_f("speedbrake_handle_ratio", "sim/cockpit2/controls/speedbrake_ratio")
 -- АВТОВЫПУСК СПОЙЛЕРОВ при касании (по РЛЭ Ил-76: гасители подъёмной силы
 -- и тормозные щитки выпускаются автоматически после приземления).
 -- Обжатие стоек шасси (вес на колёсах) - индикатор касания:
@@ -109,36 +107,35 @@ local was_airborne = false        -- самолёт был в воздухе (р
 
 -- ═══ КОМАНДЫ СПОЙЛЕРОВ (назначаются на клавиши в настройках X-Plane) ═══
 -- il76/controls/spoilers_extend  - выпустить, spoilers_retract - убрать,
--- spoilers_toggle - переключить. speedbrake_ratio объявлен выше (стр.39).
+-- spoilers_toggle - переключить.
 spoilers_extend_cmd = sasl.createCommand("il76/controls/spoilers_extend", "Spoilers extend (deploy)")
 spoilers_retract_cmd = sasl.createCommand("il76/controls/spoilers_retract", "Spoilers retract (stow)")
 spoilers_toggle_cmd = sasl.createCommand("il76/controls/spoilers_toggle", "Spoilers toggle")
 
 function spoilers_extend_handler(phase)
-	if phase == 0 then set(speedbrake_ratio, 1.0) end
+	if phase == 0 then set(speedbrake_handle_ratio, 1.0) end
 	return 0
 end
 function spoilers_retract_handler(phase)
 	if phase == 0 then
-		set(speedbrake_ratio, 0.0)
+		set(speedbrake_handle_ratio, 0.0)
 		spoilers_auto_done = true  -- пилот убрал вручную - не выпускать авто снова
 	end
 	return 0
 end
 function spoilers_toggle_handler(phase)
 	if phase == 0 then
-		if (get(speedbrake_ratio) or 0) > 0.5 then
-			set(speedbrake_ratio, 0.0)
-			spoilers_auto_done = true
-		else
-			set(speedbrake_ratio, 1.0)
+		if (get(speedbrake_handle_ratio) or 0) > 0.5 then
+			return spoilers_retract_handler(phase)
 		end
+		return spoilers_extend_handler(phase)
 	end
 	return 0
 end
 registerCommandHandler(spoilers_extend_cmd, 0, spoilers_extend_handler)
 registerCommandHandler(spoilers_retract_cmd, 0, spoilers_retract_handler)
 registerCommandHandler(spoilers_toggle_cmd, 0, spoilers_toggle_handler)
+logInfo("[IL76] Spoilers: native cockpit handle control loaded")
 
 
 function update()
@@ -172,17 +169,14 @@ function update()
 	else
 		-- на земле: выпускаем спойлеры ТОЛЬКО если был полёт (посадка)
 		if was_airborne and spd_kmh > 100 and not spoilers_auto_done then
-			if (get(speedbrake_ratio) or 0) < 0.99 then
-				set(speedbrake_ratio, 1.0)  -- полный выпуск при касании
+			if (get(speedbrake_handle_ratio) or 0) < 0.99 then
+				set(speedbrake_handle_ratio, 1.0)  -- полный выпуск при касании
 			end
 			spoilers_auto_done = true
 		end
 		-- сброс флага полёта когда остановились (руление после посадки)
 		if spd_kmh < 50 then was_airborne = false end
 	end
-
-	set(spoil_1, (get(speedbrake_ratio) or 0) * 40)
-	set(spoil_2, (get(speedbrake_ratio) or 0) * 40)	
 end
 
 function onAvionicsDone()
