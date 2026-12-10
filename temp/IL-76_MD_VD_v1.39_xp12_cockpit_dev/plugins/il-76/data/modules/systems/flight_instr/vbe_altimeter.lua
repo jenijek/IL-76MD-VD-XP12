@@ -470,6 +470,7 @@ components = {
 	
 	-- altitude digits 10000
 	digitstape {
+        pixelAtlas = true,
         position = { 135, 168, 60, 50},
         image = bold_digitsImage,
         digits = 2,
@@ -504,6 +505,7 @@ components = {
 
 	-- altitude digits 100
 	digitstape {
+        pixelAtlas = true,
         position = { 175, 168, 100, 40},
         image = bold_digitsImage,
         digits = 4,
@@ -539,6 +541,7 @@ components = {
 	},	
 	-- flight level digits
 	digitstape {
+        pixelAtlas = true,
         position = { 145, 250, 130, 40},
         image = digitsImage,
         digits = 5,
@@ -554,6 +557,7 @@ components = {
 		end,		
     };	
 	digitstape {
+        pixelAtlas = true,
         position = { 223, 250, 26, 40},
         image = digitsImage,
         digits = 1,
@@ -598,6 +602,7 @@ components = {
 
 	-- pressure digits
 	digitstape {
+        pixelAtlas = true,
         position = { 160, 100, 90, 35},
         image = digitsImage,
         digits = 4,

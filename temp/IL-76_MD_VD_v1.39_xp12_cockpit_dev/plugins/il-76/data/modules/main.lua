@@ -510,4 +510,4 @@ function draw()
   drawAll(components)
 end
 
-logInfo("[IL76] 14 instruments: UV atlas and datarefs v2 loaded")
+logInfo("[IL76] Cockpit v3: VBE digits, NAV1 course and spoiler click zone")
