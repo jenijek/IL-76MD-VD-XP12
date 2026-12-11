@@ -444,8 +444,6 @@ local PANEL_POSITIONS_2048 = {
 	vd_10         = { 200, 50, 120, 120 },
 	achs_1        = { 307.5, 1110, 256, 256 },
 	dme           = { 262, 750, 38, 41 },
-	ark1          = { 30, 1130, 250, 182 },
-	ark2          = { 30, 1145, 250, 182 },
 }
 
 components = {
@@ -489,6 +487,7 @@ components = {
 	ip44          { position = PANEL_POSITIONS_2048.ip44 },
 	ip43          { position = PANEL_POSITIONS_2048.ip43 },
 	sph51         { position = PANEL_POSITIONS_2048.sph51 },
+	ark15_panels  {},
 	var75k        { position = PANEL_POSITIONS_2048.var75k },
 	vvi           { position = PANEL_POSITIONS_2048.vvi },
 	vd_10         { position = PANEL_POSITIONS_2048.vd_10 },
@@ -499,10 +498,6 @@ components = {
 	lamp_eng_R {},
 	il76skv {},
 	il76ru28 {},
-	ark1          { position = PANEL_POSITIONS_2048.ark1 },
-	ark1_set {},
-	ark2          { position = PANEL_POSITIONS_2048.ark2 },
-	ark2_set {},
 	il76light {}
 }
 
