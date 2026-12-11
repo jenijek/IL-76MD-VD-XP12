@@ -1,0 +1,18 @@
+ARK-15 geometry, artwork and original animation and manipulator definitions
+Felis Tu-154M, maintained by the TU-154M-CE contributors
+https://github.com/LincolnCFCruz/TU-154M-CE
+Source revision: 3a9699de06725d2bb0f870001d13f87fe6eea6d3
+Editable source: objects/cockpit_1_RUS.obj, tu154_cockpit.obj, and
+objects/cockpit_1_RUS{,_LIT,_NML}.png from that revision.
+License for the donor-derived assets: GNU GPL version 3.
+See ark15_GPL-3.0.txt.
+
+Adapted for the Il-76 PS-90 test aircraft on 2026-12-11.
+Changes: extracted ARK submeshes and manipulator meshes, added mounting faces,
+cropped separate texture maps, adjusted placement and pivots, and remapped
+both sets of datarefs to il76/ark15. Original animation angles are retained.
+
+The original faceplates, legend artwork and screws are extracted from
+objects/cockpit_front_panel_RUS.obj and
+objects/cockpit_front_panel_RUS{,_LIT,_NML}.png at the same source revision.
+The additional fixed fittings come from objects/cockpit_1_RUS.obj.
