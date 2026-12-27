@@ -33,16 +33,8 @@ defineProperty("rudder", globalPropertyf("sim/flightmodel/controls/vstab1_rud1de
 -- ПЕРЕНЕСЕНО в scripts/controls/stabilizer_logic.lua (04.07.2026):
 -- stab_L, stab_R, stab_position, stab_valve, xp_stab_actual, xp_elevator_trim
 
--- spoilers
-defineProperty("spoil_1", globalPropertyfae("sim/flightmodel2/wing/speedbrake1_deg", 3))
-defineProperty("spoil_2", globalPropertyfae("sim/flightmodel2/wing/speedbrake1_deg", 4))
-dr_f("speedbrake_ratio","sim/flightmodel2/controls/speedbrake_ratio")
--- АВТОВЫПУСК СПОЙЛЕРОВ при касании (по РЛЭ Ил-76: гасители подъёмной силы
--- и тормозные щитки выпускаются автоматически после приземления).
--- Обжатие стоек шасси (вес на колёсах) - индикатор касания:
--- on_ground - массив int по стойкам (globalPropertyiae, индекс с 1). Носовая=1
-defineProperty("gear_on_ground", globalPropertyiae("sim/flightmodel2/gear/on_ground", 1, true))
-defineProperty("gear_on_ground2", globalPropertyiae("sim/flightmodel2/gear/on_ground", 2, true))
+-- Command the cockpit handle. X-Plane moves the surfaces using the ACF settings.
+dr_f("speedbrake_handle_ratio", "sim/cockpit2/controls/speedbrake_ratio")
 
 -- AP mechs
 Cdref("ap_roll_comm", "il76/autopilot/ap_roll_comm")
@@ -103,43 +95,136 @@ return 0
 end
 registerCommandHandler(rud_stop_command, 0, rud_stop_handler)
 
--- флаги автоспойлеров (объявлены ДО команд, чтобы команды их видели):
-local spoilers_auto_done = false  -- спойлеры уже выпущены/убраны при этом касании
-local was_airborne = false        -- самолёт был в воздухе (различие взлёт/посадка)
+-- SASL array indices start at 1. MD and VD both alternate left/right main bogies.
+local gearOnGround = {}
+for gear = 1, 5 do
+	gearOnGround[gear] = globalPropertyiae("sim/flightmodel2/gear/on_ground", gear, true)
+end
 
--- ═══ КОМАНДЫ СПОЙЛЕРОВ (назначаются на клавиши в настройках X-Plane) ═══
--- il76/controls/spoilers_extend  - выпустить, spoilers_retract - убрать,
--- spoilers_toggle - переключить. speedbrake_ratio объявлен выше (стр.39).
+local throttleHandles = {}
+local reversers = {}
+for engine = 1, 4 do
+	throttleHandles[engine] = globalPropertyfae("sim/cockpit2/engine/actuators/throttle_jet_rev_ratio", engine, true)
+	reversers[engine] = globalPropertyfae("sim/flightmodel2/engines/thrust_reverser_deploy_ratio", engine, true)
+end
+
+local groundSpeed = globalPropertyf("sim/flightmodel/position/groundspeed", true)
+local handleAnimation = createGlobalPropertyf("il76/controls/spoilers_handle_anim", 0)
+local displayedHandle
+local airborneTime = 0
+local confirmedFlight = false
+local landingHandled = false
+local automaticExtension = false
+local idleThrottle = 0.1
+local goAroundThrottle = 0.25
+local minimumLandingIAS = 54 -- knots
+local minimumLandingGroundSpeed = 23 -- m/s
+local rolloutResetSpeed = 18 -- m/s
+local fullHandleTravelTime = 0.55 -- seconds
+
+local function mainsOnGround()
+	local left = get(gearOnGround[2]) > 0 or get(gearOnGround[4]) > 0
+	local right = get(gearOnGround[3]) > 0 or get(gearOnGround[5]) > 0
+	return left, right
+end
+
+local function updateSpoilers(dt, ias)
+	local leftMain, rightMain = mainsOnGround()
+	local onGround = leftMain or rightMain or get(gearOnGround[1]) > 0
+	local speed = get(groundSpeed)
+	local handle = get(speedbrake_handle_ratio)
+	local forwardThrottle = math.max(get(throttleHandles[1]), get(throttleHandles[2]),
+		get(throttleHandles[3]), get(throttleHandles[4]))
+	local addingPower = forwardThrottle > goAroundThrottle
+
+	if automaticExtension then
+		if handle < 0.99 then
+			automaticExtension = false
+		elseif addingPower then
+			handle = 0
+			set(speedbrake_handle_ratio, handle)
+			automaticExtension = false
+		end
+	end
+
+	if onGround then
+		airborneTime = 0
+		if speed < rolloutResetSpeed then
+			confirmedFlight = false
+			landingHandled = false
+		end
+	elseif ias > minimumLandingIAS then
+		airborneTime = math.min(1, airborneTime + dt)
+		-- A bounce at idle must not re-arm an already handled landing.
+		if airborneTime >= 1 and (not landingHandled or addingPower) then
+			confirmedFlight = true
+			landingHandled = false
+		end
+	else
+		airborneTime = 0
+	end
+
+	local powered = get(bus_27v_l) > 22 or get(bus_27v_r) > 22
+	if confirmedFlight and not landingHandled and leftMain and rightMain
+		and powered and speed > minimumLandingGroundSpeed and not addingPower then
+		local reverseLeft = math.max(get(reversers[1]), get(reversers[2])) > 0.1
+		local reverseRight = math.max(get(reversers[3]), get(reversers[4])) > 0.1
+		local onIdleAtSpeed = forwardThrottle < idleThrottle and ias > minimumLandingIAS
+		if onIdleAtSpeed or (reverseLeft and reverseRight) then
+			landingHandled = true
+			if handle < 1 then
+				handle = 1
+				set(speedbrake_handle_ratio, handle)
+				automaticExtension = true
+			end
+		end
+	end
+
+	local target = math.max(0, math.min(1, handle))
+	local maxStep = dt / fullHandleTravelTime
+	displayedHandle = displayedHandle or target
+	displayedHandle = displayedHandle + math.max(-maxStep, math.min(maxStep, target - displayedHandle))
+	set(handleAnimation, displayedHandle)
+end
+
+-- Keep the existing key and joystick bindings.
 spoilers_extend_cmd = sasl.createCommand("il76/controls/spoilers_extend", "Spoilers extend (deploy)")
 spoilers_retract_cmd = sasl.createCommand("il76/controls/spoilers_retract", "Spoilers retract (stow)")
 spoilers_toggle_cmd = sasl.createCommand("il76/controls/spoilers_toggle", "Spoilers toggle")
 
 function spoilers_extend_handler(phase)
-	if phase == 0 then set(speedbrake_ratio, 1.0) end
-	return 0
-end
-function spoilers_retract_handler(phase)
 	if phase == 0 then
-		set(speedbrake_ratio, 0.0)
-		spoilers_auto_done = true  -- пилот убрал вручную - не выпускать авто снова
+		set(speedbrake_handle_ratio, 1)
+		automaticExtension = false
 	end
 	return 0
 end
-function spoilers_toggle_handler(phase)
+
+function spoilers_retract_handler(phase)
 	if phase == 0 then
-		if (get(speedbrake_ratio) or 0) > 0.5 then
-			set(speedbrake_ratio, 0.0)
-			spoilers_auto_done = true
-		else
-			set(speedbrake_ratio, 1.0)
+		set(speedbrake_handle_ratio, 0)
+		automaticExtension = false
+		local leftMain, rightMain = mainsOnGround()
+		if confirmedFlight and (leftMain or rightMain) then
+			landingHandled = true
 		end
 	end
 	return 0
 end
+
+function spoilers_toggle_handler(phase)
+	if phase == 0 then
+		if get(speedbrake_handle_ratio) > 0.5 then
+			return spoilers_retract_handler(phase)
+		end
+		return spoilers_extend_handler(phase)
+	end
+	return 0
+end
+
 registerCommandHandler(spoilers_extend_cmd, 0, spoilers_extend_handler)
 registerCommandHandler(spoilers_retract_cmd, 0, spoilers_retract_handler)
 registerCommandHandler(spoilers_toggle_cmd, 0, spoilers_toggle_handler)
-
 
 function update()
 	-- initialise
@@ -160,29 +245,7 @@ function update()
     elevator_control()    
 	rudder_control()
 
-	-- АВТОВЫПУСК СПОЙЛЕРОВ при ПОСАДКЕ (по РЛЭ, без ARM).
-	-- Спойлеры выходят ТОЛЬКО если самолёт был в воздухе и коснулся земли
-	-- на скорости (посадка), а НЕ на стоянке/рулении/разбеге.
-	local on_gnd = (get(gear_on_ground) or 0) > 0 or (get(gear_on_ground2) or 0) > 0
-	local spd_kmh = (get(airspeed) or 0) * 1.852  -- узлы -> км/ч
-	if not on_gnd then
-		-- в воздухе: запоминаем что летели, сбрасываем флаг выпуска
-		if spd_kmh > 150 then was_airborne = true end
-		spoilers_auto_done = false
-	else
-		-- на земле: выпускаем спойлеры ТОЛЬКО если был полёт (посадка)
-		if was_airborne and spd_kmh > 100 and not spoilers_auto_done then
-			if (get(speedbrake_ratio) or 0) < 0.99 then
-				set(speedbrake_ratio, 1.0)  -- полный выпуск при касании
-			end
-			spoilers_auto_done = true
-		end
-		-- сброс флага полёта когда остановились (руление после посадки)
-		if spd_kmh < 50 then was_airborne = false end
-	end
-
-	set(spoil_1, (get(speedbrake_ratio) or 0) * 40)
-	set(spoil_2, (get(speedbrake_ratio) or 0) * 40)	
+	updateSpoilers(math.max(0, passed), IAS)
 end
 
 function onAvionicsDone()

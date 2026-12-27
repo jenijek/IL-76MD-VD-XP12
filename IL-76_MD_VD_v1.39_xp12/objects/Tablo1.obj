@@ -15880,133 +15880,364 @@ ATTR_LOD 0.000000 1000.000000
 ATTR_layer_group objects 0
 ATTR_hard 
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 0 48
+ATTR_light_level_reset
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 48 774
+TRIS 48 192
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 240 6
+ATTR_light_level_reset
+TRIS 246 192
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 438 96
+ATTR_light_level_reset
+TRIS 534 6
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 540 3
+ATTR_light_level_reset
+TRIS 543 6
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 549 114
+ATTR_light_level_reset
+TRIS 663 63
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 726 96
+ATTR_light_level_reset
 ATTR_cull
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 822 24
+ATTR_light_level_reset
 ATTR_reset
 TRIS 846 576
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 1422 2322
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 1422 384
+ATTR_light_level_reset
+TRIS 1806 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 1998 6
+ATTR_light_level_reset
+TRIS 2004 384
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 2388 6
+ATTR_light_level_reset
+TRIS 2394 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 2586 150
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 2736 36
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 2772 582
+ATTR_light_level_reset
+TRIS 3354 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 3546 6
+ATTR_light_level_reset
+TRIS 3552 192
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.200000
-TRIS 3744 774
+TRIS 3744 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 3936 6
+ATTR_light_level_reset
+TRIS 3942 576
 ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 4518 72
+ATTR_light_level_reset
 ANIM_end
 ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 4590 72
+ATTR_light_level_reset
 ANIM_end
 ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 4662 72
+ATTR_light_level_reset
 ANIM_end
 ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 4734 72
+ATTR_light_level_reset
 ANIM_end
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 4806 390
+TRIS 4806 192
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 4998 6
+ATTR_light_level_reset
+TRIS 5004 192
 ATTR_no_hard
 ATTR_no_blend
-TRIS 5196 510
+TRIS 5196 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 5388 36
+ATTR_light_level_reset
+TRIS 5424 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 5616 90
+ATTR_light_level_reset
 ATTR_LOD 0.000000 1000.000000
 ATTR_no_cull
 ATTR_no_blend
 ATTR_shiny_rat 0.500000
-TRIS 5706 510
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 5706 318
+ATTR_light_level_reset
+TRIS 6024 192
 ATTR_LOD 0.000000 1000.000000
 ATTR_no_cull
 ATTR_no_blend
 ATTR_shiny_rat 0.500000
-TRIS 6216 510
+TRIS 6216 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 6408 318
+ATTR_light_level_reset
 ATTR_LOD 0.000000 1000.000000
 ATTR_no_cull
 ATTR_no_blend
 ATTR_shiny_rat 0.500000
-TRIS 6726 510
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 6726 318
+ATTR_light_level_reset
+TRIS 7044 192
 ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 7236 504
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7236 15
+ATTR_light_level_reset
+TRIS 7251 75
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7326 3
+ATTR_light_level_reset
+TRIS 7329 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7332 105
+ATTR_light_level_reset
+TRIS 7437 9
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7446 3
+ATTR_light_level_reset
+TRIS 7449 45
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7494 3
+ATTR_light_level_reset
+TRIS 7497 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7500 3
+ATTR_light_level_reset
+TRIS 7503 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7506 60
+ATTR_light_level_reset
+TRIS 7566 18
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7584 3
+ATTR_light_level_reset
+TRIS 7587 6
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7593 6
+ATTR_light_level_reset
+TRIS 7599 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7602 138
+ATTR_light_level_reset
 ANIM_begin
 ANIM_trans 0.045043 0.847041 3.467480 0.045043 0.847041 3.467480 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258822 -0.965925 0.000000 135.000000 0.000000 600.000000 sim/flightmodel/engine/ENGN_EGT_c[2]
 ANIM_trans -0.045043 -0.847041 -3.467480 -0.045043 -0.847041 -3.467480 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 7740 126
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans 0.046073 0.830604 3.470400 0.046073 0.830604 3.470400 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258818 -0.965926 0.000000 72.000000 0.000000 20.000000 sim/flightmodel/engine/ENGN_EGT_c[2]
 ANIM_trans -0.046073 -0.830604 -3.470400 -0.046073 -0.830604 -3.470400 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 7866 117
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_end
 ANIM_begin
-TRIS 7983 504
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 7983 138
+ATTR_light_level_reset
+TRIS 8121 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8124 6
+ATTR_light_level_reset
+TRIS 8130 6
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8136 3
+ATTR_light_level_reset
+TRIS 8139 18
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8157 60
+ATTR_light_level_reset
+TRIS 8217 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8220 3
+ATTR_light_level_reset
+TRIS 8223 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8226 3
+ATTR_light_level_reset
+TRIS 8229 45
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8274 3
+ATTR_light_level_reset
+TRIS 8277 9
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8286 105
+ATTR_light_level_reset
+TRIS 8391 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8394 3
+ATTR_light_level_reset
+TRIS 8397 75
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8472 15
+ATTR_light_level_reset
 ANIM_begin
 ANIM_trans -0.045036 0.847412 3.468290 -0.045036 0.847412 3.468290 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258822 -0.965925 0.000000 135.000000 0.000000 600.000000 sim/flightmodel/engine/ENGN_EGT_c[1]
 ANIM_trans 0.045036 -0.847412 -3.468290 0.045036 -0.847412 -3.468290 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 8487 126
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.044162 0.830713 3.470330 -0.044162 0.830713 3.470330 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258818 -0.965926 0.000000 72.000000 0.000000 20.000000 sim/flightmodel/engine/ENGN_EGT_c[1]
 ANIM_trans 0.044162 -0.830713 -3.470330 0.044162 -0.830713 -3.470330 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 8613 117
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_end
 ANIM_begin
-TRIS 8730 504
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8730 138
+ATTR_light_level_reset
+TRIS 8868 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8871 6
+ATTR_light_level_reset
+TRIS 8877 6
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8883 3
+ATTR_light_level_reset
+TRIS 8886 18
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8904 60
+ATTR_light_level_reset
+TRIS 8964 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8967 3
+ATTR_light_level_reset
+TRIS 8970 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 8973 3
+ATTR_light_level_reset
+TRIS 8976 45
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 9021 3
+ATTR_light_level_reset
+TRIS 9024 9
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 9033 105
+ATTR_light_level_reset
+TRIS 9138 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 9141 3
+ATTR_light_level_reset
+TRIS 9144 75
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 9219 15
+ATTR_light_level_reset
 ANIM_begin
 ANIM_trans 0.137794 0.847302 3.467940 0.137794 0.847302 3.467940 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258822 -0.965925 0.000000 135.000000 0.000000 600.000000 sim/flightmodel/engine/ENGN_EGT_c[3]
 ANIM_trans -0.137794 -0.847302 -3.467940 -0.137794 -0.847302 -3.467940 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 9234 126
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans 0.138905 0.830823 3.470860 0.138905 0.830823 3.470860 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258818 -0.965926 0.000000 72.000000 0.000000 20.000000 sim/flightmodel/engine/ENGN_EGT_c[3]
 ANIM_trans -0.138905 -0.830823 -3.470860 -0.138905 -0.830823 -3.470860 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 9360 117
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_end
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 9477 72
+ATTR_light_level_reset
 ATTR_LOD 0.000000 1000.000000
 ANIM_begin
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 9549 72
+ATTR_light_level_reset
 ANIM_end
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 9621 774
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 9621 204
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 9825 24
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 9849 156
+ATTR_light_level_reset
+TRIS 10005 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 10197 6
+ATTR_light_level_reset
+TRIS 10203 192
 ATTR_no_hard
 ATTR_no_blend
 TRIS 10395 18
@@ -16014,48 +16245,140 @@ ATTR_LOD 0.000000 1000.000000
 ATTR_no_cull
 ATTR_no_blend
 ATTR_shiny_rat 0.500000
-TRIS 10413 510
+TRIS 10413 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 10605 90
+ATTR_light_level_reset
+TRIS 10695 192
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 10887 36
+ATTR_light_level_reset
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 10923 384
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 10923 96
+ATTR_light_level_reset
+TRIS 11019 63
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 11082 114
+ATTR_light_level_reset
+TRIS 11196 6
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 11202 3
+ATTR_light_level_reset
+TRIS 11205 6
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 11211 96
+ATTR_light_level_reset
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 11307 390
+TRIS 11307 192
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 11499 6
+ATTR_light_level_reset
+TRIS 11505 192
 ATTR_LOD 0.000000 1000.000000
 ATTR_hard 
 ATTR_no_cull
 ATTR_shiny_rat 0.500000
-TRIS 11697 390
+TRIS 11697 192
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 11889 6
+ATTR_light_level_reset
+TRIS 11895 192
 ANIM_begin
 ANIM_trans -0.134917 0.846463 3.466710 -0.134917 0.846463 3.466710 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258822 -0.965925 0.000000 135.000000 0.000000 600.000000 sim/flightmodel/engine/ENGN_EGT_c[0]
 ANIM_trans 0.134917 -0.846463 -3.466710 0.134917 -0.846463 -3.466710 0.000000 0.000000 none
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 12087 126
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.133792 0.830975 3.470680 -0.133792 0.830975 3.470680 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.258818 -0.965926 0.000000 72.000000 0.000000 20.000000 sim/flightmodel/engine/ENGN_EGT_c[0]
 ANIM_trans 0.133792 -0.830975 -3.470680 0.133792 -0.830975 -3.470680 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 12213 117
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ATTR_no_hard
 TRIS 12330 87
 ATTR_shiny_rat 0.500000
-TRIS 12417 633
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 12417 72
+ATTR_light_level_reset
+TRIS 12489 504
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 12993 3
+ATTR_light_level_reset
+TRIS 12996 3
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 12999 3
+ATTR_light_level_reset
+TRIS 13002 3
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+TRIS 13005 3
+ATTR_light_level_reset
+TRIS 13008 42
 ATTR_hard 
 ATTR_reset
-TRIS 13050 504
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13050 15
+ATTR_light_level_reset
+TRIS 13065 75
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13140 3
+ATTR_light_level_reset
+TRIS 13143 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13146 105
+ATTR_light_level_reset
+TRIS 13251 9
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13260 3
+ATTR_light_level_reset
+TRIS 13263 45
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13308 3
+ATTR_light_level_reset
+TRIS 13311 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13314 3
+ATTR_light_level_reset
+TRIS 13317 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13320 60
+ATTR_light_level_reset
+TRIS 13380 18
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13398 3
+ATTR_light_level_reset
+TRIS 13401 6
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13407 6
+ATTR_light_level_reset
+TRIS 13413 3
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+TRIS 13416 138
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ATTR_no_hard
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 13554 72
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.756356 0.906758 3.446950 -0.756356 0.906758 3.446950 0.000000 0.000000 none
@@ -16078,7 +16401,11 @@ ANIM_rotate_key 40000.000000 -341.000000
 ANIM_rotate_end
 ANIM_trans 0.756356 -0.906758 -3.446950 0.756356 -0.906758 -3.446950 0.000000 0.000000 none
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 31
 TRIS 13626 132
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.756356 0.906758 3.446950 -0.756356 0.906758 3.446950 0.000000 0.000000 none
@@ -16112,16 +16439,24 @@ ATTR_diffuse_rgb 0.000000 0.000000 0.000000
 TRIS 13794 1224
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 15018 36
+ATTR_light_level_reset
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 15054 6
+ATTR_light_level_reset
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 15060 48
+ATTR_light_level_reset
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 15108 192
+ATTR_light_level_reset
 ANIM_trans -0.131944 0.686129 3.511710 -0.131944 0.686129 3.511710 0.000000 0.000000 none
 ANIM_rotate_begin 0.000000 0.259339 0.965786 sim/flightmodel/engine/ENGN_FF_[0]
 ANIM_rotate_key 0.000000 0.000000
@@ -16137,7 +16472,11 @@ ANIM_trans 0.131944 -0.686129 -3.511710 0.131944 -0.686129 -3.511710 0.000000 0.
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ATTR_blend
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 15300 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ANIM_trans -0.132359 0.686858 3.515000 -0.132359 0.686858 3.515000 0.000000 0.000000 none
@@ -16151,7 +16490,11 @@ ANIM_trans -0.132909 0.583245 3.541800 -0.132909 0.583245 3.541800 0.000000 0.00
 ANIM_rotate -0.014455 0.243285 0.969847 0.000000 -308.000000 0.000000 25000.000000 sim/flightmodel/weight/m_fuel1
 ANIM_trans 0.132909 -0.583245 -3.541800 0.132909 -0.583245 -3.541800 0.000000 0.000000 none
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 15444 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ANIM_trans -0.046059 0.585056 3.541400 -0.046059 0.585056 3.541400 0.000000 0.000000 none
@@ -16161,7 +16504,11 @@ ANIM_rotate_key 25000.000000 -308.000000
 ANIM_rotate_key 66000.000000 -308.000000
 ANIM_rotate_end
 ANIM_trans 0.046059 -0.585056 -3.541400 0.046059 -0.585056 -3.541400 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 15576 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ANIM_trans 0.043933 0.584239 3.539290 0.043933 0.584239 3.539290 0.000000 0.000000 none
@@ -16171,26 +16518,42 @@ ANIM_rotate_key 25000.000000 -308.000000
 ANIM_rotate_key 66000.000000 -308.000000
 ANIM_rotate_end
 ANIM_trans -0.043933 -0.584239 -3.539290 -0.043933 -0.584239 -3.539290 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 15708 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ANIM_trans 0.132081 0.583519 3.537110 0.132081 0.583519 3.537110 0.000000 0.000000 none
 ANIM_rotate -0.014755 0.242260 0.970099 0.000000 -308.000000 0.000000 25000.005859 sim/flightmodel/weight/m_fuel3
 ANIM_trans -0.132081 -0.583519 -3.537110 -0.132081 -0.583519 -3.537110 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 15840 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ATTR_light_level_reset
 ATTR_no_blend
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 15972 192
+ATTR_light_level_reset
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 16164 48
+ATTR_light_level_reset
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 16212 6
+ATTR_light_level_reset
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 16218 36
+ATTR_light_level_reset
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
 TRIS 16254 1224
 ANIM_begin
@@ -16209,7 +16572,11 @@ ANIM_trans 0.045285 -0.685774 -3.511820 0.045285 -0.685774 -3.511820 0.000000 0.
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ATTR_blend
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 17478 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ANIM_trans -0.045700 0.686504 3.515110 -0.045700 0.686504 3.515110 0.000000 0.000000 none
@@ -16230,20 +16597,30 @@ ATTR_diffuse_rgb 0.000000 0.000000 0.000000
 TRIS 17622 1224
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 18846 36
+ATTR_light_level_reset
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 18882 6
+ATTR_light_level_reset
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 18888 48
+ATTR_light_level_reset
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 18936 192
+ATTR_light_level_reset
 ATTR_blend
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 19128 72
+ATTR_light_level_reset
 ANIM_begin
 ANIM_trans 0.040824 0.686837 3.516570 0.040824 0.686837 3.516570 0.000000 0.000000 none
 ANIM_rotate_begin -0.014755 0.233785 0.972176 sim/flightmodel/weight/m_fuel2
@@ -16269,26 +16646,40 @@ ANIM_rotate_key 2.300000 -297.000000
 ANIM_rotate_end
 ANIM_trans -0.041640 -0.686190 -3.513170 -0.041640 -0.686190 -3.513170 0.000000 0.000000 none
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 19212 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_end
 ANIM_begin
 ATTR_light_level_reset
 ATTR_shiny_rat 0.500000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 19344 72
+ATTR_light_level_reset
 ATTR_no_blend
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 19416 192
+ATTR_light_level_reset
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 19608 48
+ATTR_light_level_reset
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 19656 6
+ATTR_light_level_reset
 ATTR_shiny_rat 0.500000
 ATTR_diffuse_rgb 1.000000 1.000000 1.000000
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
 TRIS 19662 36
+ATTR_light_level_reset
 ATTR_shiny_rat 0.200000
 ATTR_diffuse_rgb 0.000000 0.000000 0.000000
 TRIS 19698 1224
@@ -16308,7 +16699,11 @@ ANIM_trans -0.130660 -0.685988 -3.512570 -0.130660 -0.685988 -3.512570 0.000000 
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ATTR_blend
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 20922 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ANIM_trans 0.130245 0.686689 3.515860 0.130245 0.686689 3.515860 0.000000 0.000000 none
@@ -16320,7 +16715,22 @@ ANIM_end
 ANIM_end
 ANIM_begin
 ATTR_shiny_rat 0.500000
-TRIS 21066 633
+TRIS 21066 42
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 21108 3
+ATTR_light_level_reset
+TRIS 21111 3
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 21114 3
+ATTR_light_level_reset
+TRIS 21117 3
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 21120 3
+ATTR_light_level_reset
+TRIS 21123 504
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+TRIS 21627 72
+ATTR_light_level_reset
 ATTR_reset
 TRIS 21699 87
 ANIM_trans 0.329350 0.929930 3.441980 0.329350 0.929930 3.441980 0.000000 0.000000 none
@@ -16342,14 +16752,22 @@ ANIM_rotate_key 2624.670166 -340.000000
 ANIM_rotate_key 40000.000000 -341.000000
 ANIM_rotate_end
 ANIM_trans -0.329350 -0.929930 -3.441980 -0.329350 -0.929930 -3.441980 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 31
 TRIS 21786 132
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.219823 0.583949 3.541990 -0.219823 0.583949 3.541990 0.000000 0.000000 none
 ANIM_rotate -0.014760 0.240888 0.970441 0.000000 -270.000000 0.000000 100000.000000 sim/flightmodel/weight/m_fuel_total
 ANIM_trans 0.219823 -0.583949 -3.541990 0.219823 -0.583949 -3.541990 0.000000 0.000000 none
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 31
 TRIS 21918 132
+ATTR_light_level 0 1 il76/custom/lights/center_panel_int 22
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio[1]
 ANIM_end
 ANIM_begin
 ATTR_light_level_reset

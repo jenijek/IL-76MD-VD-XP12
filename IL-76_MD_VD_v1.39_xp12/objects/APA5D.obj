@@ -52109,8 +52109,8 @@ ANIM_end
 ANIM_end
 ANIM_end
 ANIM_begin
-ANIM_show 2.000000 2.000000 adb/k76
-ANIM_hide 0.000000 0.000000 adb/k76
+ANIM_show 1.000000 1.000000 il76/ground/apa
+ANIM_hide 0.000000 0.000000 il76/ground/apa
 ANIM_trans 0.000000 0.000000 0.000000 0.000000 0.500000 0.000000 0.000000 1.000000 sim/flightmodel/parts/tire_vrt_def_veh[1]
 LIGHT_PARAM full_custom_halo_night 13.415286 -2.522099 9.148026 1.00 0.78 0.50 2.00 30.00 0.90 0.00 -0.45 0.70
 LIGHT_PARAM full_custom_halo_night 12.399563 -2.567917 8.052036 1.00 0.78 0.50 2.00 30.00 0.90 0.08 -0.45 0.70

@@ -3,6 +3,7 @@ I
 OBJ
 
 TEXTURE 598.png
+TEXTURE_LIT 598_instruments_LIT.png
 POINT_COUNTS 10103 0 0 20067
 VT -0.101013 0.531296 4.199722 -0.000031 1.000000 0.000000 0.623169 0.731094
 VT -0.097794 0.531158 4.197983 0.077545 0.996185 -0.039917 0.632492 0.736481
@@ -12142,7 +12143,9 @@ ANIM_end
 ANIM_begin
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ATTR_no_hard
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 2016 489
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 TRIS 2505 630
@@ -12151,7 +12154,9 @@ ANIM_begin
 ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_hard 
 ATTR_no_cull
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 3135 69
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ANIM_end
 ANIM_begin
 ANIM_trans -0.675854 0.791004 3.480050 -0.675854 0.791004 3.480050 0.000000 0.000000 none
@@ -12163,11 +12168,15 @@ ANIM_rotate_end
 ANIM_trans 0.675854 -0.791004 -3.480050 0.675854 -0.791004 -3.480050 0.000000 0.000000 none
 ATTR_light_level_reset
 ATTR_cull
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 3204 222
+ATTR_light_level_reset
 ANIM_end
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ATTR_no_cull
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 3426 738
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ATTR_cull
 TRIS 4164 300
@@ -12177,7 +12186,9 @@ TRIS 4464 288
 ATTR_hard 
 TRIS 4752 528
 ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 5280 654
+ATTR_light_level 0.000000 1.000000 il76/custom/lights/left_panel_int
 ANIM_begin
 ANIM_trans -0.675721 0.796696 3.501290 -0.675721 0.796696 3.501290 0.000000 0.000000 none
 ANIM_rotate_begin 0.000000 -0.253115 -0.967436 sim/cockpit2/gauges/indicators/altitude_ft_pilot
@@ -12187,13 +12198,17 @@ ANIM_rotate_key 32808.398438 360.000000
 ANIM_rotate_end
 ANIM_trans 0.675721 -0.796696 -3.501290 0.675721 -0.796696 -3.501290 0.000000 0.000000 none
 ATTR_light_level_reset
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 5934 162
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.675721 0.801700 3.520450 -0.675721 0.801700 3.520450 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.253115 -0.967436 0.000000 36.000000 0.000000 32808.398438 sim/cockpit2/gauges/indicators/altitude_ft_pilot
 ANIM_trans 0.675721 -0.801700 -3.520450 0.675721 -0.801700 -3.520450 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 6096 270
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.675721 0.806490 3.538770 -0.675721 0.806490 3.538770 0.000000 0.000000 none
@@ -12203,7 +12218,9 @@ ANIM_rotate_key 164041.984375 180.000000
 ANIM_rotate_key 328083.968750 360.000000
 ANIM_rotate_end
 ANIM_trans 0.675721 -0.806490 -3.538770 0.675721 -0.806490 -3.538770 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 6366 18
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans -0.716258 0.755478 3.507420 -0.716258 0.755478 3.507420 0.000000 0.000000 none
@@ -12216,7 +12233,9 @@ ANIM_begin
 ANIM_trans -0.675666 0.789376 3.477800 -0.675666 0.789376 3.477800 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.253115 -0.967436 342.200012 0.000000 23.622040 31.496052 sim/cockpit/misc/barometer_setting
 ANIM_trans 0.675666 -0.789376 -3.477800 0.675666 -0.789376 -3.477800 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 6960 66
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.500000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
@@ -12235,7 +12254,9 @@ ANIM_hide 0.900000 1.200000 pnv/button/avc1
 ANIM_end
 ANIM_begin
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 7026 1119
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.500000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
@@ -12244,14 +12265,18 @@ ANIM_rotate 0.000000 -0.266220 -0.963912 0.000000 360.000000 0.000000 360.000000
 ANIM_trans 0.457873 -0.923444 -3.477290 0.457873 -0.923444 -3.477290 0.000000 0.000000 none
 ATTR_hard 
 ATTR_manip_toggle button 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot 
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 8145 102
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.500000 1.000000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
 ANIM_trans -0.457873 0.923444 3.477290 -0.457873 0.923444 3.477290 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.266220 -0.963912 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/radios/indicators/nav1_relative_bearing_deg
 ANIM_trans 0.457873 -0.923444 -3.477290 0.457873 -0.923444 -3.477290 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 8247 102
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.500000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot
@@ -12259,14 +12284,18 @@ ANIM_trans -0.457873 0.930194 3.501730 -0.457873 0.930194 3.501730 0.000000 0.00
 ANIM_rotate 0.000000 -0.266220 -0.963912 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/radios/indicators/adf2_relative_bearing_deg
 ANIM_trans 0.457873 -0.930194 -3.501730 0.457873 -0.930194 -3.501730 0.000000 0.000000 none
 ATTR_manip_toggle button 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot 
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 8349 138
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.500000 1.000000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot
 ANIM_trans -0.457873 0.930194 3.501730 -0.457873 0.930194 3.501730 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.266220 -0.963912 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/radios/indicators/nav2_relative_bearing_deg
 ANIM_trans 0.457873 -0.930194 -3.501730 0.457873 -0.930194 -3.501730 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 8487 138
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.900000 1.200000 pnv/button/avc1
@@ -12287,12 +12316,16 @@ ANIM_rotate_end
 ANIM_trans 0.779737 -0.993220 -3.431490 0.779737 -0.993220 -3.431490 0.000000 0.000000 none
 ATTR_cull
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 8631 1875
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ATTR_hard 
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 10506 384
+ATTR_light_level_reset
 ANIM_trans -0.779737 0.993220 3.431490 -0.779737 0.993220 3.431490 0.000000 0.000000 none
 ANIM_rotate_begin 0.000000 -0.275057 -0.961428 sim/cockpit2/gauges/indicators/mach_pilot
 ANIM_rotate_key 0.000000 0.000000
@@ -12304,19 +12337,25 @@ ANIM_rotate_end
 ANIM_trans 0.779737 -0.993220 -3.431490 0.779737 -0.993220 -3.431490 0.000000 0.000000 none
 ATTR_no_hard
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 10890 1866
+ATTR_light_level_reset
 ANIM_end
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ATTR_hard 
 ATTR_no_cull
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 12756 738
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ANIM_begin
 ANIM_trans -0.457873 0.916922 3.453680 -0.457873 0.916922 3.453680 0.000000 0.000000 none
 ANIM_rotate 0.000000 0.266220 0.963912 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot
 ANIM_trans 0.457873 -0.916922 -3.453680 0.457873 -0.916922 -3.453680 0.000000 0.000000 none
 ATTR_cull
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 22
 TRIS 13494 72
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ANIM_end
 ANIM_begin
 ANIM_trans -0.469948 0.873198 3.458320 -0.469948 0.873198 3.458320 0.000000 0.000000 none
@@ -12346,7 +12385,7 @@ TRIS 13782 144
 ANIM_end
 ANIM_begin
 ANIM_trans -0.088825 0.535464 3.850480 -0.088825 0.535464 3.850480 0.000000 0.000000 none
-ANIM_rotate 1.000000 -0.000818 0.000000 0.000000 80.000000 0.000000 1.000000 sim/flightmodel2/controls/speedbrake_ratio
+ANIM_rotate 1.000000 -0.000818 0.000000 0.000000 80.000000 0.000000 1.000000 il76/controls/spoilers_handle_anim
 ANIM_trans 0.088825 -0.535464 -3.850480 0.088825 -0.535464 -3.850480 0.000000 0.000000 none
 ATTR_no_hard
 ATTR_no_cull
@@ -12392,12 +12431,16 @@ ANIM_trans -0.327395 -1.013340 -3.428350 -0.327395 -1.013340 -3.428350 0.000000 
 ATTR_light_level_reset
 ATTR_no_hard
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 14961 1875
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ATTR_hard 
 ATTR_reset
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 16836 384
+ATTR_light_level_reset
 ANIM_trans 0.327440 1.013480 3.428350 0.327440 1.013480 3.428350 0.000000 0.000000 none
 ANIM_rotate_begin 0.000000 -0.275626 -0.961265 sim/cockpit2/gauges/indicators/mach_pilot
 ANIM_rotate_key 0.000000 0.000000
@@ -12409,7 +12452,9 @@ ANIM_rotate_end
 ANIM_trans -0.327440 -1.013480 -3.428350 -0.327440 -1.013480 -3.428350 0.000000 0.000000 none
 ATTR_no_hard
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 17220 1866
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ANIM_trans 0.648376 0.877260 3.465490 0.648376 0.877260 3.465490 0.000000 0.000000 none
@@ -12444,7 +12489,9 @@ ANIM_trans 0.628236 0.908920 3.455860 0.628236 0.908920 3.455860 0.000000 0.0000
 ANIM_rotate 0.000000 0.268184 0.963368 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot
 ANIM_trans -0.628236 -0.908920 -3.455860 -0.628236 -0.908920 -3.455860 0.000000 0.000000 none
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 19446 72
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.500000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
@@ -12453,14 +12500,18 @@ ANIM_rotate 0.000000 -0.268184 -0.963368 0.000000 360.000000 0.000000 360.000000
 ANIM_trans -0.628236 -0.915543 -3.479650 -0.628236 -0.915543 -3.479650 0.000000 0.000000 none
 ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ATTR_manip_toggle button 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot 
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 19518 102
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.500000 1.000000 sim/cockpit2/radios/actuators/RMI_left_use_adf_pilot
 ANIM_trans 0.628236 0.915543 3.479650 0.628236 0.915543 3.479650 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.268184 -0.963368 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/radios/indicators/nav1_relative_bearing_deg
 ANIM_trans -0.628236 -0.915543 -3.479650 -0.628236 -0.915543 -3.479650 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 19620 102
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.000000 0.500000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot
@@ -12468,14 +12519,18 @@ ANIM_trans 0.628236 0.922400 3.504280 0.628236 0.922400 3.504280 0.000000 0.0000
 ANIM_rotate 0.000000 -0.268184 -0.963368 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/radios/indicators/adf2_relative_bearing_deg
 ANIM_trans -0.628236 -0.922400 -3.504280 -0.628236 -0.922400 -3.504280 0.000000 0.000000 none
 ATTR_manip_toggle button 0.000000 1.000000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot 
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 19722 138
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_hide 0.500000 1.000000 sim/cockpit2/radios/actuators/RMI_right_use_adf_pilot
 ANIM_trans 0.628369 0.922534 3.504280 0.628369 0.922534 3.504280 0.000000 0.000000 none
 ANIM_rotate 0.000000 -0.268184 -0.963368 0.000000 360.000000 0.000000 360.000000 sim/cockpit2/radios/indicators/nav2_relative_bearing_deg
 ANIM_trans -0.628369 -0.922534 -3.504280 -0.628369 -0.922534 -3.504280 0.000000 0.000000 none
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 22
 TRIS 19860 138
+ATTR_light_level 0.000000 1.000000 sim/cockpit2/electrical/instrument_brightness_ratio_manual[0]
 ANIM_end
 ANIM_begin
 ANIM_trans -0.703174 0.925206 3.431440 -0.703174 0.925206 3.431440 0.000000 0.000000 none

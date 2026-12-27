@@ -1,0 +1,17 @@
+Overhead navigation controls for the Il-76 PS-90 X-Plane test aircraft
+
+The Kurs-MP faceplate artwork, the rotary and toggle switch meshes and the
+illuminated legends were adapted from the Felis Tu-154M community edition,
+maintained by the TU-154M-CE contributors.
+https://github.com/LincolnCFCruz/TU-154M-CE/tree/3a9699de06725d2bb0f870001d13f87fe6eea6d3
+Source revision 3a9699de06725d2bb0f870001d13f87fe6eea6d3.
+Original editable files: objects/cockpit_front_panel_RUS.obj and
+objects/cockpit_1_RUS.obj with the matching day and _LIT PNG maps.
+The adapted donor assets are covered by GNU GPL version 3.
+See ark15_GPL-3.0.txt for the license text.
+
+Adapted for the Il-76 in December 2026. Projected the donor face artwork into
+an independent atlas, moved the knobs, switch pivots and controls to the two
+stacked NAV positions, and matched the lower selector legend to the five
+original Il-76 detents. Retained the original NAV frequency screens and
+readiness-lamp circuits in the Il-76 through its existing SASL channels.

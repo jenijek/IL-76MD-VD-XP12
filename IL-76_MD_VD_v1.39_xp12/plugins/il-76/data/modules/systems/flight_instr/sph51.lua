@@ -12,9 +12,10 @@ defineProperty("gear5def", globalPropertyf("sim/flightmodel/movingparts/gear5def
 
 -- images
 defineProperty("background", loadImage("sph51.png"))
-defineProperty("red1", loadImage("lamp.png", 31, 32, 35, 55))
-defineProperty("green1", loadImage("lamp.png", 0, 32, 31, 55))
-defineProperty("red2", loadImage("lamp.png", 8, 0, 50, 32))
+defineProperty("background_lit", loadImage("sph51_LIT.png"))
+defineProperty("red1", loadImage("lamp.png", 24, 24, 24, 42))
+defineProperty("green1", loadImage("lamp.png", 0, 24, 24, 42))
+defineProperty("red2", loadImage("lamp.png", 4, 66, 44, 22))
 
 local testbutt=0
 
@@ -23,7 +24,7 @@ components = {
     -- background image
     texture { 
         position = { 0, 0, size[1], size[2] },
-        image = get(background)
+        image = function() return get(sasl.gl.isLitStage() and background_lit or background) end
     },
     
     --------------------- 1 gear up

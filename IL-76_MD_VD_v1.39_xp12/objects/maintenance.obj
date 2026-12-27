@@ -20654,8 +20654,8 @@ IDX10	18740	18741	18742	18743	18744	18745	18746	18747	18748	18749
 	ANIM_trans_key	1	0	0.5	0
 	ANIM_trans_end
 		ANIM_begin
-		ANIM_hide	0	0	pnv/button/rap_27v_switch
-		ANIM_show	2	2	pnv/button/rap_27v_switch
+ANIM_hide 0 0 il76/ground/chocks
+
 			ATTR_shiny_rat	0.5
 			TRIS	1872 1872
 		ANIM_end
@@ -20700,8 +20700,8 @@ IDX10	18740	18741	18742	18743	18744	18745	18746	18747	18748	18749
 	ANIM_trans_key	1	0	0.5	0
 	ANIM_trans_end
 		ANIM_begin
-		ANIM_show	2	2	pnv/button/rap_27v_switch
-		ANIM_hide	0	0	pnv/button/rap_27v_switch
+ANIM_hide 0 0 il76/ground/chocks
+
 			TRIS	3744 3744
 		ANIM_end
 	ANIM_end
@@ -20725,28 +20725,35 @@ IDX10	18740	18741	18742	18743	18744	18745	18746	18747	18748	18749
 	ANIM_trans_key	1	0	0.5	0
 	ANIM_trans_end
 		ANIM_begin
-		ANIM_show	2	2	pnv/button/rap_27v_switch
-		ANIM_hide	0	0	pnv/button/rap_27v_switch
+ANIM_hide 0 0 il76/ground/chocks
+
 			TRIS	0 1872
 		ANIM_end
 	ANIM_end
 	ANIM_begin
-	ANIM_show	2	2	pnv/button/rap_27v_switch
-	ANIM_hide	0	0	pnv/button/rap_27v_switch
+
+
 	ATTR_light_level	0.000000 1.000000 il76/custom/xap/misc/salon_brt
 	ATTR_light_level_reset
-	TRIS	7488 8976
+ANIM_begin
+ANIM_hide 0 0 il76/ground/covers
+TRIS 7488 120
+ANIM_end
+ANIM_begin
+ANIM_hide 0 0 il76/ground/plugs
+TRIS 7608 8856
+ANIM_end
 	ANIM_end
 	ANIM_begin
-	ANIM_show	2	2	pnv/button/rap_27v_switch
-	ANIM_hide	0	0	pnv/button/rap_27v_switch
+ANIM_hide 0 0 il76/ground/covers
+
 	ATTR_light_level	0.000000 0.000001 il76/custom/xap/misc/salon_brt
 	ATTR_light_level_reset
 	TRIS	16464 774
 	ANIM_end
 	ANIM_begin
-	ANIM_show	2	2	pnv/button/rap_27v_switch
-	ANIM_hide	0	0	pnv/button/rap_27v_switch
+ANIM_hide 0 0 il76/ground/plugs
+
 	ATTR_light_level	0.000000 1.000000 il76/custom/xap/misc/salon_brt
 	ATTR_light_level_reset
 	TRIS	17238 1512

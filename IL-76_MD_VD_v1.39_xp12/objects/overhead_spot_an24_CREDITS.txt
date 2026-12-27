@@ -1,0 +1,6 @@
+Overhead spotlights adapted for Il-76 PS-90 from AN-24RV-CE.
+https://github.com/LincolnCFCruz/AN-24RV-CE/tree/2c6ed7f0c815b94b0552263ad061d9700c740f11
+Copyright and project credits: Felis, community contributors including LincolnCFCruz and Evgeny.
+Sources: objects/cockpit_small_detales.obj, cockpit_small_detales.dds and cockpit_small_detales_lit.png,
+an-24rv_cockpit.obj (manipulator meshes), objects/int_lights.obj (spot characteristics).
+The adapted assets retain the donor's GNU GPL v3.0 license. See overhead_spot_an24_GPL-3.0.txt.

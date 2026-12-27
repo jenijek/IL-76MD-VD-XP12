@@ -112852,18 +112852,14 @@ ATTR_reset
 TRIS 113313 10080
 ANIM_end
 ANIM_begin
-ATTR_light_level 0.000000 1.000000 sim/cockpit2/radios/indicators/nav2_display_horizontal
+ATTR_light_level 0 1 il76/overhead/kurs/2/lamp_course
 ATTR_cull
 ATTR_no_blend
 ATTR_shiny_rat 0.500000
 ATTR_manip_drag_axis up_down 0.000000 0.000000 0.100000 0.000000 1.000000 sim/cockpit2/autopilot/approach_status 
-TRIS 123393 360
-ATTR_light_level 0.000000 1.000000 sim/cockpit2/radios/indicators/nav2_display_vertical
-TRIS 123753 360
-ATTR_light_level 0.000000 1.000000 sim/cockpit2/radios/indicators/nav1_display_horizontal
-TRIS 124113 360
-ATTR_light_level 0.000000 1.000000 sim/cockpit2/radios/indicators/nav1_display_vertical
-TRIS 124473 360
+ATTR_light_level 0 1 il76/overhead/kurs/2/lamp_glide
+ATTR_light_level 0 1 il76/overhead/kurs/1/lamp_course
+ATTR_light_level 0 1 il76/overhead/kurs/1/lamp_glide
 ATTR_light_level 0.000000 1.000000 pnv/obpos_lit
 TRIS 124833 360
 ANIM_end

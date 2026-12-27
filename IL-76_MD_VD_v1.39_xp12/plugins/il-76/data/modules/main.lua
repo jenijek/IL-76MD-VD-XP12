@@ -1,94 +1,101 @@
--- Main start script
+-- Main start script (SASL 3)
 size = {2048, 2048}
 panel2d = false
-panelWidth3d = 2048 
+panelWidth3d = 2048
 panelHeight3d = 2048
 sasl.options.setAircraftPanelRendering(true)
 sasl.options.setInteractivity(true)
 sasl.options.set3DRendering(true)
-sasl.options.setRenderingMode2D(SASL_RENDER_2D_DEFAULT) -- было MULTIPASS. По офиц.манулу SASL3 (3.3.3.1): MULTIPASS требует самостоятельной обработки isLitStage/isNonLitStage (draw() вызывается ДВАЖДЫ - lit/non-lit), наш код этого не делает - панель рисовалась вдвое без пользы. DEFAULT = один проход.
+sasl.options.setRenderingMode2D(SASL_RENDER_2D_MULTIPASS)
 sasl.options.setPanelRenderingMode(SASL_RENDER_PANEL_DEFAULT)
 
+switch_sound_flags = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+sound_check_button = {0, 0, 0, 0, 0, 0, 0, 0}
+sound_check_cap    = {0, 0, 0, 0, 0, 0, 0, 0}
+
 function wrap_sound_function(var_name, i, sample_name)
-	if get(var_name) == 13 then
+	if not var_name or not i or not sample_name then return end
+	if switch_sound_flags[i] == nil then switch_sound_flags[i] = 0 end
+	local val = get(var_name)
+	if val == 13 then
 		if switch_sound_flags[i] ~= 13 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 13
 		end
 	end
-	if get(var_name) == 12 then
+	if val == 12 then
 		if switch_sound_flags[i] ~= 12 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 12
 		end
 	end
-	if get(var_name) == 11 then
+	if val == 11 then
 		if switch_sound_flags[i] ~= 11 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 11
 		end
 	end
-	if get(var_name) == 10 then
+	if val == 10 then
 		if switch_sound_flags[i] ~= 10 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 10
 		end
 	end
-	if get(var_name) == 9 then
+	if val == 9 then
 		if switch_sound_flags[i] ~= 9 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 9
 		end
 	end
-	if get(var_name) == 8 then
+	if val == 8 then
 		if switch_sound_flags[i] ~= 8 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 8
 		end
 	end
-	if get(var_name) == 7 then
+	if val == 7 then
 		if switch_sound_flags[i] ~= 7 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 7
 		end
 	end
-	if get(var_name) == 6 then
+	if val == 6 then
 		if switch_sound_flags[i] ~= 6 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 6
 		end
 	end
-	if get(var_name) == 5 then
+	if val == 5 then
 		if switch_sound_flags[i] ~= 5 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 5
 		end
 	end
-	if get(var_name) == 4 then
+	if val == 4 then
 		if switch_sound_flags[i] ~= 4 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 4
 		end
 	end
-	if get(var_name) == 3 then
+	if val == 3 then
 		if switch_sound_flags[i] ~= 3 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 3
 		end
 	end
-	if get(var_name) == 2 then
+	if val == 2 then
 		if switch_sound_flags[i] ~= 2 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 2
 		end
 	end
-	if get(var_name) == 1 then
+	if val == 1 then
 		if switch_sound_flags[i] ~= 1 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 1
 		end
 	end
-	if get(var_name) == 0 then
+	if val == 0 then
 		if switch_sound_flags[i] ~= 0 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 0
@@ -97,32 +104,35 @@ function wrap_sound_function(var_name, i, sample_name)
 end
 
 function fittings_sound_function(var_name, i, sample_name)
-	if get(var_name) == -2 then
+	if not var_name or not i or not sample_name then return end
+	if switch_sound_flags[i] == nil then switch_sound_flags[i] = 0 end
+	local val = get(var_name)
+	if val == -2 then
 		if switch_sound_flags[i] ~= -2 then
 			playSample(sample_name)
 			switch_sound_flags[i] = -2
 		end
 	end
-	if get(var_name) == -1 then
+	if val == -1 then
 		if switch_sound_flags[i] ~= -1 then
 			playSample(sample_name)
 			switch_sound_flags[i] = -1
 		end
 	end
 
-	if get(var_name) == 2 then
+	if val == 2 then
 		if switch_sound_flags[i] ~= 2 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 2
 		end
 	end
-	if get(var_name) == 1 then
+	if val == 1 then
 		if switch_sound_flags[i] ~= 1 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 1
 		end
 	end
-	if get(var_name) == 0 then
+	if val == 0 then
 		if switch_sound_flags[i] ~= 0 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 0
@@ -131,19 +141,22 @@ function fittings_sound_function(var_name, i, sample_name)
 end
 
 function systems_sound_function(var_name, i, sample_name)
-	if get(var_name) == 2 then
+	if not var_name or not i or not sample_name then return end
+	if switch_sound_flags[i] == nil then switch_sound_flags[i] = 0 end
+	local val = get(var_name)
+	if val == 2 then
 		if switch_sound_flags[i] ~= 2 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 2
 		end
 	end
-	if get(var_name) == 1 then
+	if val == 1 then
 		if switch_sound_flags[i] ~= 1 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 1
 		end
 	end
-	if get(var_name) == 0 then
+	if val == 0 then
 		if switch_sound_flags[i] ~= 0 then
 			playSample(sample_name)
 			switch_sound_flags[i] = 0
@@ -151,62 +164,68 @@ function systems_sound_function(var_name, i, sample_name)
 	end
 end
 
-function cap_sound_function(aa,ii)
-	if get(aa)==2 then
-		if sound_check_cap[ii]==1 then
+function cap_sound_function(aa, ii)
+	if not aa or not ii or not cap_sound then return end
+	if sound_check_cap[ii] == nil then sound_check_cap[ii] = 0 end
+	local val = get(aa)
+	if val == 2 then
+		if sound_check_cap[ii] == 1 then
 			playSample(cap_sound, false)
-			sound_check_cap[ii]=2
+			sound_check_cap[ii] = 2
 		end
 	end
-	if get(aa)==1 then
-		if sound_check_cap[ii]==0 then
+	if val == 1 then
+		if sound_check_cap[ii] == 0 then
 			playSample(cap_sound, false)
-			sound_check_cap[ii]=1
+			sound_check_cap[ii] = 1
 		end
 	end
-	if get(aa)==0 then
-		if sound_check_cap[ii]==1 or sound_check_cap[ii]==2 then
+	if val == 0 then
+		if sound_check_cap[ii] == 1 or sound_check_cap[ii] == 2 then
 			playSample(cap_sound, false)
-			sound_check_cap[ii]=0
+			sound_check_cap[ii] = 0
 		end
 	end
 end
 
-function button_sound_function(aaa,iii, sample_name)
-	if get(aaa)==5 then
-		if sound_check_button[iii]~=5 then
+function button_sound_function(aaa, iii, sample_name)
+	if not aaa or not iii or not sample_name then return end
+	if sound_check_button[iii] == nil then sound_check_button[iii] = 0 end
+	local val = get(aaa)
+	if val == 5 then
+		if sound_check_button[iii] ~= 5 then
 			playSample(sample_name, false)
-			sound_check_button[iii]=5
+			sound_check_button[iii] = 5
 		end
 	end
-	if get(aaa)==4 then
-		if sound_check_button[iii]~=4 then
+	if val == 4 then
+		if sound_check_button[iii] ~= 4 then
 			playSample(sample_name, false)
-			sound_check_button[iii]=4
+			sound_check_button[iii] = 4
 		end
 	end
-	if get(aaa)==3 then
-		if sound_check_button[iii]~=3 then
+	if val == 3 then
+		if sound_check_button[iii] ~= 3 then
 			playSample(sample_name, false)
-			sound_check_button[iii]=3
+			sound_check_button[iii] = 3
 		end
 	end
-	if get(aaa)==2 then
-		if sound_check_button[iii]~=2 then
+	if val == 2 then
+		if sound_check_button[iii] ~= 2 then
 			playSample(sample_name, false)
-			sound_check_button[iii]=2
+			sound_check_button[iii] = 2
 		end
 	end
-	if get(aaa)==1 then
-		if sound_check_button[iii]~=1 then
+	if val == 1 then
+		if sound_check_button[iii] ~= 1 then
 			playSample(sample_name, false)
-			sound_check_button[iii]=1
+			sound_check_button[iii] = 1
 		end
 	end
-	if get(aaa)==0  then
-		if sound_check_button[iii]~=0 then
+	if val == 0 then
+		if sound_check_button[iii] ~= 0 then
 			playSample(sample_name, false)
-			sound_check_button[iii]=0
+			sound_check_button[iii] = 0
 		end
 	end
 end
@@ -259,11 +278,9 @@ function createProp(drefName, drefType, drefDefault)
     elseif drefType == "string" or drefType == "str" then
         ctor, finder = createGlobalPropertys, globalPropertys
     end
-    -- writable=TRUE: как SASL2-createProp. Иначе 3D-манипуляторы из .obj
-    -- (ATTR_manip_drag_axis -> yarkost'/ruchki: vbe_brt_left, press_knob и т.д.)
-    -- не могут писать в датареф, и ручки/яркость «не крутятся». Владелец-скрипт
-    -- пишет через set() независимо от флага, поэтому логика не меняется.
-    local ok, handle = pcall(ctor, drefName, drefDefault, true, false, false)
+    -- Publish to X-Plane and allow the cockpit OBJ to write the dataref.
+    -- Arguments after the default are isNotPublished, isShared, isReadOnly.
+    local ok, handle = pcall(ctor, drefName, drefDefault, false, false, false)
     if not ok or handle == nil then handle = finder(drefName) end
     _createdProps[drefName] = handle
     return handle
@@ -317,18 +334,19 @@ createProp("adb/switcher/bd4rp2_lit", "float", 0)
 createProp("adb/switcher/kk1_lit", "float", 0)
 createProp("adb/switcher/kk2_lit", "float", 0)
 createProp("adb/switcher/kk3_lit", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_angle", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_ant_sw", "int", 0)
-createProp("il76/custom/xap/ark/ark_1_backlit", "int", 0)
-createProp("il76/custom/xap/ark/ark_1_cc", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_left_1", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_left_10", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_left_100", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_mode", "int", 0)
-createProp("il76/custom/xap/ark/ark_1_right_1", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_right_10", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_right_100", "float", 0)
-createProp("il76/custom/xap/ark/ark_1_signal", "float", 0)
+-- Each ADF receiver has its own controls, lamps and angle.
+for receiver = 1, 2 do
+    local prefix = "il76/custom/xap/ark/ark_" .. receiver .. "_"
+    for _, name in ipairs({ "ant_sw", "backlit", "mode" }) do
+        createProp(prefix .. name, "int", 0)
+    end
+    for _, name in ipairs({
+        "angle", "cc", "signal", "left_1", "left_10", "left_100",
+        "right_1", "right_10", "right_100",
+    }) do
+        createProp(prefix .. name, "float", 0)
+    end
+end
 createProp("il76/custom/xap/gauges/dme_cc", "float", 0)
 createProp("il76/custom/xap/power/bat_on_bus", "int", 0)
 createProp("pnv/button/vu1", "float", 0)
@@ -342,9 +360,6 @@ createProp("pnv/valve5_lit", "float", 0)
 createProp("pnv/valve6_lit", "float", 0)
 createProp("pnv/valve7_lit", "float", 0)
 createProp("pnv/valve8_lit", "float", 0)
-
-switch_sound_flags = {0, 0, 0, 0, 0, 0, 0}
-sound_check_button = {0, 0}
 
 -- Библиотека компонентов (needle, texture, digitstape, clickable, rotary,
 -- switch, lamp и др.) — перенесена из SASL2-плагина. Путь ДО остальных,
@@ -406,6 +421,41 @@ Cdref("main_press", "il76/hydrosystem/main_press") -- давление в гид
 Cdref("flap_status", "il76/flaps/flaps") -- угол выпуска закрылков (читают: flight_controls, ap_mechanic, sau_1t_logic;
 -- ранее никто не СОЗДАВАЛ этот датареф, только читали (dr_f) - давало "not found" из-за порядка загрузки)
 
+-- Координаты по развёртке 3D-кабины 2048×2048. Начало отсчёта снизу слева.
+-- Позиции приборов из Custom Avionics приведены к этому масштабу.
+-- Индикатор ДМЕ привязан к круглой UV-площадке модели кабины.
+local PANEL_POSITIONS_2048 = {
+	dmeI_pu       = { 382,  809,  50,  15  },
+	dmeI_ind      = { 272,  827,  120, 120 },
+	dmeII_pu      = { 368,  790,  50,  15  },
+	dmeII_ind     = { 323,  827,  120, 120 },
+	kurs_mp_pu_1  = { 347,  765,  50,  15  },
+	kurs_mp_pu_2  = { 347,  740,  50,  15  },
+
+	obs1          = { 31.5, 1110, 85, 35 },
+	com_1         = { 25, 1050, 150, 100 },
+	com_2         = { 25, 1000, 150, 100 },
+	vbe_altimeter = { 31.5, 845, 212, 212 },
+
+
+	var75k        = { 26.5, 120, 128, 128 },
+	vvi           = { 562.5, 245, 120, 120 },
+	vd_10         = { 200, 50, 120, 120 },
+	achs_1        = { 307.5, 1110, 256, 256 },
+	dme           = { 262, 750, 38, 41 },
+}
+
+local nightInstrumentComponents = {}
+
+local function withInstrumentLighting(component, drawBehind)
+    if drawBehind then
+        table.insert(nightInstrumentComponents, 1, component)
+    else
+        nightInstrumentComponents[#nightInstrumentComponents + 1] = component
+    end
+    return component
+end
+
 components = {
 	-- Логика авионики/щита питания: создаёт датарефы pnv/* (181 createProp),
 	-- в которые пишут манипуляторы 3D-кабины (тумблеры akb/gen/ausk и т.д.).
@@ -427,47 +477,75 @@ components = {
 	il76_27v_pu {},
 	fuel_pumps {},
 	ppd {},
-	dmeI_pu {position = {382, 809, 50, 15 }},
-	dmeI_ind {position={272,827,120,120} },
-	dmeII_pu {position = {368, 790, 50, 15 }},
-	dmeII_ind {position={323,827,120,120} },
-	kurs_mp_pu_1 {position = {347, 765, 50, 15 }},
-	kurs_mp_pu_2 {position = {347, 740, 50, 15 }},
+	withInstrumentLighting(dmeI_pu       { position = PANEL_POSITIONS_2048.dmeI_pu }),
+	withInstrumentLighting(dmeI_ind      { position = PANEL_POSITIONS_2048.dmeI_ind }),
+	withInstrumentLighting(dmeII_pu      { position = PANEL_POSITIONS_2048.dmeII_pu }),
+	withInstrumentLighting(dmeII_ind     { position = PANEL_POSITIONS_2048.dmeII_ind }),
+	withInstrumentLighting(kurs_mp_pu_1  { position = PANEL_POSITIONS_2048.kurs_mp_pu_1 }),
+	withInstrumentLighting(kurs_mp_pu_2  { position = PANEL_POSITIONS_2048.kurs_mp_pu_2 }),
 	bustery {},
 	sau_1t_logic {},
 	ap_mechanic {},
 	lighting {},
+	withInstrumentLighting(main_panel_markings { position = {0, 0, 2048, 2048} }, true),
+	overhead_controls {},
+
 	cd_thrust_tables {},
 	fuse_cd_logic {},
-
 	-- ===== Custom Avionics (перенесено из SASL2-плагина sasl) =====
-	obs1 {position={60,1890,170,70} },
-	com_1 {position={60,1440,300,200} },
-	com_2 {position={60,1660,300,200} },
-	vbe_altimeter {position={60,980,424,424} },
-	ip44 {position={850,1630,352,385} },
-	ip43 {position={250,1250,360,525} },
-	sph51 {position={1330,1600,422,424} },
-	var75k {position={53,240,256,256} },
-	vvi {position={1125,490,240,240} },
-	vd_10 {position={400,100,240,240} },
-	achs_1 {position={850,1070,512,512} },
-	dme {position={520,1500,86,86} },
+	withInstrumentLighting(obs1          { position = PANEL_POSITIONS_2048.obs1 }),
+	withInstrumentLighting(com_1         { position = PANEL_POSITIONS_2048.com_1 }),
+	withInstrumentLighting(com_2         { position = PANEL_POSITIONS_2048.com_2 }),
+	withInstrumentLighting(vbe_altimeter { position = PANEL_POSITIONS_2048.vbe_altimeter }),
+
+
+	gear_indicator_3d {},
+	ark15_panels  {},
+	withInstrumentLighting(var75k        { position = PANEL_POSITIONS_2048.var75k }),
+	withInstrumentLighting(vvi           { position = PANEL_POSITIONS_2048.vvi }),
+	withInstrumentLighting(vd_10         { position = PANEL_POSITIONS_2048.vd_10 }),
+	achs_tu154 {},
+	ip_sliders_3d {},
+	withInstrumentLighting(dme           { position = PANEL_POSITIONS_2048.dme }),
 	il76stuff {},
 	lit {},
 	lamp_eng_R {},
 	il76skv {},
 	il76ru28 {},
-	ark1 {position = {400, 1560, 500, 364 }},
-	ark1_set {},
-	ark2 {position = {1500, 1470, 500, 364 }},
-	ark2_set {},
 	il76light {}
 }
 
-function draw()
-  drawAll(components)
+-- An optional radio panel must not interrupt startup of the core cockpit.
+local overheadOk, overheadPanel = pcall(function()
+    return overhead_navigation {}
+end)
+if overheadOk and overheadPanel then
+    components[#components + 1] = overheadPanel
+else
+    logInfo("[IL76] Overhead navigation unavailable: " .. tostring(overheadPanel))
 end
 
+-- Keep both flight-deck controls independent of the lighting and nav panels.
+local function addOptionalControl(name, constructor)
+    local ok, component = pcall(constructor)
+    if ok and component then
+        components[#components + 1] = component
+    else
+        logInfo("[IL76] " .. name .. " unavailable: " .. tostring(component))
+    end
+end
+addOptionalControl("COM radio panels", function() return com_radio_panels {} end)
+addOptionalControl("Yoke view controls", function() return yoke_view_controls {} end)
+addOptionalControl("White side switches", function() return white_switches {} end)
+addOptionalControl("Cabin fans", function() return il76_cabin_fans {} end)
+addOptionalControl("Flight tablet", function() return withInstrumentLighting(flight_tablet { position = {1366, 602, 600, 430} }) end)
 
+function draw()
+    if sasl.gl.isLitStage() then
+        drawAll(nightInstrumentComponents)
+    else
+        drawAll(components)
+    end
+end
 
+logInfo("[IL76] Cockpit v3: VBE digits, NAV1 course and spoiler click zone")

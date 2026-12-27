@@ -1,0 +1,42 @@
+## 20 декабря 2026 г. Оверхед и освещение до начала работ над планшетом
+
+База — полная сборка ПС‑90 от 14 декабря в ветке temp, коммит 820adbf8. Сводное обновление для копии сборки МД. Применимость к ВД отдельно не проверена. Папка cockpit_dev и исходные части полной сборки остаются без изменений.
+
+1. Выровнены навигационные блоки, перемещены зоны нажатия. Включены КП1‑10Б и АРК‑У2.
+2. Объединены потолочные светильники пилотов и штурмана с вариантом «Курс‑МП» для потолочного освещения. Исправлены окна и подсветка шкал УМ.
+3. Включены ночная подсветка и 85 зон белых ручек из пакета 19 декабря. Старый экспериментальный пакет белых тумблеров не использован.
+4. Включён плафон штурмана v3. Финальная версия светильников Ан‑24 находится в верхних углах оверхеда, яркость увеличена на 60% относительно предыдущего исправления.
+
+При совпадении имён выбран последний файл по порядку исходных пакетов в манифесте. Отдельных изменений команд и dataref сверх этих пакетов нет. Новые функции планшета не включены.
+
+Установка. Закройте X‑Plane. Сделайте копию базовой сборки. Скопируйте в её корень файл кабины и содержимое папок objects и plugins с объединением папок. Архив заменяет main.lua и cockpit.obj. Если есть более поздние изменения, используйте отдельную копию базовой сборки. Откат — вернитесь к исходной копии самолёта.
+
+Проверены SHA‑256 исходных ZIP, индексы и блоки анимации OBJ8, синтаксис Lua и отсутствие привязок к новому планшету. В X‑Plane 12 сводный пакет не запускался. Проверьте ночную подсветку, переключатели, щелчок по плафону штурмана и перемещение обоих верхних светильников.
+
+SHA-256 исходных ZIP в порядке применения
+37d252e4673352ea925d0b9c6ae607236086ed6e0aca9dc69cbceec6756e72b2  IL76_Overhead_Centered_2026-12-19.zip
+bbe781c6326c7377d804043f22977b81106fdb81b526bbfa5082cbccff140d56  IL76_Navigator_Ceiling_Light_2026-12-19.zip
+a7259f53495926e2e9f7c24b46d5e2d96931c404d66bc308d2fecc5506d416fb  IL76_Overhead_KursMP_Correction_With_Ceiling_Lights_2026-12-19.zip
+fc1523ad99e43e2e360459b8bea86de310c99c546a20aa7bdadfe3d96a5c4750  IL76_Overhead_Night_Lights_Switches_With_Ceiling_Lights_2026-12-19.zip
+f20c2892fc3741f4acd2fd407b1cf182a43add53f80bcb487320e4af72c1e1fc  IL76_Navigator_Dome_and_AN24_Lamps_v3_2026-12-20.zip
+36ec72bc32d14310957ee4bd61e29c8ae0079e088e22c518cdb888fdc0ef3a34  IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip
+
+SHA-256 файлов и их источники
+fb32fa0cebfafa1261cd2d97271599df3c62d6d48dd9bd343c7c7f7f193b39ce  ilyushin_il-76_cockpit.obj  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+bd807842a84f615d1b18318ff690616055499af154189c8c078794ae1f7ec73d  objects/il76_kurs_mp2_overhead.png  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+705169dc19ed58f1fe3c1dea0355b344c3289250e372c619a2b2e684ee9c0215  objects/il76_kurs_mp2_overhead_LIT.png  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+2648727e42d30df4bcef2f497672b64a3496ed5e88d9262b3f179a2c7939e33a  objects/overhead_navigation.obj  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+fc24352b8d80dfb77e3decfcc77abe1a938b7eb7cd90580bd2ad159374981ce4  objects/panel12.obj  [IL76_Navigator_Ceiling_Light_2026-12-19.zip]
+82eda79393f308df746db5347344b377cf79410593b82726f2fbe469f8b55503  plugins/il-76/data/modules/systems/navigation/overhead_navigation.lua  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+a61eda1984d1d0b2417b425b4cf4b28986acf633e4922ab7fc0db7178e5c8bf6  objects/il76_cabin_plafonds.png  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+643e04c33bfa82257ebf788a9c764e71c09996e33aaa011c7f48647dd9e8b2ab  objects/il76_cabin_plafonds_LIT.png  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+6e7ba37dc5b2a811da98f4537135fcd09a60e6c3621893eab9b1fe90f34f17ff  objects/interior.obj  [IL76_Navigator_Ceiling_Light_2026-12-19.zip]
+6525fc8d845a9ab7e25f5ad6640b01f09fa9f1236c13a67cd18da24584ea9598  objects/panel10.obj  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+361ce6e62d3abe11fe19387b4a5e3b0542cb5be82a111cbff732063ccd4494df  plugins/il-76/data/modules/systems/lights/lighting.lua  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+21932a0db8b4abbb033e4ec0739fee9917bb5c12b41bcb89990458256296bb20  objects/lit.obj  [IL76_Overhead_KursMP_Correction_With_Ceiling_Lights_2026-12-19.zip]
+0572a4ce1b367e3bfc5e4f1a5fcd31e7baf82502c70320648a7c1e971c3d738e  objects/overhead_spot_an24.obj  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+7747ffa40eb00e87cae66dc2617f5de03fd057ed23cdd75acaa6108ee61fdcfe  objects/overhead_spot_an24_CREDITS.txt  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  objects/overhead_spot_an24_GPL-3.0.txt  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+0889a3545c7dbe20a31183afba37d503cb2f8238e5f4751e681efa321dcf60b4  plugins/il-76/data/modules/main.lua  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+d8b21f6189b5461684bafea909d95dcf578841f2cf10588ebc14e1933d37d37b  plugins/il-76/data/modules/systems/cockpit/white_switches.lua  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]
+b941685060c3fcbd1b4ae796ba5d2748b8e358ec43a995baf8f7f609196321a5  objects/panel6.obj  [IL76_Overhead_Upper_AN24_Lamps_2026-12-20.zip]

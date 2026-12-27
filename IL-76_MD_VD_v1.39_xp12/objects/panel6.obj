@@ -3,6 +3,7 @@ I
 OBJ
 
 TEXTURE 597.png
+TEXTURE_LIT panel6_gauges_LIT.png
 POINT_COUNTS 9257 0 0 18414
 VT 0.027405 1.430786 3.852951 -0.009247 -0.163040 0.986572 0.883453 0.945694
 VT -0.097778 1.431778 3.851944 -0.009247 -0.163040 0.986572 0.901932 0.945694
@@ -11109,15 +11110,23 @@ IDX 9255
 ATTR_no_cull
 ATTR_manip_toggle hand 1.000000 0.000000 il76/custom/xap/azs/AZS_msrp_on 
 ATTR_manip_wheel 1.000000
-TRIS 0 285
+TRIS 0 255
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 10
+TRIS 255 6
+ATTR_light_level_reset
+TRIS 261 24
 ATTR_cull
 TRIS 285 504
 ATTR_no_cull
-TRIS 789 5130
+TRIS 789 4962
 ATTR_cull
 TRIS 5919 3
 ATTR_no_cull
-TRIS 5922 18
+TRIS 5922 9
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 10
+TRIS 5931 3
+ATTR_light_level_reset
+TRIS 5934 6
 ANIM_begin
 ATTR_cull
 TRIS 5940 4164
@@ -11126,11 +11135,17 @@ TRIS 10104 63
 ATTR_no_cull
 TRIS 10167 72
 ATTR_cull
-TRIS 10239 360
+TRIS 10239 288
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 10527 72
+ATTR_light_level_reset
 ATTR_no_cull
 TRIS 10599 72
 ATTR_cull
-TRIS 10671 360
+TRIS 10671 288
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 10959 72
+ATTR_light_level_reset
 ANIM_end
 ANIM_begin
 ATTR_reset
@@ -11140,16 +11155,38 @@ TRIS 11151 63
 ATTR_no_cull
 TRIS 11214 72
 ATTR_cull
-TRIS 11286 360
+TRIS 11286 288
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 11574 72
+ATTR_light_level_reset
 ATTR_no_cull
 TRIS 11646 72
 ATTR_cull
-TRIS 11718 360
+TRIS 11718 288
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 12006 72
+ATTR_light_level_reset
 ATTR_reset
 TRIS 12078 4044
 ANIM_end
 ANIM_begin
 ATTR_no_cull
 ATTR_manip_none
-TRIS 16122 2292
+TRIS 16122 1059
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 17181 6
+ATTR_light_level_reset
+TRIS 17187 96
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 17283 3
+ATTR_light_level_reset
+TRIS 17286 831
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 10
+TRIS 18117 6
+ATTR_light_level_reset
+TRIS 18123 96
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 10
+TRIS 18219 3
+ATTR_light_level_reset
+TRIS 18222 192
 ANIM_end

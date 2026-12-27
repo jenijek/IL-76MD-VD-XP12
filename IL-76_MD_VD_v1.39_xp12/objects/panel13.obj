@@ -3,6 +3,7 @@ I
 OBJ
 
 TEXTURE 2792995_original.png
+TEXTURE_LIT panel13_gauges_LIT.png
 
 POINT_COUNTS 48 0 0 72
 
@@ -67,4 +68,12 @@ IDX 45
 
 ATTR_shiny_rat 0
 ATTR_no_cull
-TRIS 0 72
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 0 6
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 10
+TRIS 6 30
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 36 6
+ATTR_light_level 0 1 il76/custom/lights/left_panel_int 10
+TRIS 42 30
+ATTR_light_level_reset

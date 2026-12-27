@@ -33,10 +33,59 @@ local sh_27_34_sel = 0
 local sh_27_34_cv = 0
 local sh_27_34_tv = 0
 
-set(rap_27v_aviable, 1)
+-- IL-76 ground equipment. The existing rap27Switch owns electrical loads.
+local function groundFlag(key)
+    return createGlobalPropertyi("il76/ground/"..key,0)
+end
+local apa=groundFlag("apa")
+local chocks=groundFlag("chocks")
+local plugs=groundFlag("plugs")
+local covers=groundFlag("covers")
+local park=groundFlag("parked")
+local stopped=groundFlag("engines_stopped")
+local onGround=globalPropertyi("sim/flightmodel/failures/onground_any")
+local gs=globalPropertyf("sim/flightmodel/position/groundspeed")
+local pb=globalPropertyf("sim/cockpit2/controls/parking_brake_ratio")
+local run,n2={},{}
+for i=1,4 do
+    run[i]=globalPropertyiae("sim/flightmodel/engine/ENGN_running",i)
+    n2[i]=globalPropertyfae("sim/flightmodel/engine/ENGN_N2_",i)
+end
+local function readGround(ref)
+    if ref then
+        local ok,value=pcall(get,ref)
+        if ok and type(value)=="number" and value==value then return value end
+    end
+end
+local function groundUpdate()
+    local still=readGround(onGround)==1 and math.abs(readGround(gs) or 999)<=0.1
+    local ready=still and (readGround(pb) or 0)>=0.5
+    local quiet=true
+    for i=1,4 do
+        if readGround(run[i])~=0 or math.abs(readGround(n2[i]) or 999)>1 then quiet=false end
+    end
+    set(park,ready and 1 or 0)
+    set(stopped,quiet and 1 or 0)
+    if not still then
+        set(apa,0)
+        set(chocks,0)
+    end
+    if not still or not quiet then
+        set(plugs,0)
+        set(covers,0)
+    end
+    local present=still and get(apa)==1
+    set(rap_27v_aviable,present and 1 or 0)
+    if (not present or (not ready and rap_27v_status==0)) and (get(rap_27v_switch) or 0)>0.5 then
+        set(rap_27v_switch,0)
+    end
+end
+
+set(rap_27v_aviable, 0)
 set(rap_27v_st_b, 0)
 
 function update()
+    groundUpdate()
     rap27Switch()
     sh27_select()
     sh27_get_volts()

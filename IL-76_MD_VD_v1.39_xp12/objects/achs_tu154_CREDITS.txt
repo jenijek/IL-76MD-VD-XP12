@@ -1,0 +1,11 @@
+ACS-1 textures, 3D geometry, geometry-derived animations, button sound and timer
+behaviour adapted from Felis Tu-154M, maintained by the TU-154M-CE contributors.
+https://github.com/LincolnCFCruz/TU-154M-CE/tree/3a9699de06725d2bb0f870001d13f87fe6eea6d3
+Original files: objects/cockpit_1_RUS.obj, cockpit_1_RUS.png and
+cockpit_1_RUS_LIT.png, tu154_cockpit.obj, plugins/tu-154/data/modules/
+systems/flight_instr/achs1.lua and sounds/acs_btn.wav.
+GNU GPL v3. See ark15_GPL-3.0.txt for the licence text.
+
+Adapted for the Il-76 PS-90: extracted and fitted two copies of the donor
+clock, repacked its day and emissive textures, remapped its switches and
+animations and adapted timing for the Il-76 SASL component.

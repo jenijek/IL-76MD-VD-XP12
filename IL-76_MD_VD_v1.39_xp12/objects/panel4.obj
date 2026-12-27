@@ -5,6 +5,7 @@ OBJ
 
 
 TEXTURE L41.png
+TEXTURE_LIT panel4_gauges_LIT.png
 
 POINT_COUNTS 2106 0 0 5232
 VT 1.084259 0.542740 3.983826 0.044220 0.994949 0.090073 0.716736 0.964813
@@ -2670,7 +2671,9 @@ ANIM_end
 ANIM_begin
 ATTR_hard 
 ATTR_shiny_rat 0.200000
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
 TRIS 216 96
+ATTR_light_level_reset
 ATTR_no_hard
 ATTR_cull
 ATTR_reset
@@ -2699,5 +2702,17 @@ ANIM_rotate -0.939693 -0.342020 0.000000 0.000000 -200.000000 0.000000 1.000000 
 ANIM_trans -0.942910 -1.627510 -5.007190 -0.942910 -1.627510 -5.007190 0.000000 0.000000 none
 ANIM_end
 ANIM_begin
-TRIS 558 4674
+TRIS 558 300
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 858 3
+ATTR_light_level_reset
+TRIS 861 6
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 867 3
+ATTR_light_level_reset
+TRIS 870 645
+ATTR_light_level 0 1 il76/custom/lights/right_panel_int 10
+TRIS 1515 9
+ATTR_light_level_reset
+TRIS 1524 3708
 ANIM_end
